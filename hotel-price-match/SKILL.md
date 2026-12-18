@@ -22,6 +22,8 @@ Apply the chain’s current official terms, not a universal rule. The goal is an
 - Start with public, signed-out prices. Keep sign-in-only, app-only, coupon, package, and cross-currency leads separate until the live terms resolve them. For example, Marriott can consider some cross-currency comparisons at a stricter threshold; Hilton requires the hotel’s currency. Never send reservation identifiers, guest names, payment details, or login credentials through rate-search tools.
 - Record the seller URL, date/time checked and time zone, match details, currency, room subtotal, taxes and mandatory fees, payable total, and any access restriction. Save a screenshot of the public offer and terms when available, with no account or payment details. A screenshot supports the claim but does not replace the chain’s own availability check.
 
+- Keep the strongest verified public offer and, if another independently qualifies, one backup. Record the seller, URL, comparable total, terms, and verification timestamp for each. Mark a blocked seller as unverified, not ineligible. If the selected rate disappears or changes after the traveler approves it, do not silently swap in the backup; reverify it and ask for approval of the revised claim.
+
 ## 3. Report the result
 
 Lead with the best verified candidate and filing deadline, or the exact blocker. Say which sellers were checked, which were inaccessible, and when the strongest rate was last verified. Label each lead:
@@ -30,6 +32,15 @@ Lead with the best verified candidate and filing deadline, or the exact blocker.
 - **Couldn’t verify:** identify what could not be checked, such as checkout price, cancellation terms, room equivalence, or availability. Do not imply that no lower rate exists.
 
 Separate the price basis the chain compares from the traveler’s all-in totals. Include a short tax and fee notice for each quoted rate: what is already included, what is mandatory and payable separately (and to whom), what the chain excludes from the claim comparison, and any unverified charges. Use the [comparison worksheet](references/comparison-worksheet.md#tax-and-fee-notice) to avoid double-counting. Apply any percentage reward only to the component named in the policy. Example: a $600 matched room subtotal with a 25% room discount becomes $450 before taxes and fees; only calculate an estimated payable total or savings if the taxes and fees can be determined. List points separately, not as cash savings unless the traveler asks for a valuation. Cite the live policy and applicable seller page.
+
+### Check filing readiness early
+
+As soon as there is a plausible eligible claim, open the official filing route in parallel with rate verification. Read the live form without submitting data, starting a claim, or accepting terms. Identify required booking fields, account sign-in, personal consent or attestations, uploads, and any action the traveler must take. Use the [claim-form field checklist](references/claim-form-fields.md) as a lead, not proof that the form works today.
+
+Report readiness separately from rate eligibility:
+- **Ready for approval:** The form and its required fields are visible or verified, necessary evidence and authorized booking details are available, and no unresolved personal step is known. No approval or submission is implied.
+- **Needs your input:** Name the exact field or personal step and the actual deadline. Raise it as soon as it is known. Ask for only the minimum missing information in private.
+- **Form unavailable or unverified:** Name the observed blocker and any verified official alternate route. A bare page shell, HTTP success, or a first screen hiding later steps does not prove readiness.
 
 ## 4. Prepare and submit with one approval
 
