@@ -1,0 +1,47 @@
+# Booking site data
+
+Checked on December 18, 2026. Connectors come and go, so your own tool list is what counts when you run: use a connector only if its tools are there.
+
+### How to use this list
+
+- **Sellers** take the booking themselves. A public rate on a seller's site can qualify for a price match.
+- **Price comparison sites** only show other sellers' prices. Use them to spot the cheapest seller quickly, then open that seller's own page and check the rate there, because the chain judges the seller's page, not the comparison site.
+- **Always search** the sites marked "core". Add the regional sites that fit where the hotel is. With under 3 hours left, search only Google Hotels, Booking.com, Expedia and, for hotels in Asia, Agoda.
+- **Search signed out.** Most sellers show lower member prices once you sign in (Booking.com Genius, Expedia and Hotels.com member prices, Agoda insider deals, Priceline VIP). Those never qualify.
+- **Never qualifies:** hidden-hotel deals where you only see the hotel after paying, such as Hotwire Hot Rates and Priceline Express Deals, and prices shown only in a phone app.
+
+The Claude connector column says whether the site has its own connector in Claude's directory. The ChatGPT column is for reference only and doesn't change how you search.
+
+### Sellers
+
+| Site | Where it's strongest | Core? | Claude connector | ChatGPT app | Notes |
+|---|---|---|---|---|---|
+| Booking.com | Worldwide | Core | Yes | Yes | Search signed out to avoid Genius prices. The stay total already includes the taxes listed with it; subtract them for the price before tax. |
+| Expedia | Worldwide, US | Core | Yes | Yes | Member prices need sign-in. Its connector can't look up one hotel by name, so get Expedia's price from Tripadvisor or Trivago instead. |
+| Hotels.com | Worldwide, US | Core | No | No | Expedia Group; prices often match Expedia's. |
+| Agoda | Asia | Core for Asia | No | No | Some markets show prices before tax; compare the final total. |
+| Priceline | US | Core for US | No | No | Skip Express Deals; they're hidden-hotel. |
+| Trip.com | Asia, worldwide | Core for Asia | No | Yes | |
+| Orbitz | US | Regional | No | No | Expedia Group. |
+| Travelocity | US | Regional | No | No | Expedia Group. |
+| lastminute.com | UK and Europe | Regional | Yes | Yes | Use hotel-only search; packages don't qualify. |
+| MakeMyTrip | India | Regional | No | Yes | |
+| Traveloka | Southeast Asia | Regional | No | No | |
+| Hopper | US | Optional | No | No | Many deals are app-only and don't qualify. |
+| HotelTonight | US | Optional | No | No | Mostly same-day, app-first deals. |
+| CheapOair | US | Optional | No | Yes | |
+
+### Price comparison sites
+
+| Site | Where it's strongest | Core? | Claude connector | ChatGPT app | Notes |
+|---|---|---|---|---|---|
+| Google Hotels | Worldwide | Core | No | No | Shows most sellers at once, including the chain itself. |
+| Kayak | US, worldwide | Core | No | No | Booking Holdings. |
+| Trivago | Worldwide | Regional | Yes | Yes | Connector shows prices from several sellers. |
+| Tripadvisor | Worldwide | Regional | Yes | Yes (US only) | Connector shows prices and reviews. |
+| Skyscanner | UK and Europe | Optional | No | Flights only | |
+| Momondo | Europe | Optional | No | No | Booking Holdings. |
+| Wego | Middle East, Asia | Regional | No | Yes | |
+| Vio.com | Worldwide | Optional | No | Yes | |
+
+The ChatGPT column was checked against ChatGPT's own app directory on December 18, 2026. Its listings can differ by country, which is why Tripadvisor shows as US only.
