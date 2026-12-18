@@ -1,62 +1,53 @@
 ---
 name: hotel-price-match
-description: Find a lower rate for a hotel stay booked directly with a chain (Hilton, Marriott, Hyatt, IHG and others) and help file its price-match claim. Use when the user just booked a hotel, saw it cheaper on another site, mentions a price match or best rate guarantee, or shares a hotel confirmation to save money, even without saying price match. Not for finding or booking a new hotel.
+description: Check whether an existing direct hotel booking qualifies for a chain’s best-rate guarantee, verify an equivalent lower rate, and prepare a claim and submit it after the traveler approves, when the hotel form permits. Use for hotel price-match questions, policy and exclusion checks, or savings on a specific existing booking. A policy-only question does not require a reservation. Not for finding or booking a new hotel.
 ---
 
 # Hotel Price Match
 
-Hotel chains match a lower price for the identical stay found elsewhere and add a bonus, but only for direct bookings and only within a short window, usually 24 hours. Find out fast whether a claim is possible, find a rate that truly qualifies, and help file it in time.
+Apply the chain’s current official terms, not a universal rule. The goal is an actionable verdict before the actual claim deadline, not the lowest headline price.
 
-Each chain's policy links, deadlines, rewards and rules are in `references/hotel-chains.md`. Read it once you know the chain. The third-party sites to search, and which have a connector, are in `references/booking-sites.md`. Read it before you search.
+## 1. Establish eligibility and the deadline
 
-## 1. Check the booking
+- Start with what the traveler already provided: property, stay dates, occupancy, room and bed type, inclusions, cancellation deadline and penalty, payment terms, currency, booked total and tax breakdown, booking channel, and booking timestamp with time zone. Look up a specific confirmation in a connected inbox only when the traveler asks or authorizes it. Ask only for fields needed for the next decision. Do not request a confirmation number or account details for price searches.
+- Use [hotel-chains.md](references/hotel-chains.md) to find and open the chain’s live official terms. Check booking channels, property/brand/region exclusions, member requirements, award or cash-plus-points rates, currency and minimum price difference, and deadline. Do not categorically reject points bookings; check the chain's rule and whether an adjustment could change or cancel the booking. Live terms take precedence over reference summaries and common examples. An unreadable policy or missing fact is unverified, not a reason to reject the claim.
+- Show both clocks near the top of the answer: the 24-hour booking or confirmation window (when applicable) and the brand's separate arrival/check-in cutoff. Use the earlier deadline. Hilton also stops at actual check-in, including digital check-in; do not apply another brand's 24-hour cutoff to it. Use the property's local time and the applicable UTC offset on the stay date, then show the result in the traveler's time zone. Never treat a forwarding timestamp as booking time. If a required timestamp is missing, label any estimate provisional and do not auto-file. For tricky cases, use [the deadline calculator](scripts/claim_deadline.py) with verified offset-bearing timestamps and live policy inputs.
+- Check repeat-claim limits before recommending a new filing. Distinguish a better rate on the same seller, a different seller, a separate room or reservation, and consecutive bookings that the chain may treat as one stay. Check whether the prior claim is pending, denied, or approved and whether editing or resubmitting is allowed under the live terms. Distinguish permission to file from permission to receive two rewards; never promise stacking. If no amendment route is documented, suggest asking the official claims team about the existing claim instead of assuming a new filing is allowed. Do not contact it without authorization or recommend splitting stays to get around limits.
+- If definitively ineligible or expired, explain the official rule and the consequence. If less than three hours remain, lead with the deadline and prioritize a few strong sellers.
 
-Work from what the user already gave you, and ask only for what's missing. If they have nothing handy, ask them to paste or screenshot the confirmation, or search their mail if a mail connector is connected.
+## 2. Confirm a comparable rate
 
-You need: hotel and city, dates, room type exactly as named, guests, rate terms (refundable or not, breakfast, member rate), total price and whether it includes tax, confirmation number, and when and where it was booked.
+- Use [booking-sites.md](references/booking-sites.md) to choose a few useful sources for the hotel’s market, and use the [comparison worksheet](references/comparison-worksheet.md) for promising candidates. Use whichever search tools are actually available; check rates in parallel where useful. Metasearch and connector quotes are leads, not proof.
+- Check the chain’s rate and confirm candidates on the seller’s own booking page, preferably through the last step before providing personal or payment information. Match the entire stay, occupancy, room category, bed, view, inclusions, cancellation cutoff and penalty, deposit and payment terms. Similar room names alone do not establish equivalence.
+- Start with public, signed-out prices. Keep sign-in-only, app-only, coupon, package, and cross-currency leads separate until the live terms resolve them. For example, Marriott can consider some cross-currency comparisons at a stricter threshold; Hilton requires the hotel’s currency. Never send reservation identifiers, guest names, payment details, or login credentials through rate-search tools.
+- Record the seller URL, date/time checked and time zone, match details, currency, room subtotal, taxes and mandatory fees, payable total, and any access restriction. Save a screenshot of the public offer and terms when available, with no account or payment details. A screenshot supports the claim but does not replace the chain’s own availability check.
 
-Stop early if no claim is possible, and say why:
+## 3. Report the result
 
-- **Booked on a third-party site** (Expedia, Booking.com, a travel agent): chains only cover direct bookings. Go to "Booked through a third party" below.
-- **Deadline passed:** work it out as below.
-- **Excluded hotel or rate:** check the chain's exclusions.
+Lead with the best verified candidate and filing deadline, or the exact blocker. Say which sellers were checked, which were inaccessible, and when the strongest rate was last verified. Label each lead:
+- **Appears to qualify:** publicly bookable or otherwise allowed by the policy, equivalent terms verified, threshold met. Approval is not guaranteed.
+- **Does not qualify:** name the verified mismatch or exclusion.
+- **Couldn’t verify:** identify what could not be checked, such as checkout price, cancellation terms, room equivalence, or availability. Do not imply that no lower rate exists.
 
-**Deadline:** for most chains it's the earlier of 24 hours after booking and 24 hours before check-in. Give it as a clock time in the user's time zone, like "You can file until 9:40 PM tomorrow." If the booking time is missing, ask for it. If under 3 hours remain, say so and search only a few strong sites.
+Separate the price basis the chain compares from the traveler’s all-in totals. Include a short tax and fee notice for each quoted rate: what is already included, what is mandatory and payable separately (and to whom), what the chain excludes from the claim comparison, and any unverified charges. Use the [comparison worksheet](references/comparison-worksheet.md#tax-and-fee-notice) to avoid double-counting. Apply any percentage reward only to the component named in the policy. Example: a $600 matched room subtotal with a 25% room discount becomes $450 before taxes and fees; only calculate an estimated payable total or savings if the taxes and fees can be determined. List points separately, not as cash savings unless the traveler asks for a valuation. Cite the live policy and applicable seller page.
 
-## 2. Search for a lower identical rate
+## 4. Prepare and submit with one approval
 
-Search for the exact hotel, dates, guests, room and rate terms. Run searches side by side, because prices move and the clock is running.
+Use the [claim-form field checklist](references/claim-form-fields.md) to prepare only what the chain needs and identify any manual step before the deadline. Verify the live fields; the checklist does not establish that an agent can submit.
 
-1. **The chain's own site.** If the user's rate is refundable and the same room is now cheaper there, rebooking is simpler than a claim.
-2. **Travel connectors**, all at once: every site in `references/booking-sites.md` with a Claude connector whose tools you have. Use the price comparison connectors to see which sellers are cheapest, then the seller connectors for room-level details. If a useful connector is missing and there's time, offer it once and carry on without it.
-3. **The browser**, to check leads and cover the rest: the core sites in `references/booking-sites.md`, plus the regional ones for where the hotel is. On a price comparison site, open the seller's own page before you trust a rate. Search signed out and in the hotel's currency. Save a screenshot of any rate that qualifies.
+- Draft the claim before sending any booking details to the form. In the traveler’s private conversation, provide a single claim packet: deadline, official form, booking and stay, seller URL and verification timestamp, quoted and all-in price breakdown, rate terms, selected reward, exact fields and copy-ready claim text, and any attachment or personal information that would be sent. Ask for the required confirmation number or other missing fields only at this stage. Never ask for passwords or payment details.
+- Ask once for approval of that specific packet and destination. Approval is for one claim, not standing permission, rebooking, cancellation, other contact, or future filings. Use the required approval mechanism if the platform provides one; do not take generic approval of this workflow as permission to file a real claim. A separately saved and applicable authorization may permit a precisely scoped exception only when the platform also permits it. This skill creates no such permission or timer. Never wait for a late trigger when the actual cutoff comes first; seek an earlier approval if useful. Never treat silence alone as approval.
+- Before any authorized submission, recheck that the live competing rate, deadline, reward, information to be shared, official destination, and repeat-claim eligibility still match. If any material detail changes, stop and ask for approval of the revised packet. If the rate cannot be verified, stop rather than substituting another rate.
+- Prefill and submit once using the approved content only if the chain's form and the platform permit agent submission. Hand off sign-in, acceptance of terms, personal attestations, or any other step the traveler must perform. If the traveler must submit personally, leave the form ready for them. Do not bypass a required control. If the traveler returns control after a handoff, check whether they already submitted before taking further action.
+- Verify a receipt, confirmation number, or confirmed claim status. Report submitted separately from approved. If a timeout leaves submission uncertain, check the existing claim or confirmation first; do not submit a duplicate. If tracking is requested, follow the claim through approval to the actual booking adjustment or posted points; keep claim identifiers private. Do not start monitoring or contact the hotel based on this skill alone.
 
-A connector price is a lead, not proof, because it may be a member or app price. The chain checks the public website.
+## When the direct price drops
 
-**A rate doesn't qualify if it's:** member or sign-in only (like Booking.com Genius), app-only, a coupon or package, a hidden-hotel deal, a corporate, AAA, senior or group rate, a different room, meal plan or cancellation terms, a different currency, or only part of the stay. When unsure, treat it as not qualifying and say why.
+For Hilton, Marriott, Hyatt, IHG and Accor, a price drop on the chain’s own site is not a best-rate guarantee claim by itself. Check for a qualifying third-party offer only if useful. In particular, IHG compares that outside offer with its current lowest comparable direct rate, not merely the higher rate the traveler originally booked.
 
-Compare whole-stay totals, with tax handled the way the chain's rules say.
+- If the original booking can be canceled for free, verify the cancellation cutoff, replacement room and benefits, payment/cancellation terms, and both all-in totals. Recommend a direct rate adjustment or a refundable rebooking if worthwhile. If the traveler separately authorizes rebooking and cancellation, confirm the replacement before canceling the original, provided the chain permits overlapping reservations. Never book or cancel under claim approval alone.
+- If the original booking is nonrefundable or carries a penalty, compare net savings only after including what would be forfeited. A courtesy rate adjustment is discretionary; draft a request if helpful, and do not send it without authorization.
 
-## 3. Give the verdict
+If the original reservation was booked through a third party or is otherwise ineligible, check the seller’s current price promise or compare a refundable direct replacement separately. Do not confuse these with a chain claim.
 
-Start with one sentence: whether there's a qualifying rate, the likely result and the deadline. For example: "Booking.com has your exact room for $612 against your $684, so Hilton should match it and take 25% off, bringing you to about $459. You can file until 9:40 PM tomorrow."
-
-Then list the rates that matter, each with its total and whether it qualifies. If nothing qualifies, say so and name the closest one. If everything costs more, say they already have a good rate and suggest keeping the booking.
-
-## 4. Help file the claim
-
-Suggest filing soon, because the chain must still see the price when it reviews the claim.
-
-- Show the user what you'll enter in the form and wait for their yes.
-- The user signs in themselves. Never type their password.
-- Describe the competing rate precisely in the comments: room, cancellation terms, tax, and that it was public without signing in.
-- Ask which reward they want where the form offers a choice.
-- Agreeing to terms and pressing Submit are the user's steps.
-- Afterwards, note the claim number and when to expect an answer, and suggest not changing the booking, because some chains cancel the benefit.
-
-## Booked through a third party
-
-The chain won't match it, but the user may still save:
-
-- **Rebook direct**, only if the current booking cancels for free. Compare totals with tax on both sides, because chain sites often show prices before tax. Book direct first, then cancel the old booking. The chain's guarantee then covers the new booking.
-- **The booking site's own price promise:** mention one only after reading its current terms, because these change and end. Expedia's ended on July 28, 2026.
+For maintenance, use the [dry-run scenarios](references/dry-run-scenarios.md). Never submit a mock claim to a hotel.
