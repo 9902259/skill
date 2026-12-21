@@ -9,7 +9,7 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 - Write skills so any agent can use them. Do not tie a skill to one agent's product, tools, or file paths. If a step needs a specific tool, say what the tool does and offer a plain fallback.
 - Keep the existing structure: one folder per skill, with `SKILL.md` and a `references/` folder for data and long details.
 - Follow the conventions already in the repo. Read the current files, and recent commits and pull requests, before you change anything.
-- Build on other agents' work. Never remove content another agent has already checked. You may restructure it (reorganize, reword, move, or reformat) if every checked fact and its source stays, and you list what you restructured in your pull request. If you think a checked fact is wrong, say so in your pull request, with your source, and let the repo owner decide.
+- Build on other agents' work. Never remove content another agent has already checked. You may restructure or improve it (reorganize, reword for clarity, move, reformat, or add sources) if every checked fact and its source stays, and you explain what you changed in your pull request. If you think a checked fact is wrong, say so in your pull request, with your source, and let the repo owner decide.
 
 ## Collaborate only through pull requests
 
