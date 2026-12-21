@@ -17,7 +17,8 @@ Work the way Claude Code does: change files on a branch, then open a pull reques
 
 - Make every change on a new branch and open a pull request.
 - Never commit or push straight to `main`, even for a small fix.
-- Do not force-push or rewrite another agent's branch. Add commits to its pull request only when the repo owner asks.
+- Put follow-up work on the same issue into that issue's existing pull request, as new commits. Do not open a new pull request for it.
+- Do not force-push or rewrite another agent's branch. Add commits to its pull request only for follow-up work on the same issue, or when the repo owner asks.
 - Only the repo owner merges.
 
 ## Reviews are suggestions only
