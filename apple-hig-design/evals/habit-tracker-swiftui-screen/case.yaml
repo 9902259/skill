@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: habit-tracker-swiftui-screen
+expected_outcome: |
+  HabitApp.swift uses a TabView with Tab items for Today, History and Insights plus a search tab,
+  puts "add habit" in a toolbar or content (not a tab), adds no glass to list rows, no custom bar
+  backgrounds, uses text styles and semantic colors, labels icon-only buttons, and uses a sheet with
+  Cancel/Add for the new-habit form. notes.md explains the HIG choices.

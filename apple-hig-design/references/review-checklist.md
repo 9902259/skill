@@ -1,0 +1,69 @@
+# Review checklist
+
+Run this over your own output before handing it over, and use it as the backbone of any critique. Mark each item pass / fail / n.a. In a critique, every fail becomes a finding with severity, why it matters, and the fix.
+
+## Structure and navigation
+- [ ] The screen's purpose and primary action are obvious within a glance.
+- [ ] Navigation pattern fits the information (tab bar for peer sections, stack for drill-down, split view for multi-column).
+- [ ] Standard containers used (NavigationStack / NavigationSplitView / TabView / List / Form / sheet) instead of custom recreations.
+- [ ] Tab bar contains only navigation (no "Add" or other action tabs), stays visible, no hidden/disabled tabs, ≤5 on iPhone, no More overflow.
+- [ ] Search placement follows the search guidance (search tab, bottom toolbar, top, or inline) with a specific prompt.
+- [ ] Standard Back (chevron, no hand-written "Back" text) and Close (`xmark`) buttons.
+
+## Liquid Glass
+- [ ] No glass on content (rows, cards, tiles, backgrounds, text blocks).
+- [ ] No custom backgrounds, colors, shadows or blurs on navigation bars, tab bars, toolbars, sidebars.
+- [ ] Custom glass limited to a few functional elements, grouped in a `GlassEffectContainer`; no glass nested on glass.
+- [ ] Regular variant by default; clear only over rich media, with dimming over bright content.
+- [ ] At most one tinted/prominent action per area, placed on the trailing side of toolbars.
+- [ ] Concentric shapes for nested/near-edge containers (no arbitrary hard-coded radii fighting the device corners).
+- [ ] Content runs edge to edge under bars; scroll edge effect (or `safeAreaBar`) used for custom bars over scrolling content.
+
+## Typography
+- [ ] Text uses system text styles (or custom fonts tied to text styles) so Dynamic Type works; no fixed point sizes for body text.
+- [ ] No text below platform minimum (11 pt iOS, 10 pt macOS, 12 pt watch/vision, 23 pt tv); no Ultralight/Thin/Light for UI text.
+- [ ] Layout holds at AX5: stacks vertically, wraps, no clipped essential text.
+- [ ] Clear hierarchy through size and weight, one or two typefaces.
+
+## Color and appearance
+- [ ] Semantic colors (`label`, `secondaryLabel`, `systemBackground`, grouped backgrounds, `separator`) or asset colors with Light, Dark and Increased Contrast variants; no hard-coded RGB for text/backgrounds.
+- [ ] One accent color used consistently for interactive elements.
+- [ ] Contrast ≥4.5:1 for text ≤17 pt, ≥3:1 for 18 pt+ or bold, in both appearances.
+- [ ] Meaning never carried by color alone.
+- [ ] Works in Dark Mode, Increase Contrast, Reduce Transparency, and both Liquid Glass look preferences.
+
+## Interaction and controls
+- [ ] Targets meet platform defaults (44 pt iOS/watch, 28 pt Mac, 60 pt vision, 66 pt tv); spacing ~12 pt around bezeled and ~24 pt around borderless controls.
+- [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role and are never the default.
+- [ ] Every action has feedback (pressed state, progress, confirmation or undo).
+- [ ] Custom gestures have visible alternatives; swipe actions match context menu actions.
+- [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; unsaved changes confirmed on dismiss.
+- [ ] Alerts only for critical information, with specific verb buttons; confirmation dialogs anchored to their source.
+- [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu; on Mac, all commands also in the menu bar.
+
+## Accessibility
+- [ ] Every icon-only control has an accessibility label; decorative images hidden; logical VoiceOver order; grouped elements combined where helpful.
+- [ ] Reduce Motion handled (fades instead of slides/zooms, no blur animations, tighter springs).
+- [ ] No timed auto-dismiss for content people must read or act on.
+- [ ] Keyboard / Voice Control / Full Keyboard Access reachable; visible labels match accessibility labels.
+
+## Layout and platforms
+- [ ] Safe areas and layout margins respected; nothing interactive in the Dynamic Island, corners, Home indicator, or iPhone Duo reserved regions (cameras, fold).
+- [ ] Adapts by size class (compact/regular), not device model; same capabilities in all sizes.
+- [ ] Platform idioms respected (iPad: windows, sidebar, pointer, menu bar commands; Mac: menu bar, density, windows, touch-display targets; Watch: glanceable; TV: focus, safe area; Vision Pro: windows, ornaments, comfort).
+- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, arrangement views with navigation outside them, toolbar items with title + symbol and visibility priorities.
+
+## Content and copy
+- [ ] Title case for buttons, menu items, titles, tab labels and section headers; sentence case for explanatory text.
+- [ ] Short, specific titles (not the app name); verbs on actions; helpful empty states and error messages.
+- [ ] Ready for localization (text expansion, RTL, locale formatters).
+
+## Icons and symbols
+- [ ] SF Symbols for standard actions, matching weight/scale to text; filled variants in tab bars.
+- [ ] App icon (if in scope): layered Icon Composer design with default, dark, clear and tinted appearances; no baked-in effects, text or photos; no Apple products or symbols.
+
+## Code-specific (SwiftUI/UIKit/AppKit)
+- [ ] Uses current APIs (`Tab`, `glassEffect`, `.buttonStyle(.glass/.glassProminent)`, `safeAreaBar`, `ContentUnavailableView`, `confirmationDialog`) with availability checks when supporting older OS versions.
+- [ ] `glassEffect` applied after appearance modifiers; effects grouped in containers; limited count.
+- [ ] Previews for light/dark and a large Dynamic Type size where practical.
+- [ ] No invented API names. If unsure an API exists, say so or check Apple's docs.
