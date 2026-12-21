@@ -115,7 +115,17 @@ watchOS, tvOS and visionOS have their own tables; fetch https://developer.apple.
 Red, Orange, Yellow, Green, Mint, Teal, Cyan, Blue, Indigo, Purple, Pink, Brown (plus grays). Each has Light, Dark and increased-contrast variants. Example (2025 values): Blue is about RGB 0,136,255 in light and 0,145,255 in dark. Use `Color.blue`/`UIColor.systemBlue` and never copy the numbers into code.
 
 ### Contrast
-- Native: use the size/weight guidance in [Apple HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility). Target at least 4.5:1 for body and small text, including small bold labels, when practical. Check light, dark, Increase Contrast, and representative backgrounds behind translucent text. On the web, apply [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): 4.5:1 for normal text, 3:1 for large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to the criterion’s exceptions.
+Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), which lists the WCAG Level AA values that Accessibility Inspector uses:
+
+| Text size | Text weight | Minimum contrast ratio |
+|-----------|-------------|------------------------|
+| Up to 17 pt | All | 4.5:1 |
+| 18 pt | All | 3:1 |
+| All | Bold | 3:1 |
+
+- Check both light and dark appearances. If the default colors fall short, at least provide a higher-contrast scheme when Increase Contrast is on. Also check representative backgrounds behind translucent text.
+- Aim higher than the minimum for body text and for small bold labels; that is advice, not Apple's rule.
+- On the web, apply [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): 4.5:1 for normal text, 3:1 for large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to the criterion’s exceptions. These are the same AA ratios as Apple's table, with sizes measured in CSS pt.
 - Non-text UI (icons that carry meaning, control boundaries) should reach at least 3:1 against adjacent colors.
 - Text on glass: rely on system vibrant label colors; verify legibility over bright, dark and busy content.
 
