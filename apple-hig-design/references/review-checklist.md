@@ -28,7 +28,7 @@ Run this over your own output before handing it over, and use it as the backbone
 ## Color and appearance
 - [ ] Semantic colors (`label`, `secondaryLabel`, `systemBackground`, grouped backgrounds, `separator`) or asset colors with Light, Dark and Increased Contrast variants; no hard-coded RGB for text/backgrounds.
 - [ ] One accent color used consistently for interactive elements.
-- [ ] Contrast ≥4.5:1 for text ≤17 pt, ≥3:1 for 18 pt+ or bold, in both appearances.
+- [ ] Contrast verified in both appearances over the actual background. Apply the native Apple guidance or, for web, WCAG 1.4.3 (4.5:1 for normal text, 3:1 only for qualifying large text).
 - [ ] Meaning never carried by color alone.
 - [ ] Works in Dark Mode, Increase Contrast, Reduce Transparency, and both Liquid Glass look preferences.
 
@@ -37,7 +37,7 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role and are never the default.
 - [ ] Every action has feedback (pressed state, progress, confirmation or undo).
 - [ ] Custom gestures have visible alternatives; swipe actions match context menu actions.
-- [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; unsaved changes confirmed on dismiss.
+- [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; dirty Cancel asks before closing; Keep Editing preserves the draft; Discard closes without saving; swipe and other close paths cannot silently discard edits.
 - [ ] Alerts only for critical information, with specific verb buttons; confirmation dialogs anchored to their source.
 - [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu; on Mac, all commands also in the menu bar.
 

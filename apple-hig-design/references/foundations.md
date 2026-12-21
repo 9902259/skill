@@ -115,7 +115,7 @@ watchOS, tvOS and visionOS have their own tables; fetch https://developer.apple.
 Red, Orange, Yellow, Green, Mint, Teal, Cyan, Blue, Indigo, Purple, Pink, Brown (plus grays). Each has Light, Dark and increased-contrast variants. Example (2025 values): Blue is about RGB 0,136,255 in light and 0,145,255 in dark. Use `Color.blue`/`UIColor.systemBlue` and never copy the numbers into code.
 
 ### Contrast
-- Minimum (WCAG AA style): 4.5:1 for text up to 17 pt; 3:1 for text 18 pt and larger, and for bold text. Aim higher for body text. Check both appearances and with Increase Contrast.
+- Native: use the size/weight guidance in [Apple HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility). Target at least 4.5:1 for body and small text, including small bold labels, when practical. Check light, dark, Increase Contrast, and representative backgrounds behind translucent text. On the web, apply [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): 4.5:1 for normal text, 3:1 for large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to the criterion’s exceptions.
 - Non-text UI (icons that carry meaning, control boundaries) should reach at least 3:1 against adjacent colors.
 - Text on glass: rely on system vibrant label colors; verify legibility over bright, dark and busy content.
 

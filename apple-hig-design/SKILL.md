@@ -16,7 +16,7 @@ The guidance here was checked against Apple's official pages in December 2026 (i
 Before designing, know (or pick and state a sensible default for):
 
 - **Platform(s) and devices.** iPhone, iPhone Duo, iPad, Mac (pointer, keyboard and touch display), Apple Watch, Apple TV, Vision Pro. Each has its own idioms; read `references/platforms.md` for the ones in play.
-- **Deployment target.** Liquid Glass arrived with the 26 releases (June 2025). If the app must also run on 18 or earlier, say how the design degrades, or that the team can keep the old look with the `UIDesignRequiresCompatibility` Info.plist key.
+- **Deployment target.** Liquid Glass arrived with the 26 releases (June 2025). If the app must also run on 18 or earlier, say how the design degrades, using the system appearance and availability checks. The temporary `UIDesignRequiresCompatibility` key is ignored by the SDK 27 builds Apple lists; see the compatibility note in the Liquid Glass reference.
 - **Output the person wants.** A written spec, SwiftUI code, UIKit/AppKit code, an HTML/web prototype, a critique of existing work, or Figma direction. Match it; don't hand back an essay when they asked for code.
 - **The job of the screen.** What is the content, and what is the one most likely action? Apple design starts from purpose (see the design principles in `references/foundations.md`).
 
@@ -66,7 +66,7 @@ These come up in almost every task. Each has a reason; keep the reason in mind f
 6. **Tab bars navigate; toolbars act.** Never put actions in a tab bar. Keep the tab bar visible across sections, use short single-word labels with filled SF Symbols, and give search its own tab with `Tab(role: .search)` when search spans the app.
 7. **Hierarchy through the system's type, color and symbols.** Use text styles (body is 17 pt on iOS, 13 pt on macOS) so Dynamic Type works; use semantic colors (`label`, `secondaryLabel`, `systemBackground`...) so Dark Mode and Increase Contrast work; use SF Symbols so icons scale and match text weight.
 8. **Comfortable targets.** 44x44 pt on iPhone/iPad/Watch (28x28 absolute minimum), 28x28 pt on Mac, 60x60 pt on Vision Pro, 66x66 pt on TV. Leave about 12 pt around bezeled controls and 24 pt around borderless ones.
-9. **Contrast.** At least 4.5:1 for text up to 17 pt, 3:1 for 18 pt and up or bold, in light and dark. Never use color as the only signal.
+9. **Contrast.** Check contrast in light and dark and over the actual content. Apply Apple’s native size/weight guidance on Apple platforms and WCAG thresholds for web; they are not interchangeable. Never use color as the only signal.
 10. **Concentric shapes.** Corners of nested elements share a center with their container and, ultimately, the device's corners. Use `ConcentricRectangle` / `.rect(corners:isUniform:)` or UIKit's corner configuration instead of hard-coded radii.
 11. **Adapt by size class, not device.** Layout decisions follow the space available. Keep functionality the same as space changes; show more of it when there's room (tab bar to sidebar, more toolbar items, a second column).
 12. **Familiar beats clever.** Standard Back and Close buttons (symbols, no hand-written "Back" text), Cancel on the leading edge and Done on the trailing edge of sheets, swipe to dismiss, swipe actions that match the top of the context menu. People already know these.

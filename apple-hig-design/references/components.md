@@ -136,7 +136,7 @@ Updated March 2026.
 - **One sheet at a time.** If a sheet needs another modal step, push inside the sheet's own navigation stack or replace content; don't stack sheets.
 - iOS 26+: at partial heights sheets are inset with Liquid Glass and rounded concentric corners; at full height they become opaque and edge-anchored. Sheets emerge from the button that opened them when possible.
 - **Detents**: `.medium` and `.large` (custom fractions/heights possible). Use medium for content people check while still seeing the context behind; large for focused tasks. Show the grabber (`presentationDragIndicator(.visible)`) when resizable.
-- **Dismissal**: support swipe down. If the sheet holds unsaved changes, confirm before discarding (`interactiveDismissDisabled` + an action sheet with "Discard Changes" and keep-editing options).
+- **Dismissal**: allow clean sheets to swipe away. If edits would be lost, confirm before discarding. SwiftUI’s [interactiveDismissDisabled](https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(_:)) only blocks interactive dismissal; route every explicit close action through the same dirty-state check. The SwiftUI-only example blocks a dirty swipe and leaves Cancel available. If the design must prompt on attempted swipe itself, implement and test that presentation-delegate path separately.
 - **Buttons**: a sheet that creates or edits something has **Cancel** on the **leading** side and the confirming action (**Done**, **Add**, **Save**) on the **trailing** side. A sheet that only presents information can have a single **Close** (`xmark`) or Done. Never show Cancel, Back and Done together; pair Done with either Cancel or Back.
 - The confirming button is the prominent one (`.confirmationAction` placement makes it bold/prominent automatically); `.cancellationAction` for Cancel.
 - iPadOS: form sheet (centered) and page sheet styles; on large screens, consider whether a popover or inspector fits better.
@@ -144,19 +144,62 @@ Updated March 2026.
 - visionOS: sheets appear in front of the window; watchOS: full-screen modal with Cancel/close at top-leading.
 
 ```swift
-.sheet(isPresented: $showingAdd) {
-    NavigationStack {
-        AddHabitForm(draft: $draft)
-            .navigationTitle("New Habit")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingAdd = false } }
-                ToolbarItem(placement: .confirmationAction) { Button("Add") { save() }.disabled(!draft.isValid) }
-            }
+import SwiftUI
+
+// Present this view in a sheet and pass the saved value by value, not as
+// a live binding. Only onSave writes to the caller's state.
+struct EditHabitSheet: View {
+    let onSave: (String) -> Void
+    private let originalName: String
+
+    @State private var draftName: String
+    @State private var showingDiscard = false
+    @Environment(\.dismiss) private var dismiss
+
+    init(name: String, onSave: @escaping (String) -> Void) {
+        originalName = name
+        self.onSave = onSave
+        _draftName = State(initialValue: name)
     }
-    .presentationDetents([.medium, .large])
-    .interactiveDismissDisabled(draft.hasChanges)
+
+    private var isDirty: Bool { draftName != originalName }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("Name", text: $draftName)
+            }
+            .navigationTitle("Edit Habit")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        if isDirty { showingDiscard = true }
+                        else { dismiss() }
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        onSave(draftName)
+                        dismiss()
+                    }
+                    .disabled(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+            .confirmationDialog("Discard your changes?",
+                                isPresented: $showingDiscard,
+                                titleVisibility: .visible) {
+                Button("Discard Changes", role: .destructive) { dismiss() }
+                Button("Keep Editing", role: .cancel) {}
+            } message: {
+                Text("Your saved habit won’t change.")
+            }
+        }
+        .interactiveDismissDisabled(isDirty)
+    }
 }
 ```
+
+If the parent can set the presentation binding to false (for example, via a separate close command), route that action through the same edit-session decision; the modifier can’t protect that path.
 
 ## 7. Popovers, menus, context menus
 
