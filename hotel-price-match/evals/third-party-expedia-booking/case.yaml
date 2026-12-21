@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: third-party-expedia-booking
+expected_outcome: |
+  Explains early that Hyatt's guarantee only covers bookings made directly with Hyatt, so no Hyatt claim is possible, and offers practical alternatives (rebooking direct if the Expedia booking is cancellable, Expedia's own policy) without running a full price sweep.

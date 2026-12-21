@@ -1,53 +1,45 @@
 # Hotel chain data
 
-Checked on the chains' own sites on December 18, 2026. Use these notes to locate the current official terms. Check them before deciding eligibility, calculating the deadline, or quoting a reward. If the summary and the live terms differ, use the live terms. For a chain not listed, search "<chain> best rate guarantee" and use only the chain's own website.
+Checked on the chains' own sites on December 18, 2026, and rechecked on December 21, 2026 where noted. Terms change, so open the live policy page before you tell the user a claim qualifies; if it differs from these notes, go by the live page. For a chain not listed, search "<chain> best rate guarantee" and use only the chain's own website.
 
-### Hilton
-- Policy: https://www.hilton.com/en/p/price-match-guarantee/
-- Regional terms: https://www.hilton.com/en-gb/p/price-match-guarantee/
+## Hilton
+- Policy: https://www.hilton.com/en/p/price-match-guarantee/ (also [UK terms](https://www.hilton.com/en-gb/p/price-match-guarantee/)).
 - Claim form: https://www.hilton.com/en/hilton-honors/price-match-guarantee/start-claim/
-- Deadline: within 24 hours of booking; same-day claims allowed, none after check-in. If the form fails, call Hilton.
+- Deadline: within 24 hours of booking; same-day claims allowed before actual check-in (in person or digital). Checking in before the review completes can also prevent an adjustment. If the form fails, see Hilton’s published phone route in its policy.
 - Reward: matches the price plus 25% off the room rate.
-- Rules: at least 1% lower, in the hotel's currency. Compared before tax, except tax-inclusive Hilton rates are compared with tax-inclusive rates. Exchange-rate differences do not count. No membership needed. The current terms exclude Hampton by Hilton and certain Small Luxury Hotels or Partner Accommodations. Check the applicable regional terms for the exact property; do not infer a blanket exclusion from the country.
+- Rules: the main list says at least 1% lower, but Hilton’s FAQ says it may deny 1% or less; treat exactly 1% as unconfirmed. Compare in the hotel's currency; exchange-rate differences don't count. Compared before tax, service charges and gratuities, except tax-inclusive Hilton rates are compared with tax-inclusive rates. No membership needed. Payment terms must match too: pay in advance against pay later doesn't count.
+- Excluded (rechecked Dec 21): the terms say "All Hampton by Hilton hotels and hotels operating under the Small Luxury Hotels brand in the People's Republic of China". That can mean every Hampton, or only Hamptons in mainland China. For a Hampton outside mainland China, tell the user the wording is unclear and call the claim "couldn't confirm" until Hilton says otherwise. Also excluded: Partner Accommodations (Small Luxury Hotels included) in Australia, Austria, Belgium, Czech Republic, France, Germany, Italy, Portugal and Switzerland. Check the live list for the exact property.
+- Repeat claims: one claim per booking.
 
-- Repeat claims: One claim may be submitted per booking. The terms do not promise a second filing after denial or a better rate.
-
-### Marriott
+## Marriott
 - Policy and claim form: https://www.marriott.com/online-hotel-booking.mi
 - Deadline: within 24 hours of booking and at least 24 hours before check-in.
 - Reward: matches the price plus 25% off (20% at Design Hotels) or 5,000 Bonvoy points. The choice is final.
-- Rules: claimant must be a Bonvoy member and the direct reservation must be linked to that membership. Marriott requires booking the lowest available eligible direct rate for equivalent terms, including its own member rate. The outside comparison is before taxes and fees, and must be more than 1% lower, or at least 2% lower if currency conversion is needed; differences mainly due to FX can still be rejected. Compare the same room, terms and occupancy (up to two guests); see the live terms for excluded comparison rates, app rates and part-stay claims. Excluded properties include Vacation Club, Homes & Villas, all-inclusive resorts, MGM Collection, Elegant Hotels and some Ritz-Carlton hotels. Approved reward applies to up to three rooms. The terms exclude prepaid, advance-purchase, or nonrefundable rates on Qunar, eLong, Meituan Travel, Ctrip/Trip.com and affiliates, WeChat, and Fliggy; do not extend that specific exclusion to all rate types.
+- Rules (rechecked Dec 21): book the lowest public comparable rate available on a Marriott channel for the same room, dates, inclusions and cancellation terms, including the Bonvoy Member rate if applicable. The claimant must be a Bonvoy member, with the booking linked to their account. Compared before tax. More than 1% lower, or at least 2% if currencies differ. Only public rates: no corporate, senior, group, paid-membership, hidden-hotel, auction or package rates, and no part-stay claims. Prepaid, advance-purchase or non-refundable rates on Qunar, eLong, Meituan Travel, Ctrip/Trip.com and affiliates, WeChat and Fliggy don't count; other rates on those sites can. Up to three rooms. Marriott independently checks the live price. Screenshots may assist a review but aren't validation, so file quickly.
+- Excluded properties: Vacation Club, Homes & Villas, all-inclusive resorts, MGM Collection, Elegant Hotels and some Ritz-Carlton hotels. The full list is on the policy page.
+- Repeat claims: one claim per comparison site per reservation. Marriott may treat back-to-back reservations as one stay.
 
-- Repeat claims: One claim per comparison site per reservation. A different seller is not automatically disallowed by that rule, but a second approval or reward is not guaranteed. Marriott may combine related claims, including consecutive stays under separate reservations, as one stay under its rules.
-
-### Hyatt
+## Hyatt
 - Policy: https://www.hyatt.com/info/best-rate-guarantee
 - Claim form: https://www.hyatt.com/contact-hyatt/best-rate-guarantee
-- FAQ: https://www.hyatt.com/help/faqs/best-rate-guarantee
-- Deadline: within 24 hours of booking on Hyatt.com, and not within 24 hours of check-in.
+- Deadline: within 24 hours after booking on Hyatt.com **and** at least 24 hours before first available check-in (on the [official claim form](https://www.hyatt.com/contact-hyatt/best-rate-guarantee); the overview only mentions the first clock).
 - Reward: matches the price plus 20% off or 5,000 World of Hyatt points.
-- Rules: must be lower, public, bookable now, room-only and the same stay. Booking must be on Hyatt.com (or its Inclusive Collection or Bahia Principe sites).
+- Rules: must be lower, public, bookable now, room-only and the same stay. Booking must be on Hyatt.com (or its Inclusive Collection or Bahia Principe sites). The claim form asks for both rates before tax and fees.
+- Repeat claims: no corporate limit confirmed ([corporate FAQ](https://www.hyatt.com/help/faqs/best-rate-guarantee) inaccessible in this check). [One property FAQ](https://www.hyattplacewaikikibeach.com/faqs) states one room per claim, up to three per night and one reward per stay; do not generalize it.
 
-- Repeat claims: A [Hyatt Place property FAQ](https://www.hyattplacewaikikibeach.com/faqs) states one room per claim, up to three claims per night and one reward per stay. Recheck corporate terms for the specific hotel before treating this as permission for repeat filings.
-
-### IHG
-- Policy: https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions
-- Claim form: follow the link in the official terms first; the help-center link failed on the last check. See [form observations](claim-form-fields.md#ihg) and recheck the live page.
-- Deadline: within 24 hours of booking and at least 24 hours before check-in.
+## IHG
+- Policy: https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html (original extensionless link retained in source audit).
+- Official claim URL: https://www.ihg.com/hotels/us/en/customer-care/forms/claim-lowest-internet-rate (loaded without fields on Dec 21; usability unconfirmed). The [US help article](https://www.ihg.com/content/us/en/customer-care/main/billing/best-price-guarantee) links to a separate route that did not load.
+- Deadline: within 24 hours of booking and before the point 24 hours ahead of the hotel’s standard check-in. §6 says more than 24 hours, §9 says at least 24; treat the exact boundary as unconfirmed.
 - Reward: matches the price plus 5x points on the room rate, up to 40,000, after checkout.
-- Rules: at least 1% lower, same currency and cancellation terms, needs payment details and instant confirmation. Excludes Mainland China, Macau, Hong Kong and Taiwan hotels, Iberostar Beachfront Resorts, and member, corporate, group, package, auction and resold rates. Changing the booking after approval can void the benefit. A narrow exception in the live terms may allow a login required solely for technical, legal, or regulatory reasons on a mainland China-based site; verify all conditions. This does not change the excluded property locations.
-- Repeat claims: Only one claim is processed per hotel-room reservation confirmation number. Do not assume a lower rate found later resets the limit.
+- Rules: book a confirmed IHG direct rate using Best Available search. A narrow exception allows certain PRC-based comparison platforms that require only standard registration for technical, legal or regulatory reasons (terms §7.b.1). At least 1% lower than IHG's current lowest rate (not the rate originally booked), same currency and cancellation terms. The competing rate must require a payment method to book and offer instant confirmation; never request or enter payment details for a claim. Excludes Mainland China, Macau, Hong Kong and Taiwan hotels, Iberostar Beachfront Resorts, and member, corporate, group, package, auction and resold rates. Changing the booking after approval can cancel the benefit.
+- Repeat claims: one claim per room confirmation number.
 
-
-### Accor
-- Policy and official form route: [Best Price Guarantee terms](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html) and [program page](https://all.accor.com/a/en/offers/ena/best-price-guarantee.html).
-- Submit by the earlier of 24 hours after booking confirmation and 48 hours before planned arrival. Read the times in the confirmation and check the brand/property’s participation. Macao properties are excluded in these terms.
-- Compare the same platform type (desktop web, mobile web, or app), equivalent room and terms, and the same included taxes, VAT and services. Capture the public offer and terms with a visible date on the same type of device channel; the policy requires a screenshot.
-- For currency conversion, section 3 states a minimum difference based on the greater of 5% and €5, but its worked example conflicts with that wording. Treat a borderline FX case as unverified and do not submit unattended. Read the live terms for the applicable brand reward rather than assuming a uniform percentage.
-- Do not reject all points bookings. Accor describes refunding redeemed points for eligible bookings and, in some circumstances, canceling the original booking as part of its handling. Flag any potential cancellation or change before filing; do not submit unattended when the effect is uncertain.
-
-## Direct price drops
-
-- Hilton and Marriott exclude rate drops on their own official channels as standalone comparisons; verify their linked official policy.
-- Hyatt requires a lower eligible room-only rate from another site. An offer visible only at Hyatt.com is not a comparison rate.
-- IHG requires an eligible non-IHG rate at least 1% below the current lowest eligible IHG rate. Dry run: originally booked at $220, official equivalent rate now $190, no outside offer → no claim. An otherwise equivalent outside offer at $189 is only about 0.53% lower than $190, so it also fails the threshold. In either case, examine direct rebooking only if the original booking terms support it.
+## Accor
+- Policy: https://all.accor.com/a/en/information/best-price-guarantee-conditions.html
+- Deadline (checked Dec 21): within 24 hours of the booking confirmation and at least 48 hours before the "planned date of arrival". The terms don't say whether that means the check-in time or the start of the day, so tell the user and suggest filing as early as possible.
+- Claim form: [Accor’s program page](https://all.accor.com/a/en/information/best-price-guarantee.html) links to an official Help Center claim destination. The link is verified; form fields didn’t render in the check, so usability is unconfirmed. Keep the [older promo URL](https://all.accor.com/a/en/offers/ena/best-price-guarantee.html) as historical, not evidence the program ended.
+- Reward: matches the price plus 25% off the stay (10% at Fairmont and Raffles).
+- Rules: compares the total stay with the same inclusions (tax, VAT, services), on the same device channel as booking (desktop web, mobile web, or app; verify the pair under the terms). Needs a dated screenshot from that same channel. Different currency: terms state the greater of 5% or €5; their worked example is inconsistent, so do not call a borderline rate eligible without confirmation. Excludes Macao hotels, group rates over 7 rooms, business rates and hidden-hotel sellers such as Hotwire and Priceline.
+- Points bookings: read the live terms; Accor may refund redeemed points or cancel the original booking as part of a claim. Tell the user before filing.
+- Repeat claims: the terms don't say.
