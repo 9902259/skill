@@ -1,6 +1,6 @@
 ---
 name: hotel-price-match
-description: Find a lower rate for a hotel stay booked directly with a chain (Hilton, Marriott, Hyatt, IHG, Accor and others) and help file its price-match or best rate guarantee claim before the deadline. Use when the user just booked a hotel, saw it cheaper on another site, shares a hotel confirmation to save money, says the chain's own price dropped, or asks whether a rate or booking qualifies for a chain's guarantee, even without saying "price match". Not for finding or booking a new hotel.
+description: Find a lower rate for a hotel stay booked directly with a chain (Hilton, Marriott, Hyatt, IHG, Accor and others) and help file its price-match claim (also called a best rate guarantee, best price guarantee or lowest internet rate guarantee) before the deadline. Use when the user just booked a hotel, saw it cheaper on another site, shares a hotel confirmation to save money, says the chain's own price dropped, or asks whether a rate or booking qualifies for a chain's guarantee, even without saying "price match". Not for finding or booking a new hotel.
 ---
 
 # Hotel Price Match
@@ -13,7 +13,8 @@ Read these when you need them:
 - `references/booking-sites.md`: which sites to search for the hotel's region, which have connectors, and each site's quirks. Read it before you search.
 - `references/taxes-and-fees.md`: how each chain compares prices, how to read taxes, and the math for rewards and points.
 - `references/claim-form-fields.md`: what each chain's claim form asks for and which steps are the user's.
-- `references/test-scenarios.md`: tricky cases to recheck whenever you change this skill.
+
+`references/test-scenarios.md` holds tricky cases for whoever maintains this skill; you don't need it to help a user.
 
 ## 1. Check the booking and the deadline
 
@@ -29,7 +30,13 @@ Stop early if no claim is possible, and say why:
 - **Only the chain's own price dropped:** go to "When the chain's own price drops" below.
 - **Already claimed for this booking:** check the chain's repeat-claim limit before suggesting another, and never promise a second reward.
 
-**Deadline:** use the chain's rule. For most chains it's the earlier of 24 hours after booking and 24 hours before check-in. Hilton allows claims on the day of arrival, up to check-in, digital check-in included. Accor's is the earlier of 24 hours after the confirmation and 48 hours before the planned arrival. Use the dates and times on the confirmation; if the arrival time is only approximate, call that cutoff an estimate and suggest filing well before it. Start from the booking time on the confirmation, never the time it was forwarded. When the booking time and check-in time are in different time zones, convert both before comparing. Give the result as a clock time in the user's time zone, like "You can file until 9:40 PM tomorrow." If the booking time is missing, ask, and call any deadline an estimate until you have it. If under 3 hours remain, say so first and search only a few strong sites.
+**Deadline:** use the chain's rule in `references/hotel-chains.md`.
+
+- **Marriott, IHG and most others:** the earlier of 24 hours after booking and 24 hours before check-in.
+- **Hilton and Hyatt:** 24 hours after booking. Hilton has no 24-hours-before-check-in rule, but no claim counts after check-in, digital check-in included.
+- **Accor:** the earlier of 24 hours after the confirmation and 48 hours before the planned arrival. If the arrival time is only approximate, call that cutoff an estimate and suggest filing well before it.
+
+Start from the booking time on the confirmation, never the time it was forwarded. Convert times in different time zones before comparing them. Give the result as a clock time in the user's time zone, like "You can file until 9:40 PM tomorrow." If the booking time is missing, ask, and call the deadline an estimate until you have it. If under 3 hours remain, say so first and search only a few strong sites.
 
 ## 2. Search for a lower identical rate
 
@@ -37,7 +44,7 @@ Search for the exact hotel, dates, guests, room and rate terms. Run searches sid
 
 1. **The chain's own site.** Note the current direct price. If it has dropped, see "When the chain's own price drops".
 2. **Travel connectors**, all at once: every site in `references/booking-sites.md` that has a connector in your current tool list, whatever app you're running in. Use the price comparison connectors to see which sellers are cheapest, then the seller connectors for room-level details. If a useful connector is missing and there's time, offer it once and carry on without it.
-3. **The browser**, to check leads and cover the rest: the core sites plus the regional ones for where the hotel is. Open the seller's own page before you trust a rate, and go as far as the last page before personal or payment details so you see the full price. Search signed out and in the hotel's currency. Save a screenshot of any rate that qualifies, with no account or payment details in it.
+3. **The browser**, to check leads and cover the rest: the core sites plus the regional ones for where the hotel is. Open the seller's own page before you trust a rate, and go as far as the last page before personal or payment details so you see the full price. Search signed out and in the hotel's currency. Save a screenshot of any rate that qualifies, with no account or payment details in it. Marriott doesn't accept screenshots and checks the price live, so for Marriott, file quickly instead.
 
 A connector or comparison-site price is a lead, not proof, because it may be a member or app price, or a different room. The chain checks the seller's public website.
 

@@ -32,4 +32,4 @@ Count each charge once. Add a charge only if it isn't already in the displayed t
 
 ## Evidence to keep
 
-Seller, link, time checked (with time zone), room, bed, guests, meals, cancellation terms, currency, price before tax, taxes and fees, all-in total, and a screenshot with no account or payment details. A screenshot helps the claim, but the chain still checks the live price.
+Seller, link, time checked (with time zone), room, bed, guests, meals, cancellation terms, currency, price before tax, taxes and fees, all-in total, and a screenshot with no account or payment details. A screenshot helps the claim at most chains (Accor requires one), but Marriott doesn't accept screenshots, and every chain still checks the live price.

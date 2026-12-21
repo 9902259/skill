@@ -2,7 +2,7 @@
 
 Checked on December 18, 2026. Connectors come and go, so your own tool list is what counts when you run: use a connector only if its tools are there.
 
-### How to use this list
+## How to use this list
 
 - **Sellers** take the booking themselves. A public rate on a seller's site can qualify for a price match.
 - **Price comparison sites** only show other sellers' prices. Use them to spot the cheapest seller quickly, then open that seller's own page and check the rate there, because the chain judges the seller's page, not the comparison site.
@@ -12,7 +12,7 @@ Checked on December 18, 2026. Connectors come and go, so your own tool list is w
 
 The Claude and ChatGPT columns say whether the site had its own connector or app in each directory when checked. They're a guide only: use whatever connectors your current tool list has, then confirm on the seller's public site.
 
-### Sellers
+## Sellers
 
 | Site | Where it's strongest | Core? | Claude connector | ChatGPT app | Notes |
 |---|---|---|---|---|---|
@@ -31,7 +31,7 @@ The Claude and ChatGPT columns say whether the site had its own connector or app
 | HotelTonight | US | Optional | No | No | Mostly same-day, app-first deals. |
 | CheapOair | US | Optional | No | Yes | |
 
-### Price comparison sites
+## Price comparison sites
 
 | Site | Where it's strongest | Core? | Claude connector | ChatGPT app | Notes |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ The Claude and ChatGPT columns say whether the site had its own connector or app
 
 The ChatGPT column was checked against ChatGPT's own app directory on December 18, 2026. Its listings can differ by country, which is why Tripadvisor shows as US only.
 
-### Regional sites
+## Regional sites
 
 Pick two or three that fit; you don't need all of them. None has a Claude connector.
 
