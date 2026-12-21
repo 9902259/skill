@@ -1,52 +1,55 @@
 # Booking site data
 
-Directory snapshot: December 18, 2026. Connector and app listings are leads, not requirements. Use tools available on your host and in your region; use the seller site when the connector cannot verify the comparable rate.
+Checked on December 18, 2026. Connectors come and go, so your own tool list is what counts when you run: use a connector only if its tools are there.
 
 ### How to use this list
 
 - **Sellers** take the booking themselves. A public rate on a seller's site can qualify for a price match.
 - **Price comparison sites** only show other sellers' prices. Use them to spot the cheapest seller quickly, then open that seller's own page and check the rate there, because the chain judges the seller's page, not the comparison site.
-- **Prioritize** a few core or strong regional sites. With under three hours left, choose the fastest useful subset: typically Google Hotels, Booking.com, Expedia, and Agoda or Trip.com for Asia. Stop once you have enough evidence for a clear recommendation.
-- **Search signed out.** Most sellers show lower member prices once you sign in (Booking.com Genius, Expedia and Hotels.com member prices, Agoda insider deals, Priceline VIP). Apply the chain’s live policy before rejecting a restricted rate.
-- **Common exclusions:** hidden-hotel rates such as Hotwire Hot Rates and Priceline Express Deals; member, app, and promo rates depend on the chain’s terms. Distinguish an app-only discount from a publicly bookable rate that is also accessible by app.
+- **Always search** the sites marked "core". Add the regional sites that fit where the hotel is. With under 3 hours left, search only Google Hotels, Booking.com, Expedia and, for hotels in Asia, Agoda or Trip.com.
+- **Search signed out.** Most sellers show lower member prices once you sign in (Booking.com Genius, Expedia and Hotels.com member prices, Agoda insider deals, Priceline VIP). Those almost never qualify.
+- **Hidden-hotel deals never qualify**, where you only see the hotel after paying, such as Hotwire Hot Rates and Priceline Express Deals. Neither do prices shown only in a phone app; a public rate that also shows in the app is fine.
 
+The Claude connector column says whether the site has its own connector in Claude's directory. The ChatGPT column is for reference only and doesn't change how you search.
 
 ### Sellers
 
-| Site | Where it's strongest | Core? | Notes |
-| --- | --- | --- | --- |
-| Booking.com | Worldwide | Core | Search signed out to avoid Genius prices. The stay total already includes the taxes listed with it; subtract them for the price before tax. |
-| Expedia | Worldwide, US | Core | Member prices need sign-in. Verify on the seller’s own room page. |
-| Hotels.com | Worldwide, US | Core | Expedia Group; prices often match Expedia's. |
-| Agoda | Asia | Core for Asia | Some markets show prices before tax; compare the final total. |
-| Priceline | US | Core for US | Skip Express Deals; they're hidden-hotel. |
-| Trip.com | Asia, worldwide | Core for Asia |  |
-| Orbitz | US | Regional | Expedia Group. |
-| Travelocity | US | Regional | Expedia Group. |
-| lastminute.com | UK and Europe | Regional | Use hotel-only search; packages don't qualify. |
-| MakeMyTrip | India | Regional |  |
-| Traveloka | Southeast Asia | Regional |  |
-| Hopper | US | Optional | Many deals are app-only and don't qualify. |
-| HotelTonight | US | Optional | Mostly same-day, app-first deals. |
-| CheapOair | US | Optional |  |
+| Site | Where it's strongest | Core? | Claude connector | ChatGPT app | Notes |
+|---|---|---|---|---|---|
+| Booking.com | Worldwide | Core | Yes | Yes | Search signed out to avoid Genius prices. The stay total already includes the taxes listed with it; subtract them for the price before tax. |
+| Expedia | Worldwide, US | Core | Yes | Yes | Member prices need sign-in. Its connector searches by city, not hotel name: filter by stars, bed and price to find the hotel, or get Expedia's price from Tripadvisor or Trivago. Confirm on Expedia's own room page. |
+| Hotels.com | Worldwide, US | Core | No | No | Expedia Group; prices often match Expedia's. |
+| Agoda | Asia | Core for Asia | No | No | Some markets show prices before tax; compare the final total. |
+| Priceline | US | Core for US | No | No | Skip Express Deals; they're hidden-hotel. |
+| Trip.com | Asia, worldwide | Core for Asia | No | Yes | Marriott doesn't accept its prepaid or non-refundable rates. |
+| Orbitz | US | Regional | No | No | Expedia Group. |
+| Travelocity | US | Regional | No | No | Expedia Group. |
+| lastminute.com | UK and Europe | Regional | Yes | Yes | Use hotel-only search; packages don't qualify. |
+| MakeMyTrip | India | Regional | No | Yes | |
+| Traveloka | Southeast Asia | Regional | No | No | |
+| Hopper | US | Optional | No | No | Many deals are app-only and don't qualify. |
+| HotelTonight | US | Optional | No | No | Mostly same-day, app-first deals. |
+| CheapOair | US | Optional | No | Yes | |
 
 ### Price comparison sites
 
-| Site | Where it's strongest | Core? | Notes |
-| --- | --- | --- | --- |
-| Google Hotels | Worldwide | Core | Shows most sellers at once, including the chain itself. |
-| Kayak | US, worldwide | Core | Booking Holdings. |
-| Trivago | Worldwide | Regional | Shows prices from several sellers. |
-| Tripadvisor | Worldwide | Regional | Check the actual seller and room page. |
-| Skyscanner | UK and Europe | Optional |  |
-| Momondo | Europe | Optional | Booking Holdings. |
-| Wego | Middle East, Asia | Regional |  |
-| Vio.com | Worldwide | Optional |  |
+| Site | Where it's strongest | Core? | Claude connector | ChatGPT app | Notes |
+|---|---|---|---|---|---|
+| Google Hotels | Worldwide | Core | No | No | Shows most sellers at once, including the chain itself. |
+| Kayak | US, worldwide | Core | No | No | Booking Holdings. |
+| Trivago | Worldwide | Regional | Yes | Yes | Connector shows prices from several sellers. |
+| Tripadvisor | Worldwide | Regional | Yes | Yes (US only) | Connector shows prices and reviews. |
+| Skyscanner | UK and Europe | Optional | No | Flights only | |
+| Momondo | Europe | Optional | No | No | Booking Holdings. |
+| Wego | Middle East, Asia | Regional | No | Yes | |
+| Vio.com | Worldwide | Optional | No | Yes | |
 
+The ChatGPT column was checked against ChatGPT's own app directory on December 18, 2026. Its listings can differ by country, which is why Tripadvisor shows as US only.
 
-### Regional leads for Taiwan, Hong Kong, and mainland China
+### Regional sites
 
-If the property and booking pass the chain eligibility check, consider Trip.com/Ctrip, Klook, and Agoda; add ezTravel or Lion Travel for Taiwan, and Qunar, Fliggy, Meituan Travel, eLong, or WeChat for mainland China where an accessible room-only rate looks promising. Pick a few rather than opening every site. Confirm on the actual booking page and record whether it requires login, prepayment, an app, or a coupon. Check chain-specific restrictions in the official terms; Marriott excludes certain prepaid rates on named sellers, not every rate on those sellers.
-### Japan
+Pick two or three that fit; you don't need all of them. None has a Claude connector.
 
-Use a small mix of [Rakuten Travel](https://travel.rakuten.co.jp/), [Jalan](https://www.jalan.net/), [Ikyu](https://www.ikyu.com/), and [Yahoo! Travel](https://travel.yahoo.co.jp/) when relevant. Check the public price in JPY unless the policy requires otherwise. Distinguish room-only from meals, per-person from per-room prices, member or points-applied discounts from public cash prices, and separately payable local accommodation tax from taxes already in the quote. See [tax and fee notice](comparison-worksheet.md#tax-and-fee-notice).
+- **Japan:** Rakuten Travel, Jalan, Ikyu, Yahoo! Travel. Compare in yen. Check whether the price is per person or per room, room-only or with meals, and whether local accommodation tax is extra (see `taxes-and-fees.md`).
+- **Taiwan:** ezTravel, Lion Travel, plus Trip.com, Klook and Agoda. IHG excludes hotels here.
+- **Hong Kong and mainland China:** Trip.com/Ctrip, Klook, Agoda; for mainland China also Qunar, Fliggy, Meituan Travel, eLong. IHG excludes hotels here; Marriott rejects prepaid or non-refundable rates on the Chinese sites. Many of these need an app or sign-in, which usually rules the rate out.

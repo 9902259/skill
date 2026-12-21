@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ihg-own-price-drop
+expected_outcome: |
+  Explains that a lower price on IHG's own site is not a best price guarantee claim, suggests rebooking at the lower direct rate if the booking cancels for free, and explains that an outside rate would need to be at least 1% below IHG's current lowest rate.
