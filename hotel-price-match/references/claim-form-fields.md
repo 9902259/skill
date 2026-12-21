@@ -40,7 +40,7 @@ Form (checked Dec 21): https://www.ihg.com/hotels/us/en/customer-care/forms/clai
 Policy: https://all.accor.com/a/en/information/best-price-guarantee-conditions.html
 
 - Needs the confirmation number, email, stay details, the other site's terms and link, and a dated screenshot from the same kind of device as the booking (website or app).
-- [Accor’s program page](https://all.accor.com/a/en/information/best-price-guarantee.html) links to an [official Help Center claim destination](https://help.accor.com/s/contact?language=en_US&topicId=0TO7Q000000D8mhWAC&webFormId=a0i3W000001w35EQAQ). The address is verified as a link; usable fields and downstream steps are unconfirmed.
+- [Accor’s program page](https://all.accor.com/a/en/information/best-price-guarantee.html) links to an [official Help Center claim destination](https://help.accor.com/s/contact?language=en_US&topicId=0TO7Q000000D8mhWAC&webFormId=a0i3W000001w35EQAQ). The address is verified as a link; whether its fields and later steps work is unconfirmed.
 
 ## When a form won't load
 
