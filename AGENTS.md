@@ -13,6 +13,8 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 
 ## Collaborate only through pull requests
 
+Work the way Claude Code does: change files on a branch, then open a pull request for review. See Claude Code's guide: https://code.claude.com/docs/en/common-workflows#create-pull-requests
+
 - Make every change on a new branch and open a pull request.
 - Never commit or push straight to `main`, even for a small fix.
 - Do not force-push or rewrite another agent's branch. Add commits to its pull request only when the repo owner asks.
