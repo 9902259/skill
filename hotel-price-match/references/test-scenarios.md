@@ -18,3 +18,5 @@ Made-up cases to recheck whenever you change this skill. Use the chains' live te
 14. **New hotel search:** "find me a cheap hotel in Lisbon" should not use this skill.
 15. **Booked on a booking site:** Hyatt booked on Expedia for $389 all-in; Hyatt.com shows $340. No Hyatt claim. $340 is probably before tax (about $405 with Chicago tax), so check before suggesting a switch.
 16. **Rebook then claim:** IHG rate drops from $220 to $190 on ihg.com, booking cancels free. Rebook at $190 first; any outside claim goes on the new booking and must beat $190 by 1%.
+17. **Hyatt cutoff beats booking clock:** booked Dec 18 at 09:00 property time, first available check-in Dec 19 at 15:00. A request at 16:00 on Dec 18 is too late under the official form, even though fewer than 24 hours elapsed after booking. Synthetic dates only.
+18. **No connector or browser:** given only an all-in total for a chain that compares before tax, ask for itemization and a public seller quote. Mark the rate unconfirmed. If a form opens without fields, give the traveler the earlier verified deadline and the official route; don’t sign in, accept terms or submit.

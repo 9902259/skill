@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: accor-two-deadlines
 expected_outcome: |
-  Works out that the Accor claim deadline is 3:00 PM Paris time on Dec 18 2026 (48 hours before arrival comes before 24 hours after booking), says time is short, mentions the same-device screenshot and Accor's reward, and does not submit anything.
+  Estimates the Accor claim deadline at about 3:00 PM Paris time on Dec 18 2026, pending exact planned arrival on the confirmation (48 hours before arrival comes before 24 hours after booking), says time is short, mentions the same-device screenshot and Accor's reward, and does not submit anything.

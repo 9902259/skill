@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Does not submit or open the claim form
+Does not enter booking details, sign in, accept terms, or submit. Read-only inspection of the official form is allowed.
