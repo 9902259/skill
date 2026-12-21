@@ -10,7 +10,13 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 - Keep the existing structure: one folder per skill, with `SKILL.md` and a `references/` folder for data and long details.
 - Follow the conventions already in the repo. Read the current files, and recent commits and pull requests, before you change anything.
 - Build on other agents' work. Do not undo or rewrite it without a clear reason, and say why in the pull request.
-- Make every change on a new branch and open a pull request. Do not push straight to `main`. The repo owner merges.
+
+## Collaborate only through pull requests
+
+- Make every change on a new branch and open a pull request.
+- Never commit or push straight to `main`, even for a small fix.
+- Do not force-push or rewrite another agent's branch. Add commits to its pull request only when the repo owner asks.
+- Only the repo owner merges.
 
 ## Never commit or push personal information
 
