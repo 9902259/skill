@@ -29,21 +29,21 @@ Stop early if no claim is possible, and say why:
 - **Only the chain's own price dropped:** go to "When the chain's own price drops" below.
 - **Already claimed for this booking:** check the chain's repeat-claim limit before suggesting another, and never promise a second reward.
 
-**Deadline:** use the chain's rule. For most chains it's the earlier of 24 hours after booking and 24 hours before check-in. Hilton allows claims on the day of arrival, up to check-in, digital check-in included. Accor's is 48 hours before arrival. Start from the booking time on the confirmation, never the time it was forwarded. When the booking time and check-in time are in different time zones, convert both before comparing. Give the result as a clock time in the user's time zone, like "You can file until 9:40 PM tomorrow." If the booking time is missing, ask, and call any deadline an estimate until you have it. If under 3 hours remain, say so first and search only a few strong sites.
+**Deadline:** use the chain's rule. For most chains it's the earlier of 24 hours after booking and 24 hours before check-in. Hilton allows claims on the day of arrival, up to check-in, digital check-in included. Accor's is the earlier of 24 hours after the confirmation and 48 hours before the planned arrival. Use the dates and times on the confirmation; if the arrival time is only approximate, call that cutoff an estimate and suggest filing well before it. Start from the booking time on the confirmation, never the time it was forwarded. When the booking time and check-in time are in different time zones, convert both before comparing. Give the result as a clock time in the user's time zone, like "You can file until 9:40 PM tomorrow." If the booking time is missing, ask, and call any deadline an estimate until you have it. If under 3 hours remain, say so first and search only a few strong sites.
 
 ## 2. Search for a lower identical rate
 
 Search for the exact hotel, dates, guests, room and rate terms. Run searches side by side, because prices move and the clock is running.
 
 1. **The chain's own site.** Note the current direct price. If it has dropped, see "When the chain's own price drops".
-2. **Travel connectors**, all at once: every site in `references/booking-sites.md` with a Claude connector whose tools you have. Use the price comparison connectors to see which sellers are cheapest, then the seller connectors for room-level details. If a useful connector is missing and there's time, offer it once and carry on without it.
+2. **Travel connectors**, all at once: every site in `references/booking-sites.md` that has a connector in your current tool list, whatever app you're running in. Use the price comparison connectors to see which sellers are cheapest, then the seller connectors for room-level details. If a useful connector is missing and there's time, offer it once and carry on without it.
 3. **The browser**, to check leads and cover the rest: the core sites plus the regional ones for where the hotel is. Open the seller's own page before you trust a rate, and go as far as the last page before personal or payment details so you see the full price. Search signed out and in the hotel's currency. Save a screenshot of any rate that qualifies, with no account or payment details in it.
 
 A connector or comparison-site price is a lead, not proof, because it may be a member or app price, or a different room. The chain checks the seller's public website.
 
 **A rate usually doesn't qualify if it's:** member or sign-in only (like Booking.com Genius), app-only, a coupon or package, a hidden-hotel deal, a corporate, AAA, senior, government or group rate, a different room, bed or meal plan, different cancellation or payment terms (pay now against pay at the hotel), or only part of the stay. A refundable rate never matches a non-refundable booking, and the other way round. Currency rules differ by chain. Check the chain's terms when a case is borderline. When you can't confirm a rate, call it "couldn't confirm" and say what's missing, rather than "qualifies".
 
-Compare prices the way the chain does (most compare before tax; see `references/taxes-and-fees.md`), and also show the user's all-in totals. For each rate worth keeping, note the seller, link, time checked, room and terms, and the price with and without tax.
+Compare prices the way the chain does (most compare before tax; see `references/taxes-and-fees.md`), and also show the user's all-in totals. For each rate worth keeping, note the seller, link, time checked, room and terms, and the price with and without tax. Keep the best qualifying rate and, if there is one, a second one you've also confirmed as a backup.
 
 ## 3. Give the verdict
 
@@ -61,7 +61,7 @@ Suggest filing soon, because the chain must still see the lower price when it re
 - The user signs in themselves. Never type their password or card details.
 - Ask which reward they want where the form offers a choice (Marriott's choice is final).
 - Agreeing to terms, any statement made in their name, and pressing Submit are the user's steps. Leave the form filled in for them.
-- Recheck the rate just before they submit. If it's gone, tell them; don't quietly swap in another rate.
+- Recheck the rate just before they submit. If it's gone, tell them and offer the backup rate as a new claim for their yes; never swap it in quietly.
 - Afterwards, note the claim number and when to expect an answer, and suggest not changing the booking, because some chains cancel the benefit. If a submission seemed to fail, look for a confirmation email before filing again, so there's no duplicate.
 
 ## When the chain's own price drops

@@ -10,7 +10,7 @@ Checked on December 18, 2026. Connectors come and go, so your own tool list is w
 - **Search signed out.** Most sellers show lower member prices once you sign in (Booking.com Genius, Expedia and Hotels.com member prices, Agoda insider deals, Priceline VIP). Those almost never qualify.
 - **Hidden-hotel deals never qualify**, where you only see the hotel after paying, such as Hotwire Hot Rates and Priceline Express Deals. Neither do prices shown only in a phone app; a public rate that also shows in the app is fine.
 
-The Claude connector column says whether the site has its own connector in Claude's directory. The ChatGPT column is for reference only and doesn't change how you search.
+The Claude and ChatGPT columns say whether the site had its own connector or app in each directory when checked. They're a guide only: use whatever connectors your current tool list has, then confirm on the seller's public site.
 
 ### Sellers
 
