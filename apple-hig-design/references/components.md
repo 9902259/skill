@@ -1,0 +1,221 @@
+# Components
+
+Component rules in the Liquid Glass era. Each section: what it's for, the rules, the API. Fetch the live HIG page (append `.md`) when a detail is decisive; the sheets page changed March 2026 and the search page June 2026.
+
+## Contents
+1. Navigation structure (stacks, split views, choosing a pattern)
+2. Tab bars
+3. Toolbars and navigation bars
+4. Search
+5. Buttons
+6. Sheets
+7. Popovers, menus, context menus
+8. Alerts, action sheets, confirmation dialogs
+9. Lists, tables, collections, forms
+10. Controls (toggles, pickers, sliders, segmented controls, steppers, text fields)
+11. Progress, loading and empty states
+12. Sidebars and inspectors
+13. App icons
+
+## 1. Navigation structure
+
+Pick the pattern from the information architecture:
+- **Hierarchical** (drill-down): `NavigationStack` with push. Back button returns. Use for content trees (Settings, Mail folders → messages).
+- **Flat** (peer sections): tab bar on iPhone; sidebar or tab bar on iPad (`.sidebarAdaptable`); sidebar on Mac.
+- **Content-driven / experience**: games, media, books, where content defines navigation.
+- **Multi-column**: `NavigationSplitView` (sidebar → content → detail) for iPad and Mac; collapses to a stack in compact width.
+
+Rules:
+- Make the current location obvious (titles, selected tab/sidebar row).
+- Keep navigation predictable; don't hide the path back. Use the standard Back button (chevron, no "Back" text label you invent) and edge swipe.
+- Use modality (sheets, full-screen covers) only for self-contained tasks, not for navigation between sections.
+- Preserve state when people switch tabs or sections.
+
+## 2. Tab bars
+
+For navigating between top-level sections. Not for actions.
+
+Rules:
+- Tabs navigate; never use a tab to trigger an action (put "Add/Compose" in a toolbar or content). The one exception-like pattern is a dedicated **search tab** (`Tab(role: .search)`) which is navigation to search.
+- Keep the tab bar visible on every top-level screen. Don't hide it when navigating within a tab unless the content is immersive, and don't remove or disable tabs; if a section is empty, explain why inside it.
+- Use as few tabs as needed; iPhone fits about 5 comfortably; avoid the "More" overflow tab. iPadOS: keep default tabs to five or fewer and let people customize via sidebar.
+- Labels: short, ideally one word, title case. Icons: SF Symbols, filled variants, consistent visual weight.
+- Badges only for important, actionable information (counts of new items needing attention), sparingly.
+- iOS 26+: the tab bar floats on Liquid Glass above content, can minimize on scroll (`.tabBarMinimizeBehavior(.onScrollDown)`), and can host a **bottom accessory** (e.g. now-playing mini player) via `tabViewBottomAccessory`. Search tab sits at the trailing end, visually separated.
+- iPadOS: tab bar sits near the top; can convert to a sidebar (`.tabViewStyle(.sidebarAdaptable)`); sections and customization supported.
+- macOS: generally use a sidebar or a toolbar segmented control instead of a tab bar; `TabView` on macOS renders differently.
+- visionOS: vertical tab bar (ornament) on the leading side. watchOS: vertical page-style tabs (`.verticalPage`). tvOS: tab bar at top.
+- Don't add custom backgrounds or colors to the tab bar.
+
+```swift
+TabView {
+    Tab("Today", systemImage: "checkmark.circle") { TodayView() }
+    Tab("History", systemImage: "calendar") { HistoryView() }
+    Tab("Insights", systemImage: "chart.bar") { InsightsView() }
+    Tab(role: .search) { SearchView() }
+}
+.tabBarMinimizeBehavior(.onScrollDown)
+```
+
+## 3. Toolbars and navigation bars
+
+For actions relevant to the current view, plus title and back navigation.
+
+Rules:
+- Show only the most important actions; move secondary ones into a More (`ellipsis`) menu. Avoid overcrowding: at most about three groups of items per bar.
+- Group related items; the system places them in shared glass capsules. Use `ToolbarSpacer` (fixed or flexible) to separate groups.
+- Prefer SF Symbols for common actions; use text labels for actions with no clear symbol, and don't mix a symbol and text inside the same group when you can avoid it. Text-labeled items get their own glass shape.
+- **One primary action** can be prominent (tinted glass) and goes on the **trailing** side (e.g. Done, Add, Send). Don't make several prominent.
+- Use the standard **Back** (chevron) and **Close** (`xmark`) buttons; don't write "Back" or the previous title as text yourself.
+- Titles: short (aim under 15 characters for toolbar titles), describe the content, never just the app name. Large titles on iOS for top-level screens (`.navigationBarTitleDisplayMode(.large)`), collapse to inline on scroll. Subtitles available for context (`navigationSubtitle`).
+- Bottom toolbar on iPhone for actions people use often on the current content (Mail's compose/reply area), especially when the top is crowded.
+- Hide toolbars only for immersive content, and bring them back with a tap.
+- macOS: the toolbar sits in the window title area; every toolbar command should also exist in the menu bar (toolbars are customizable and can be hidden). Support toolbar customization for document/pro apps.
+- Remove custom backgrounds; rely on the scroll edge effect.
+- iPhone Duo: bars may become vertical along the side; provide both a title and a symbol for each toolbar item, set visibility priorities so overflow works (see platforms.md).
+
+```swift
+.navigationTitle("Habits")
+.toolbar {
+    ToolbarItem(placement: .topBarLeading) {
+        Button("Edit", systemImage: "pencil") { }
+    }
+    ToolbarItemGroup(placement: .topBarTrailing) {
+        Menu("More", systemImage: "ellipsis") { /* secondary actions */ }
+    }
+    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+    ToolbarItem(placement: .topBarTrailing) {
+        Button("Add Habit", systemImage: "plus") { }
+            .buttonStyle(.glassProminent)
+    }
+}
+```
+
+## 4. Search
+
+Updated June 2026 (WWDC26 "Design intuitive search experiences").
+
+Choosing placement on iPhone:
+- **Search tab** (`Tab(role: .search)`) when search is a primary way to find content across the app (Music, Photos, App Store). It sits at the trailing end of the tab bar. When selected, the field appears at the bottom (or top on iPad), ready to type, with suggestions/recents.
+- **Bottom toolbar search field** when search applies to the current view and there's room at the bottom (Mail, Notes, Files). Reachable with the thumb. `.searchable` with toolbar placement; can minimize to a button (`searchToolbarBehavior(.minimize)`) if other bottom actions matter more.
+- **Top of the screen** (navigation bar) when bottom space is taken by important content or controls.
+- **Inline search** within content for scoped searches (filtering one list).
+
+iPadOS/macOS: search field at the trailing end of the toolbar, or at the top of the sidebar to search everything the sidebar covers.
+
+Rules:
+- Show suggestions, recent searches and useful scopes before people type; show results as they type when fast.
+- Use scope bars or tokens for filtering (`searchScopes`, `searchSuggestions`, tokens) rather than separate screens.
+- Placeholder text says what can be searched ("Search Habits"), not just "Search".
+- Make "no results" helpful (suggest corrections or broader scope).
+- Keep search consistent across the app; don't put multiple search fields on one screen.
+
+```swift
+NavigationStack { HabitList() }
+    .searchable(text: $query, prompt: "Search Habits")
+    .searchSuggestions { ForEach(suggestions) { Text($0.name).searchCompletion($0.name) } }
+```
+
+## 5. Buttons
+
+Rules:
+- Hit region at least 44x44 pt on iOS/iPadOS/watchOS (60x60 visionOS, 28x28 macOS-typical, 66x66 tvOS-default), even when the glyph is smaller.
+- Every button needs a visible pressed/highlighted state and, where relevant, disabled and loading states. Show an activity indicator inside or near the button for actions that take time, and disable re-tapping.
+- Prominence by **style**, not size: use `.borderedProminent` / `.glassProminent` for the primary action, `.bordered`/`.glass` for secondary, `.borderless`/plain for tertiary. One or two prominent buttons per view at most.
+- Roles: normal, primary (default; Return key on Mac), cancel, destructive (red). Never give a destructive action the primary/default role, so people can't trigger it by accident with Return.
+- Labels: verbs in title case ("Add Habit"); or a clear symbol with an accessibility label. Don't use "Click here".
+- Shapes: capsule is the default for many touch buttons; rounded rectangles in dense layouts and on Mac. Sizes: `.controlSize(.mini … .extraLarge)`.
+- Don't use a button style for non-interactive elements, and don't make tappable things look like plain text without an affordance.
+- Info buttons, add buttons and close buttons use standard symbols.
+
+## 6. Sheets
+
+Updated March 2026.
+
+- For a self-contained task or focused content related to the current context (compose, add item, edit, quick details). Not for complex multi-step flows that would be better as navigation, and not for navigation between sections.
+- **One sheet at a time.** If a sheet needs another modal step, push inside the sheet's own navigation stack or replace content; don't stack sheets.
+- iOS 26+: at partial heights sheets are inset with Liquid Glass and rounded concentric corners; at full height they become opaque and edge-anchored. Sheets emerge from the button that opened them when possible.
+- **Detents**: `.medium` and `.large` (custom fractions/heights possible). Use medium for content people check while still seeing the context behind; large for focused tasks. Show the grabber (`presentationDragIndicator(.visible)`) when resizable.
+- **Dismissal**: support swipe down. If the sheet holds unsaved changes, confirm before discarding (`interactiveDismissDisabled` + an action sheet with "Discard Changes" and keep-editing options).
+- **Buttons**: a sheet that creates or edits something has **Cancel** on the **leading** side and the confirming action (**Done**, **Add**, **Save**) on the **trailing** side. A sheet that only presents information can have a single **Close** (`xmark`) or Done. Never show Cancel, Back and Done together; pair Done with either Cancel or Back.
+- The confirming button is the prominent one (`.confirmationAction` placement makes it bold/prominent automatically); `.cancellationAction` for Cancel.
+- iPadOS: form sheet (centered) and page sheet styles; on large screens, consider whether a popover or inspector fits better.
+- macOS: sheets attach to the window and are modal to it; use panels (non-modal) for repeated input such as inspectors or find panels.
+- visionOS: sheets appear in front of the window; watchOS: full-screen modal with Cancel/close at top-leading.
+
+```swift
+.sheet(isPresented: $showingAdd) {
+    NavigationStack {
+        AddHabitForm(draft: $draft)
+            .navigationTitle("New Habit")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingAdd = false } }
+                ToolbarItem(placement: .confirmationAction) { Button("Add") { save() }.disabled(!draft.isValid) }
+            }
+    }
+    .presentationDetents([.medium, .large])
+    .interactiveDismissDisabled(draft.hasChanges)
+}
+```
+
+## 7. Popovers, menus, context menus
+
+- **Popovers** (iPad, Mac, visionOS): transient content anchored to a control; on iPhone they adapt to sheets. Don't use for large tasks; dismiss on outside tap; one at a time.
+- **Menus**: for a list of actions or options from a button (`Menu`). Use short title-case labels, standard SF Symbols for standard actions (icons in menus are now encouraged for standard actions), group with dividers/sections, put destructive items last with destructive role. Avoid deep submenu nesting (one level).
+- **Context menus** (long press / secondary click): shortcuts to frequent actions on an item; every action must also be reachable elsewhere. Order by frequency; keep the top items consistent with the item's **swipe actions**. Include a preview where helpful.
+- **Pull-down buttons** for actions related to the button; **pop-up buttons** for choosing one option from a set (show current selection).
+- Edit menus: system provided; add custom actions sparingly.
+
+## 8. Alerts, action sheets, confirmation dialogs
+
+- **Alerts** only for critical, actionable information (errors that block, destructive confirmation, important decisions). Don't use them for routine info or success messages.
+  - Title: short, clear; message only if needed (sentence case). Buttons: one to three, specific verbs ("Delete", "Keep Editing"); the safe/cancel option uses the cancel role. Destructive actions in red and never the default.
+- **Confirmation dialogs / action sheets**: choices related to an action people just initiated (e.g. "Delete Habit" with options). On iPhone they appear anchored to the source control (iOS 26+), on iPad/Mac as popovers. Always include Cancel (on iPhone shown separately or via tap outside). `confirmationDialog(_:isPresented:titleVisibility:actions:)`.
+- Prefer **undo** over confirmation for reversible actions.
+
+## 9. Lists, tables, collections, forms
+
+- Use `List`/`UITableView`/`UICollectionView` (list configuration) for scrolling rows; standard styles: inset grouped (iOS Settings-style), grouped, plain, sidebar.
+- Rows got larger and more spacious in the 26 design; section headers are **title case** (no longer all caps) and inset-grouped corners follow concentricity. Use system row heights and insets rather than fixed values.
+- Content rows are **content layer**: no glass on rows or cards.
+- Swipe actions (`swipeActions`): the most common action on the trailing edge full swipe (often Delete with destructive role), others revealed; keep consistent with the context menu.
+- Support selection, editing (reorder, delete), and multiple selection with standard Edit modes where relevant.
+- Collections/grids: consistent item sizes, adaptive columns (`LazyVGrid(columns: [GridItem(.adaptive(minimum:))])`), reflow at large Dynamic Type.
+- **Forms** (`Form` with `.formStyle(.grouped)` default on iOS/macOS 26): group related controls in sections with title-case headers and explanatory footers; labels leading, values trailing; use pickers, toggles, steppers rather than free text when possible; validate inline and explain errors next to the field.
+- Empty states inside lists: `ContentUnavailableView` with title, description and an action.
+
+## 10. Controls
+
+- **Toggles**: binary settings that take effect immediately. Label states the setting ("Daily Reminder"), not the action. On iOS they show a green track by default (tint with accent only if meaningful).
+- **Segmented controls**: switch between 2-5 closely related views or modes of the same content; equal-width segments, short labels or symbols, not both mixed.
+- **Pickers**: choose from a set; menu style for short lists, wheel/inline for dates and times, navigation-link style in forms for long lists. Date pickers: compact, graphical, wheel.
+- **Sliders**: continuous values; show min/max symbols where meaningful; become glass while dragging (system).
+- **Steppers**: small incremental changes; show the value next to it.
+- **Text fields**: clear placeholder describing the expected input, appropriate keyboard type, content type for AutoFill (`textContentType`), submit label, clear button for search-like fields, secure field for passwords; don't use placeholder as the only label in forms.
+- **Color wells, gauges, progress**: use system components.
+- Avoid custom controls that mimic system controls with different behaviour.
+
+## 11. Progress, loading and empty states
+
+- Show content as soon as possible; load progressively; use placeholders (`redacted(reason: .placeholder)`) instead of blank screens.
+- Determinate `ProgressView(value:)` when duration is known; indeterminate spinner otherwise. Keep it near the content being loaded.
+- Don't block the whole UI while loading if people can do something else.
+- Empty states explain and offer the first action (`ContentUnavailableView`). Search's empty state is `ContentUnavailableView.search`.
+- Pull to refresh (`refreshable`) for content that updates.
+
+## 12. Sidebars and inspectors
+
+- **Sidebars** (iPad, Mac, visionOS): top-level navigation and collections; floating Liquid Glass pane in 26+ with content extending under it (background extension). Keep hierarchy shallow (one or two levels), use SF Symbols (on Mac, the accent color tints them), allow collapse, let people customize where useful. 27 updated sidebar corner treatment on iPadOS/macOS (check the live page if the exact geometry matters).
+- **Inspectors** (`inspector(isPresented:content:)`): details/properties of the current selection on the trailing side in regular width; becomes a sheet in compact width. Content can extend under it with `backgroundExtensionEffect`.
+- Don't put custom backgrounds behind sidebars/inspectors.
+
+## 13. App icons
+
+- Make icons in **Icon Composer** as layered files (foreground layers over a background), so the system can render Liquid Glass effects: specular highlights, depth, and appearances.
+- Appearances: **Default**, **Dark**, **Clear** (light and dark), **Tinted** (light and dark). Design so each reads well; annotate which layers are default/dark/mono-tintable.
+- Sizes: one 1024x1024 px design for iOS, iPadOS and macOS (the system masks it; macOS now uses the same rounded-rectangle shape); watchOS 1088x1088 px circular; tvOS 800x480 px layered for parallax (2-5 layers); visionOS 1024x1024 px circular, layered 3D (background plus one or two layers).
+- Provide unmasked, square layers; the system applies the mask. Don't bake in shadows, gloss, blur or glass; the system adds them.
+- Use simple, bold, filled shapes with clear silhouettes; overlapping shapes show depth well. Avoid text (except when it's the brand mark), photos, fine detail and screenshots of UI. Don't use Apple hardware images or SF Symbols as the icon.
+- Keep the design centered and away from the edges so masks and circular variants don't crop it.
+- October 2026 update: you can provide either a layered Icon Composer file or a single bitmap that the system automatically separates into layers; the layered file gives you control. Check the live App Icons page for the current format options.
+- Alternate icons are allowed; keep them recognizably the same app.
