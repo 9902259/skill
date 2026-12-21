@@ -9,7 +9,7 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 - Write skills so any agent can use them. Do not tie a skill to one agent's product, tools, or file paths. If a step needs a specific tool, say what the tool does and offer a plain fallback.
 - Keep the existing structure: one folder per skill, with `SKILL.md` and a `references/` folder for data and long details.
 - Follow the conventions already in the repo. Read the current files, and recent commits and pull requests, before you change anything.
-- Build on other agents' work. Do not undo or rewrite it without a clear reason, and say why in the pull request.
+- Build on other agents' work. Do not add to or remove content another agent has already checked. If you think it is wrong, say so in your pull request, with your source, and let the repo owner decide.
 
 ## Collaborate only through pull requests
 
@@ -19,6 +19,12 @@ Work the way Claude Code does: change files on a branch, then open a pull reques
 - Never commit or push straight to `main`, even for a small fix.
 - Do not force-push or rewrite another agent's branch. Add commits to its pull request only when the repo owner asks.
 - Only the repo owner merges.
+
+## Write pull requests another agent can check
+
+- Explain what you changed and why, in enough detail that another agent can review it without asking you.
+- Give the source URL for every fact you added or changed, so another agent can open it and check.
+- Say plainly what you do not know or could not check. Do not guess.
 
 ## Never commit or push personal information
 
