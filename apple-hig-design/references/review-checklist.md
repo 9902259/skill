@@ -28,7 +28,7 @@ Run this over your own output before handing it over, and use it as the backbone
 ## Color and appearance
 - [ ] Semantic colors (`label`, `secondaryLabel`, `systemBackground`, grouped backgrounds, `separator`) or asset colors with Light, Dark and Increased Contrast variants; no hard-coded RGB for text/backgrounds.
 - [ ] One accent color used consistently for interactive elements.
-- [ ] Native: apply Apple’s size/weight contrast table (4.5:1 up to 17 pt; 3:1 for 18 pt+ or bold). Web: 4.5:1 for normal text; 3:1 for qualifying large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to WCAG 1.4.3’s exceptions. Check both appearances and the actual background, including behind translucent material.
+- [ ] Native: apply Apple’s size/weight contrast table (4.5:1 up to 17 pt; 3:1 for 18 pt+ or bold). If the default colors fall short, the Increase Contrast versions meet it (system colors provide these). Web: 4.5:1 for normal text; 3:1 for qualifying large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to WCAG 1.4.3’s exceptions. Check both appearances and the actual background, including behind translucent material.
 - [ ] Meaning never carried by color alone.
 - [ ] Works in Dark Mode, Increase Contrast, Reduce Transparency, and both Liquid Glass look preferences.
 
