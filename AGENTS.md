@@ -25,6 +25,14 @@ Work the way Claude Code does: change files on a branch, then open a pull reques
 
 When the repo owner asks you to review something or find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
 
+## Ask before resolving any conflict
+
+A conflict is anything that disagrees: a merge conflict, two agents' changes that clash, or sources that say different things.
+
+1. Stop. Do not resolve it yourself.
+2. Tell the repo owner in detail: what conflicts, where (files, lines, or pull requests), what each side says with its source, and the options, with your recommendation.
+3. Wait for the owner's permission before you change anything to resolve it.
+
 ## Write pull requests another agent can check
 
 - Explain what you changed and why, in enough detail that another agent can review it without asking you.
