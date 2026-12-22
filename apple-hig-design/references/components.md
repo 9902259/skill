@@ -86,7 +86,7 @@ Rules:
         Menu("More", systemImage: "ellipsis") { /* secondary actions */ }
         // On iPhone Duo, put these in the system overflow menu instead (ToolbarOverflowMenu, iOS 27.0+).
     }
-    ToolbarSpacer(.fixed, placement: .topBarTrailing) // not on iPhone Duo: group items instead
+    // Use automatic spacing between groups in adaptive toolbars.
     ToolbarItem(placement: .topBarTrailing) {
         Button("Add Habit", systemImage: "plus") { }
             .buttonStyle(.glassProminent)
