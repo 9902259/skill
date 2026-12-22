@@ -217,7 +217,7 @@ If the parent can set the presentation binding to false (for example, via a sepa
 - **Alerts** only for critical, actionable information (errors that block, destructive confirmation, important decisions). Don't use them for routine info or success messages.
   - Title: short, clear; message only if needed (sentence case). Buttons: one to three, specific verbs ("Delete", "Keep Editing"); the safe/cancel option uses the cancel role. Destructive actions in red and never the default. Use the destructive style only for a destructive action people didn't deliberately choose; when they chose it (like Empty Trash), the confirming button doesn't get the destructive style ([Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)).
 - **Confirmation dialogs / action sheets**: choices related to an action people just initiated (e.g. "Delete Habit" with options). On iPhone they appear anchored to the source control (iOS 26+), on iPad/Mac as popovers. Always include Cancel (on iPhone shown separately or via tap outside). `confirmationDialog(_:isPresented:titleVisibility:actions:)`.
-  - Action sheets: put destructive buttons at the top, where they're most noticeable, and show no more than four buttons including Cancel ([Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets)).
+  - Action sheets: put destructive buttons at the top, where they're most noticeable. On Apple Watch, show no more than four buttons including Cancel. On iPhone and iPad, keep the list short enough that the action sheet doesn't scroll ([Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets); the four-button limit is in its watchOS section).
 - Prefer **undo** over confirmation for reversible actions.
 
 ## 9. Lists, tables, collections, forms
@@ -228,13 +228,13 @@ If the parent can set the presentation binding to false (for example, via a sepa
 - Swipe actions (`swipeActions`): the most common action on the trailing edge full swipe (often Delete with destructive role), others revealed; keep consistent with the context menu.
 - Support selection, editing (reorder, delete), and multiple selection with standard Edit modes where relevant.
 - Collections/grids: consistent item sizes, adaptive columns (`LazyVGrid(columns: [GridItem(.adaptive(minimum:))])`), reflow at large Dynamic Type.
-- **Forms** (`Form` with `.formStyle(.grouped)` default on iOS/macOS 26): group related controls in sections with title-case headers and explanatory footers; labels leading, values trailing; use pickers, toggles, steppers rather than free text when possible; validate inline and explain errors next to the field.
+- **Forms** (`Form` appears as a grouped list on iOS and as aligned vertical stacks on macOS ([Form](https://developer.apple.com/documentation/swiftui/form)); on the Mac, add `.formStyle(.grouped)` if you want the grouped look): group related controls in sections with title-case headers and explanatory footers; labels leading, values trailing; use pickers, toggles, steppers rather than free text when possible; validate inline and explain errors next to the field.
 - Empty states inside lists: `ContentUnavailableView` with title, description and an action.
 
 ## 10. Controls
 
-- **Toggles**: binary settings that take effect immediately. Label states the setting ("Daily Reminder"), not the action. On iOS they show a green track by default (tint with accent only if meaningful). Use the switch style only in a list row; outside a list, use a button that behaves like a toggle ([Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles)).
-- **Segmented controls**: switch between 2-5 closely related views or modes of the same content; equal-width segments, short labels or symbols, not both mixed.
+- **Toggles**: binary settings that take effect immediately. Label states the setting ("Daily Reminder"), not the action. On iOS they show a green track by default (tint with accent only if meaningful). On iPhone and iPad, use the switch style only in a list row; outside a list, use a button that behaves like a toggle. On the Mac, prefer a switch for settings you want to emphasize, use checkboxes for a hierarchy of settings, and keep switches and checkboxes in the window body, not in a toolbar or status bar ([Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles)).
+- **Segmented controls**: switch between closely related views or modes of the same content; aim for no more than about five segments on iPhone and about five to seven in a wide interface ([Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls)); equal-width segments, short labels or symbols, not both mixed.
 - **Pickers**: choose from a set; menu style for short lists, wheel/inline for dates and times, navigation-link style in forms for long lists. Date pickers: compact, graphical, wheel.
 - **Sliders**: continuous values; show min/max symbols where meaningful; become glass while dragging (system).
 - **Steppers**: small incremental changes; show the value next to it.
@@ -258,10 +258,12 @@ If the parent can set the presentation binding to false (for example, via a sepa
 
 ## 13. App icons
 
-- Make icons in **Icon Composer** as layered files (foreground layers over a background), so the system can render Liquid Glass effects: specular highlights, depth, and appearances.
-- Appearances: **Default**, **Dark**, **Clear** (light and dark), **Tinted** (light and dark). Design so each reads well; annotate which layers are default/dark/mono-tintable.
+- How to make them depends on the platform ([App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)):
+  - **iPhone, iPad, Mac and Apple Watch**: a layered **Icon Composer** file (foreground layers over a background), so the system can render Liquid Glass effects (specular highlights, depth, appearances), or a single nonlayered bitmap. Apple prefers the Icon Composer format for control.
+  - **Apple TV and Vision Pro**: add the layers directly to an image stack in Xcode (not Icon Composer). TV icons are a landscape rectangle, not a square.
+- Appearances (iPhone, iPad and Mac only; Apple lists none for TV, Vision Pro or Watch): **Default**, **Dark**, **Clear** (light and dark), **Tinted** (light and dark). Design so each reads well; annotate which layers are default/dark/mono-tintable.
 - Sizes: one 1024x1024 px design for iOS, iPadOS and macOS (the system masks it; macOS now uses the same rounded-rectangle shape); watchOS 1088x1088 px circular; tvOS 800x480 px layered for parallax (2-5 layers); visionOS 1024x1024 px circular, layered 3D (background plus one or two layers).
-- Provide unmasked, square layers; the system applies the mask. Don't bake in shadows, gloss, blur or glass; the system adds them.
+- Provide unmasked layers (square for iPhone, iPad, Mac, Vision Pro and Watch; rectangular for TV); the system applies the mask. Don't bake in shadows, gloss, blur or glass; the system adds them.
 - Use simple, bold, filled shapes with clear silhouettes; overlapping shapes show depth well. Avoid text (except when it's the brand mark), photos, fine detail and screenshots of UI. Don't use Apple hardware images or SF Symbols as the icon.
 - Keep the design centered and away from the edges so masks and circular variants don't crop it.
 - October 2026 update: you can provide either a layered Icon Composer file or a single bitmap that the system automatically separates into layers; the layered file gives you control. Check the live App Icons page for the current format options.

@@ -41,8 +41,8 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Alerts only for critical information, with specific verb buttons; confirmation dialogs anchored to their source.
 - [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu (iPhone Duo: system overflow menu, `ellipsis` reserved for it); no manual overflow menu on iPad or Mac; Edit as a word, not `pencil`; on Mac, all commands also in the menu bar.
 - [ ] Menus: icons used sparingly, all or none in a group. Context menus hide unavailable items and keep to about three groups.
-- [ ] Action sheets: destructive button at the top, at most four buttons including Cancel. Alerts: destructive style only for actions people didn't deliberately choose.
-- [ ] Switches only in list rows; elsewhere a button that toggles.
+- [ ] Action sheets: destructive button at the top; on Apple Watch at most four buttons including Cancel; on iPhone and iPad short enough not to scroll. Alerts: destructive style only for actions people didn't deliberately choose.
+- [ ] iPhone and iPad: switches only in list rows; elsewhere a button that toggles. Mac: switches for settings to emphasize, checkboxes for a hierarchy, neither in toolbars.
 - [ ] Tab bar stays visible; hidden only under a modal view.
 
 ## Accessibility
@@ -64,7 +64,7 @@ Run this over your own output before handing it over, and use it as the backbone
 
 ## Icons and symbols
 - [ ] SF Symbols for standard actions, matching weight/scale to text; filled variants in tab bars.
-- [ ] App icon (if in scope): layered Icon Composer design with default, dark, clear and tinted appearances; no baked-in effects, text or photos; no Apple products or symbols.
+- [ ] App icon (if in scope): iPhone, iPad, Mac and Watch: Icon Composer file (or a single bitmap), with default, dark, clear and tinted appearances on iPhone, iPad and Mac; TV and Vision Pro: layers in an Xcode image stack (TV rectangular); no baked-in effects, text or photos; no Apple products or symbols.
 
 ## Code-specific (SwiftUI)
 - [ ] Written in SwiftUI. Any UIKit or AppKit piece is wrapped (`UIViewRepresentable`, `UIViewControllerRepresentable`, `NSViewRepresentable`), or the SwiftUI screen is hosted in an existing app (`UIHostingController`, `NSHostingController`).
