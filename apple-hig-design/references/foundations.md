@@ -169,7 +169,7 @@ Also:
 ## 6. SF Symbols and icons
 
 - SF Symbols 27 (2026; the [SF Symbols download](https://developer.apple.com/sf-symbols/) is SF Symbols 27): over 7,000 symbols, 9 weights, 3 scales (small, medium, large), rendering modes monochrome, hierarchical, palette, multicolor; variable values; animations (bounce, pulse, variable color, replace, appear/disappear, breathe, rotate, wiggle, draw on/off).
-- Use symbols for standard actions so meaning is familiar: share `square.and.arrow.up`, add `plus`, delete `trash`, more `ellipsis`, close `xmark`, back `chevron.backward`, search `magnifyingglass`, settings `gearshape`, filter `line.3.horizontal.decrease`, edit `pencil`, favorite `heart`/`star`.
+- Use symbols for standard actions so meaning is familiar: share `square.and.arrow.up`, add `plus`, delete `trash`, more `ellipsis`, cancel or close `xmark`, done or save `checkmark`, back `chevron.backward`, search `magnifyingglass`, settings `gearshape`, filter `line.3.horizontal.decrease`, rename `pencil` (Apple's [standard icons](https://developer.apple.com/design/human-interface-guidelines/icons) give `pencil` for Rename, not Edit; write Edit as a word), favorite `heart`/`star`.
 - Match symbol weight and scale to adjacent text; let symbols follow text styles so they scale with Dynamic Type.
 - Tab bars use **filled** variants; toolbars and navigation bars typically use outline variants; the system often picks the right variant automatically.
 - Don't use SF Symbols or Apple product images as your app icon or logo. Make custom symbols from templates in the SF Symbols app.

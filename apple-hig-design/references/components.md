@@ -69,6 +69,7 @@ Rules:
 - Prefer SF Symbols for common actions; use text labels for actions with no clear symbol, such as **Edit**, which Apple says symbols don't represent well ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)). In Apple's standard icons, `pencil` means Rename, not Edit ([Icons](https://developer.apple.com/design/human-interface-guidelines/icons)). Don't mix a symbol and text inside the same group when you can avoid it. Text-labeled items get their own glass shape.
 - **One primary action** can be prominent (tinted glass) and goes on the **trailing** side (e.g. Done, Add, Send). Don't make several prominent.
 - Use the standard **Back** (chevron) and **Close** (`xmark`) buttons; don't write "Back" or the previous title as text yourself.
+- On iPhone and iPad, use the system's **Cancel** button in a sheet: `Button(role: .cancel) { … }` with no title, in `.cancellationAction`. Apple's documentation for [`init(role:action:)`](https://developer.apple.com/documentation/swiftui/button/init(role:action:)) (iOS 26 and later) says this displays an X symbol in the toolbar. Use `Button(role: .close)` when there's nothing to cancel ([close](https://developer.apple.com/documentation/swiftui/buttonrole/close)). Apple's [standard icons](https://developer.apple.com/design/human-interface-guidelines/icons) give `xmark` for both Cancel and Close, and `checkmark` for both Done and Save.
 - Titles: short (aim under 15 characters for toolbar titles), describe the content, never just the app name. Large titles on iOS for top-level screens (`.navigationBarTitleDisplayMode(.large)`), collapse to inline on scroll. Subtitles available for context (`navigationSubtitle`).
 - Bottom toolbar on iPhone for actions people use often on the current content (Mail's compose/reply area), especially when the top is crowded.
 - Hide toolbars only for immersive content, and bring them back with a tap.
@@ -140,8 +141,8 @@ Updated March 2026.
 - iOS 26+: at partial heights sheets are inset with Liquid Glass and rounded concentric corners; at full height they become opaque and edge-anchored. Sheets emerge from the button that opened them when possible.
 - **Detents**: `.medium` and `.large` (custom fractions/heights possible). Use medium for content people check while still seeing the context behind; large for focused tasks. Show the grabber (`presentationDragIndicator(.visible)`) when resizable.
 - **Dismissal**: allow clean sheets to swipe away. If edits would be lost, confirm before discarding. SwiftUI’s [interactiveDismissDisabled](https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(_:)) only blocks interactive dismissal; route every explicit close action through the same dirty-state check. Apple’s [sheet guidance](https://developer.apple.com/design/human-interface-guidelines/sheets.md) recommends a confirmation on an attempted swipe if there are unsaved changes. The SwiftUI-only example instead blocks a dirty swipe and leaves Cancel available: this is a loss-prevention fallback, not equivalent interaction. For the recommended behavior, Apple documents UIKit’s presentation delegate ([presentationControllerDidAttemptToDismiss(_:)](https://developer.apple.com/documentation/uikit/uiadaptivepresentationcontrollerdelegate/presentationcontrollerdidattempttodismiss(_:))); no SwiftUI equivalent was found. Keep the SwiftUI fallback above unless you have checked a wrapper on the target OS (no Apple sample of such a wrapper found).
-- **Buttons**: a sheet that creates or edits something has **Cancel** on the **leading** side and the confirming action (**Done**, **Add**, **Save**) on the **trailing** side. A sheet that only presents information can have a single **Close** (`xmark`). Don't use Done as the only button: if you provide Done, always pair it with Cancel or Back, because Done alone implies that finishing the task is the only way out. Never show Cancel, Back and Done together ([Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)).
-- The confirming button is the prominent one (`.confirmationAction` placement makes it bold/prominent automatically); `.cancellationAction` for Cancel.
+- **Buttons**: in iOS and iPadOS, a sheet with a single view that creates or edits something has **Cancel** on the **leading** side and the confirming action (**Done**, **Add**, **Save**) on the **trailing** side. On iPhone and iPad, Cancel is the system's X (see section 3). On Mac and TV, people expect the dismiss button in the main content view instead ([Modality](https://developer.apple.com/design/human-interface-guidelines/modality)); the untitled X button hasn't been checked on the Mac. A sheet that only presents information can have a single **Close** (`xmark`). Don't use Done as the only button: if you provide Done, always pair it with Cancel or Back, because Done alone implies that finishing the task is the only way out. Never show Cancel, Back and Done together ([Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)).
+- Put the confirming button in `.confirmationAction` and Cancel in `.cancellationAction`. In iOS and iPadOS, Apple's documentation says [`confirmationAction`](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/confirmationaction) items go in the same place as `primaryAction`; on macOS they're trailing-most and get the app's accent color as a background. Apple's documentation doesn't say the button becomes bold or filled on iPhone (no Apple reference found). A team review's simulator run (iOS 27.3) showed Save bold but not filled; if you want it filled, `.buttonStyle(.glassProminent)` is an option (no Apple reference found for using it here).
 - iPadOS: form sheet (centered) and page sheet styles; on large screens, consider whether a popover or inspector fits better.
 - macOS: sheets attach to the window and are modal to it; use panels (non-modal) for repeated input such as inspectors or find panels.
 - visionOS: sheets appear in front of the window; watchOS: full-screen modal with Cancel/close at top-leading.
@@ -175,9 +176,19 @@ struct EditHabitSheet: View {
             .navigationTitle("Edit Habit")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
+                    // System Cancel button: an X on iPhone and iPad (iOS 26+).
+                    Button(role: .cancel) {
                         if isDirty { showingDiscard = true }
                         else { dismiss() }
+                    }
+                    // Attach the dialog to the button that opens it.
+                    .confirmationDialog("Discard your changes?",
+                                        isPresented: $showingDiscard,
+                                        titleVisibility: .visible) {
+                        Button("Discard Changes", role: .destructive) { dismiss() }
+                        Button("Keep Editing") {} // no cancel role: keep it visible
+                    } message: {
+                        Text("Your saved habit won’t change.")
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -188,14 +199,6 @@ struct EditHabitSheet: View {
                     .disabled(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
-            .confirmationDialog("Discard your changes?",
-                                isPresented: $showingDiscard,
-                                titleVisibility: .visible) {
-                Button("Discard Changes", role: .destructive) { dismiss() }
-                Button("Keep Editing", role: .cancel) {}
-            } message: {
-                Text("Your saved habit won’t change.")
-            }
         }
         .interactiveDismissDisabled(isDirty)
     }
@@ -203,6 +206,8 @@ struct EditHabitSheet: View {
 ```
 
 If the parent can set the presentation binding to false (for example, via a separate close command), route that action through the same edit-session decision; the modifier can’t protect that path.
+
+Why Keep Editing has no cancel role: in a confirmation dialog, a button with the cancel role takes the place of the standard dismiss action, and in regular size classes on iOS the dialog is a popover that people dismiss by tapping outside it, without a dismiss button ([confirmationDialog](https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:))). So a choice people need to see shouldn't use the cancel role. On iPhone, a team review's simulator run (iOS 27.3) also showed the cancel-role button hidden when the dialog was anchored; Apple's documentation doesn't say this for iPhone, so treat that part as unconfirmed. Apple's [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts) page uses the same kind of choice in Mail: delete the edits, save the draft, or return to editing.
 
 ## 7. Popovers, menus, context menus
 
@@ -215,7 +220,7 @@ If the parent can set the presentation binding to false (for example, via a sepa
 ## 8. Alerts, action sheets, confirmation dialogs
 
 - **Alerts** only for critical, actionable information (errors that block, destructive confirmation, important decisions). Don't use them for routine info or success messages.
-  - Title: short, clear; message only if needed (sentence case). Buttons: one to three, specific verbs ("Delete", "Keep Editing"); the safe/cancel option uses the cancel role. Destructive actions in red and never the default. Use the destructive style only for a destructive action people didn't deliberately choose; when they chose it (like Empty Trash), the confirming button doesn't get the destructive style ([Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)).
+  - Title: short, clear; message only if needed (sentence case). Buttons: one to three, specific verbs ("Delete", "View All"); the safe/cancel option uses the cancel role, and Apple says to always title it "Cancel" ([Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)). A choice like "Keep Editing" belongs in a confirmation dialog (next bullet; see the sample in section 6). Destructive actions in red and never the default. Use the destructive style only for a destructive action people didn't deliberately choose; when they chose it (like Empty Trash), the confirming button doesn't get the destructive style ([Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)).
 - **Confirmation dialogs / action sheets**: choices related to an action people just initiated (e.g. "Delete Habit" with options). On iPhone they appear anchored to the source control (iOS 26+), on iPad/Mac as popovers. Always include Cancel (on iPhone shown separately or via tap outside). `confirmationDialog(_:isPresented:titleVisibility:actions:)`.
   - Action sheets: put destructive buttons at the top, where they're most noticeable, and show no more than four buttons including Cancel ([Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets)).
 - Prefer **undo** over confirmation for reversible actions.
