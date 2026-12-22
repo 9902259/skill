@@ -65,7 +65,7 @@ Rules:
 - Show only the most important actions; move secondary ones into a More (`ellipsis`) menu ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Icons](https://developer.apple.com/design/human-interface-guidelines/icons)). Avoid overcrowding: at most about three groups of items per bar.
 - iPadOS and macOS add an overflow menu automatically when items no longer fit. Don't add an overflow menu manually, and avoid layouts that overflow by default ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)).
 - iPhone Duo is different: use the system overflow menu, reserve `ellipsis` for it, and give any other menu a distinct symbol ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)). See platforms.md, section 3.
-- Group related items; the system places them in shared glass capsules. Use `ToolbarSpacer` (fixed or flexible) to separate groups.
+- Group related items; the system places them in shared glass capsules. Use `ToolbarSpacer` (fixed or flexible) to separate groups, except on iPhone Duo, where Apple says to group items and avoid adding fixed spacing yourself ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)).
 - Prefer SF Symbols for common actions; use text labels for actions with no clear symbol, such as **Edit**, which Apple says symbols don't represent well ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)). In Apple's standard icons, `pencil` means Rename, not Edit ([Icons](https://developer.apple.com/design/human-interface-guidelines/icons)). Don't mix a symbol and text inside the same group when you can avoid it. Text-labeled items get their own glass shape.
 - **One primary action** can be prominent (tinted glass) and goes on the **trailing** side (e.g. Done, Add, Send). Don't make several prominent.
 - Use the standard **Back** (chevron) and **Close** (`xmark`) buttons; don't write "Back" or the previous title as text yourself.
@@ -74,7 +74,7 @@ Rules:
 - Hide toolbars only for immersive content, and bring them back with a tap.
 - macOS: the toolbar sits in the window title area; every toolbar command should also exist in the menu bar (toolbars are customizable and can be hidden). Support toolbar customization for document/pro apps.
 - Remove custom backgrounds; rely on the scroll edge effect.
-- iPhone Duo: bars may become vertical along the side; provide both a title and a symbol for each toolbar item, set visibility priorities so overflow works (see platforms.md).
+- iPhone Duo: bars may become vertical along the side; provide both a title and a symbol for each toolbar item that isn't text-only (text-only items, such as **Edit**, stay in a horizontal bar, so keep them few), set visibility priorities so overflow works (iOS 27.0 and later; see platforms.md).
 
 ```swift
 .navigationTitle("Habits")
@@ -84,9 +84,9 @@ Rules:
     }
     ToolbarItemGroup(placement: .topBarTrailing) {
         Menu("More", systemImage: "ellipsis") { /* secondary actions */ }
-        // On iPhone Duo, put these in the system overflow menu instead (ToolbarOverflowMenu).
+        // On iPhone Duo, put these in the system overflow menu instead (ToolbarOverflowMenu, iOS 27.0+).
     }
-    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+    ToolbarSpacer(.fixed, placement: .topBarTrailing) // not on iPhone Duo: group items instead
     ToolbarItem(placement: .topBarTrailing) {
         Button("Add Habit", systemImage: "plus") { }
             .buttonStyle(.glassProminent)

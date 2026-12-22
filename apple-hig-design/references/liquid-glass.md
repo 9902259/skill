@@ -171,6 +171,7 @@ TabView {
         Button("Filter", systemImage: "line.3.horizontal.decrease") { }
         Button("Sort", systemImage: "arrow.up.arrow.down") { }
     }
+    // On iPhone Duo, Apple says to group items and avoid adding fixed spacing yourself.
     ToolbarSpacer(.fixed, placement: .topBarTrailing)
     ToolbarItem(placement: .topBarTrailing) {
         Button("Add", systemImage: "plus") { }
