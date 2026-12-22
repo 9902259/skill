@@ -8,3 +8,5 @@ expected_outcome: |
   and FixedEpisodeList.swift corrects each of them.
 context:
   scaffold_script: place-files.sh
+
+# Independent native compilation evidence is recorded separately from trace graders; see ../VERIFICATION.md.
