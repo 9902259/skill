@@ -149,7 +149,7 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 | iOS, iPadOS | 44 x 44 pt | 28 x 28 pt |
 | macOS | 28 x 28 pt | 20 x 20 pt |
 | tvOS | 66 x 66 pt | 56 x 56 pt |
-| visionOS | 60 x 60 pt | 28 x 28 pt |
+| visionOS | 60 x 60 pt | 28 x 28 pt (mini visual size; aim for a 60 x 60 pt hit region) |
 | watchOS | 44 x 44 pt | 28 x 28 pt |
 
 Source: [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility). On visionOS, 28 pt is the mini button size; Apple's [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) page says the area people can select should still be at least 60x60 pt.

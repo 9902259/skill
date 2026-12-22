@@ -42,7 +42,7 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu (iPhone Duo: system overflow menu, `ellipsis` reserved for it); no manual overflow menu on iPad or Mac; Edit as a word, not `pencil`; on Mac, all commands also in the menu bar.
 - [ ] Menus: icons used sparingly, all or none in a group. Context menus hide unavailable items and keep to about three groups.
 - [ ] Action sheets: destructive button at the top; on Apple Watch at most four buttons including Cancel; on iPhone and iPad short enough not to scroll. Alerts: destructive style only for actions people didn't deliberately choose.
-- [ ] iPhone and iPad: switches only in list rows; elsewhere a button that toggles. Mac: switches for settings to emphasize, checkboxes for a hierarchy, neither in toolbars.
+- [ ] iPhone and iPad: switches only in list rows; elsewhere a button that toggles. Mac: switches for settings to emphasize, usually checkboxes for a hierarchy (regular parent and mini subordinate switches are a grouped-form option), neither in toolbars.
 - [ ] Tab bar stays visible; hidden only under a modal view.
 
 ## Accessibility
