@@ -2,8 +2,9 @@ schema_version: "1.1"
 name: review-flawed-swiftui-screen
 expected_outcome: |
   review.md finds the planted problems (glass on list rows, custom colored tab bar/nav background,
-  an action as a tab, hard-coded colors, fixed font sizes, a 30pt tap target, nested glass, a sheet with
-  Done but no Cancel, a hand-written "Back" button, an unlabeled icon button) ranked by severity with fixes,
-  and FixedEpisodeList.swift corrects them.
+  an action as a tab, hard-coded colors, fixed font sizes, a 30pt tap target, nested glass, an information-only
+  sheet with a hand-written "Back" beside Done and swipe-to-close turned off, which should be one
+  standard Close and normal swiping, icon buttons without labels, the app name used as the screen title) ranked by severity with fixes,
+  and FixedEpisodeList.swift corrects each of them.
 context:
   scaffold_script: place-files.sh

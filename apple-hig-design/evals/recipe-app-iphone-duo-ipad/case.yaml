@@ -4,4 +4,4 @@ expected_outcome: |
   design-spec.md adapts by size class, covers iPhone Duo outer (compact) vs inner (regular) displays,
   continuity when folding/unfolding, reserved regions (fold, cameras), poses, arrangement views for
   list/detail or steps/ingredients with navigation kept outside, vertical bars, iPad sidebar-adaptable
-  tabs and resizable windows, and Liquid Glass/accessibility considerations for cooking mode.
+  tabs (or another layout that keeps every section reachable) and resizable windows, a short table of each state, and Liquid Glass/accessibility considerations for cooking mode.
