@@ -41,7 +41,7 @@ Rules:
 - Use as few tabs as needed; iPhone fits about 5 comfortably; avoid the "More" overflow tab. iPadOS: keep default tabs to five or fewer and let people customize via sidebar.
 - Labels: short, ideally one word, title case. Icons: SF Symbols, filled variants, consistent visual weight.
 - Badges only for important, actionable information (counts of new items needing attention), sparingly.
-- iOS 26+: the tab bar floats on Liquid Glass above content, can minimize on scroll (`.tabBarMinimizeBehavior(.onScrollDown)`), and can host a **bottom accessory** (e.g. now-playing mini player) via `tabViewBottomAccessory`. Search tab sits at the trailing end, visually separated.
+- iOS 26+: the tab bar floats on Liquid Glass above content, can minimize on scroll (`.tabBarMinimizeBehavior(.onScrollDown)`), and can host a **bottom accessory** (e.g. now-playing mini player) via `tabViewBottomAccessory`. A search tab can look like the other tabs, or appear as a separate button at the trailing end ([Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields)).
 - iPadOS: tab bar sits near the top; can convert to a sidebar (`.tabViewStyle(.sidebarAdaptable)`); sections and customization supported.
 - macOS: generally use a sidebar or a toolbar segmented control instead of a tab bar; `TabView` on macOS renders differently.
 - visionOS: vertical tab bar (ornament) on the leading side. watchOS: vertical page-style tabs (`.verticalPage`). tvOS: tab bar at top.
@@ -99,7 +99,9 @@ Rules:
 Updated June 2026 (WWDC26 "Design intuitive search experiences").
 
 Choosing placement on iPhone:
-- **Search tab** (`Tab(role: .search)`) when search is a primary way to find content across the app (Music, Photos, App Store). It sits at the trailing end of the tab bar. When selected, the field appears at the bottom (or top on iPad), ready to type, with suggestions/recents.
+- **Search tab** (`Tab(role: .search)`) when search is a primary way to find content across the app (Music, Photos, App Store). Apple describes two styles ([Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields)):
+  - **Standard tab**: looks like the other tabs and opens a search landing page with the field at the top. Choose it to offer suggestions and recent searches and encourage exploring (Apple TV app).
+  - **Button appearance**: a separate button at the trailing end of the tab bar that focuses the field and shows the keyboard at once (the field appears at the bottom, or at the top on iPad, ready to type). Choose it when people want to find something quickly and return to their previous tab.
 - **Bottom toolbar search field** when search applies to the current view and there's room at the bottom (Mail, Notes, Files). Reachable with the thumb. `.searchable` with toolbar placement; can minimize to a button (`searchToolbarBehavior(.minimize)`) if other bottom actions matter more.
 - **Top of the screen** (navigation bar) when bottom space is taken by important content or controls.
 - **Inline search** within content for scoped searches (filtering one list).
