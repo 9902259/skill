@@ -124,6 +124,7 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 | All | Bold | 3:1 |
 
 - Check both light and dark appearances. If the default colors fall short, at least provide a higher-contrast scheme when Increase Contrast is on. Also check representative backgrounds behind translucent text.
+- Prefer system-defined colors: they have accessible variants that adapt automatically to Increase Contrast and to light and dark ([Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)). When a system color falls short of the minimum by default, keep it and check that its Increase Contrast variant meets the minimum, rather than replacing it with a custom color.
 - Aim higher than the minimum for body text and for small bold labels; that is advice, not Apple's rule.
 - On the web, apply [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): 4.5:1 for normal text, 3:1 for large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to the criterion’s exceptions. These are the same AA ratios as Apple's table, with sizes measured in CSS pt.
 - Non-text UI (icons that carry meaning, control boundaries) should reach at least 3:1 against adjacent colors. **No Apple reference found:** this ratio comes from [WCAG 2.2 SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), not Apple's pages.
@@ -181,6 +182,7 @@ Also:
 - Provide dark variants of images and illustrations where needed.
 - Don't offer an app-specific appearance switch unless the app has a strong reason (e.g. media editing); respect the system setting.
 - Check contrast in both, plus Increase Contrast in both. At a minimum, contrast between colors should be no lower than 4.5:1; for custom foreground and background colors, aim for 7:1, especially for small text ([Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)).
+  - Apple's pages differ here: the Dark Mode page gives 4.5:1 as the minimum with no exceptions, while the more recently updated [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) page allows 3:1 for 18 pt or bold text and, when the default colors fall short, accepts a higher contrast color scheme under Increase Contrast. This skill follows the Accessibility page (see the Contrast section above), as the repo owner chose.
 
 ## 8. Motion
 
