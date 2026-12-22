@@ -14,6 +14,9 @@ Fetch any HIG page as Markdown by appending `.md` to its URL. Each page ends wit
 
 ## Developer documentation
 - Adopting Liquid Glass: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+- SwiftUI overview: https://developer.apple.com/documentation/swiftui
+- Wrapping UIKit and AppKit for SwiftUI: https://developer.apple.com/documentation/swiftui/uiviewrepresentable, https://developer.apple.com/documentation/swiftui/uiviewcontrollerrepresentable, https://developer.apple.com/documentation/swiftui/nsviewrepresentable
+- Hosting SwiftUI in UIKit and AppKit apps: https://developer.apple.com/documentation/swiftui/uihostingcontroller, https://developer.apple.com/documentation/swiftui/nshostingcontroller
 - Applying Liquid Glass to custom views (SwiftUI): https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views
 - Landmarks sample (Liquid Glass): https://developer.apple.com/documentation/swiftui/landmarks-building-an-app-with-liquid-glass
 - SwiftUI, UIKit, AppKit references for the APIs named in liquid-glass.md and components.md.
