@@ -37,7 +37,7 @@ For navigating between top-level sections. Not for actions.
 
 Rules:
 - Tabs navigate; never use a tab to trigger an action (put "Add/Compose" in a toolbar or content). The one exception-like pattern is a dedicated **search tab** (`Tab(role: .search)`) which is navigation to search.
-- Keep the tab bar visible on every top-level screen. Don't hide it when navigating within a tab unless the content is immersive, and don't remove or disable tabs; if a section is empty, explain why inside it.
+- Keep the tab bar visible when people navigate to different sections. The only exception Apple gives is a modal view that covers the tab bar, because a modal is temporary and self-contained. Don't remove, disable or hide tabs; if a section is empty, explain why inside it ([Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)).
 - Use as few tabs as needed; iPhone fits about 5 comfortably; avoid the "More" overflow tab. iPadOS: keep default tabs to five or fewer and let people customize via sidebar.
 - Labels: short, ideally one word, title case. Icons: SF Symbols, filled variants, consistent visual weight.
 - Badges only for important, actionable information (counts of new items needing attention), sparingly.
@@ -62,9 +62,11 @@ TabView {
 For actions relevant to the current view, plus title and back navigation.
 
 Rules:
-- Show only the most important actions; move secondary ones into a More (`ellipsis`) menu. Avoid overcrowding: at most about three groups of items per bar.
+- Show only the most important actions; move secondary ones into a More (`ellipsis`) menu ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Icons](https://developer.apple.com/design/human-interface-guidelines/icons)). Avoid overcrowding: at most about three groups of items per bar.
+- iPadOS and macOS add an overflow menu automatically when items no longer fit. Don't add an overflow menu manually, and avoid layouts that overflow by default ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)).
+- iPhone Duo is different: use the system overflow menu, reserve `ellipsis` for it, and give any other menu a distinct symbol ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)). See platforms.md, section 3.
 - Group related items; the system places them in shared glass capsules. Use `ToolbarSpacer` (fixed or flexible) to separate groups.
-- Prefer SF Symbols for common actions; use text labels for actions with no clear symbol, and don't mix a symbol and text inside the same group when you can avoid it. Text-labeled items get their own glass shape.
+- Prefer SF Symbols for common actions; use text labels for actions with no clear symbol, such as **Edit**, which Apple says symbols don't represent well ([Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)). In Apple's standard icons, `pencil` means Rename, not Edit ([Icons](https://developer.apple.com/design/human-interface-guidelines/icons)). Don't mix a symbol and text inside the same group when you can avoid it. Text-labeled items get their own glass shape.
 - **One primary action** can be prominent (tinted glass) and goes on the **trailing** side (e.g. Done, Add, Send). Don't make several prominent.
 - Use the standard **Back** (chevron) and **Close** (`xmark`) buttons; don't write "Back" or the previous title as text yourself.
 - Titles: short (aim under 15 characters for toolbar titles), describe the content, never just the app name. Large titles on iOS for top-level screens (`.navigationBarTitleDisplayMode(.large)`), collapse to inline on scroll. Subtitles available for context (`navigationSubtitle`).
@@ -78,10 +80,11 @@ Rules:
 .navigationTitle("Habits")
 .toolbar {
     ToolbarItem(placement: .topBarLeading) {
-        Button("Edit", systemImage: "pencil") { }
+        Button("Edit") { } // a word, not a symbol: Apple's Toolbars page
     }
     ToolbarItemGroup(placement: .topBarTrailing) {
         Menu("More", systemImage: "ellipsis") { /* secondary actions */ }
+        // On iPhone Duo, put these in the system overflow menu instead (ToolbarOverflowMenu).
     }
     ToolbarSpacer(.fixed, placement: .topBarTrailing)
     ToolbarItem(placement: .topBarTrailing) {
@@ -137,7 +140,7 @@ Updated March 2026.
 - iOS 26+: at partial heights sheets are inset with Liquid Glass and rounded concentric corners; at full height they become opaque and edge-anchored. Sheets emerge from the button that opened them when possible.
 - **Detents**: `.medium` and `.large` (custom fractions/heights possible). Use medium for content people check while still seeing the context behind; large for focused tasks. Show the grabber (`presentationDragIndicator(.visible)`) when resizable.
 - **Dismissal**: allow clean sheets to swipe away. If edits would be lost, confirm before discarding. SwiftUI’s [interactiveDismissDisabled](https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(_:)) only blocks interactive dismissal; route every explicit close action through the same dirty-state check. Apple’s [sheet guidance](https://developer.apple.com/design/human-interface-guidelines/sheets.md) recommends a confirmation on an attempted swipe if there are unsaved changes. The SwiftUI-only example instead blocks a dirty swipe and leaves Cancel available: this is a loss-prevention fallback, not equivalent interaction. For the recommended behavior, implement the presentation-delegate path and verify it on the target OS.
-- **Buttons**: a sheet that creates or edits something has **Cancel** on the **leading** side and the confirming action (**Done**, **Add**, **Save**) on the **trailing** side. A sheet that only presents information can have a single **Close** (`xmark`) or Done. Never show Cancel, Back and Done together; pair Done with either Cancel or Back.
+- **Buttons**: a sheet that creates or edits something has **Cancel** on the **leading** side and the confirming action (**Done**, **Add**, **Save**) on the **trailing** side. A sheet that only presents information can have a single **Close** (`xmark`). Don't use Done as the only button: if you provide Done, always pair it with Cancel or Back, because Done alone implies that finishing the task is the only way out. Never show Cancel, Back and Done together ([Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)).
 - The confirming button is the prominent one (`.confirmationAction` placement makes it bold/prominent automatically); `.cancellationAction` for Cancel.
 - iPadOS: form sheet (centered) and page sheet styles; on large screens, consider whether a popover or inspector fits better.
 - macOS: sheets attach to the window and are modal to it; use panels (non-modal) for repeated input such as inspectors or find panels.
@@ -204,22 +207,23 @@ If the parent can set the presentation binding to false (for example, via a sepa
 ## 7. Popovers, menus, context menus
 
 - **Popovers** (iPad, Mac, visionOS): transient content anchored to a control; on iPhone they adapt to sheets. Don't use for large tasks; dismiss on outside tap; one at a time.
-- **Menus**: for a list of actions or options from a button (`Menu`). Use short title-case labels, standard SF Symbols for standard actions (icons in menus are now encouraged for standard actions), group with dividers/sections, put destructive items last with destructive role. Avoid deep submenu nesting (one level).
-- **Context menus** (long press / secondary click): shortcuts to frequent actions on an item; every action must also be reachable elsewhere. Order by frequency; keep the top items consistent with the item's **swipe actions**. Include a preview where helpful.
+- **Menus**: for a list of actions or options from a button (`Menu`). Use short title-case labels. Use menu item icons sparingly and with purpose (common actions, key features, locations, devices, visual concepts, user content), and use standard icons for standard actions; skip an icon if none clearly fits. In a group, give every item an icon or none of them ([Menus](https://developer.apple.com/design/human-interface-guidelines/menus), updated June 8, 2026). Group with dividers/sections, put destructive items last with destructive role. Avoid deep submenu nesting (one level).
+- **Context menus** (long press / secondary click): shortcuts to frequent actions on an item; every action must also be reachable elsewhere. Order by frequency; keep the top items consistent with the item's **swipe actions**. Include a preview where helpful. Keep the menu short, hide unavailable items instead of dimming them (on macOS, Cut, Copy and Paste may appear dimmed), and aim for no more than about three groups ([Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)).
 - **Pull-down buttons** for actions related to the button; **pop-up buttons** for choosing one option from a set (show current selection).
 - Edit menus: system provided; add custom actions sparingly.
 
 ## 8. Alerts, action sheets, confirmation dialogs
 
 - **Alerts** only for critical, actionable information (errors that block, destructive confirmation, important decisions). Don't use them for routine info or success messages.
-  - Title: short, clear; message only if needed (sentence case). Buttons: one to three, specific verbs ("Delete", "Keep Editing"); the safe/cancel option uses the cancel role. Destructive actions in red and never the default.
+  - Title: short, clear; message only if needed (sentence case). Buttons: one to three, specific verbs ("Delete", "Keep Editing"); the safe/cancel option uses the cancel role. Destructive actions in red and never the default. Use the destructive style only for a destructive action people didn't deliberately choose; when they chose it (like Empty Trash), the confirming button doesn't get the destructive style ([Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)).
 - **Confirmation dialogs / action sheets**: choices related to an action people just initiated (e.g. "Delete Habit" with options). On iPhone they appear anchored to the source control (iOS 26+), on iPad/Mac as popovers. Always include Cancel (on iPhone shown separately or via tap outside). `confirmationDialog(_:isPresented:titleVisibility:actions:)`.
+  - Action sheets: put destructive buttons at the top, where they're most noticeable, and show no more than four buttons including Cancel ([Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets)).
 - Prefer **undo** over confirmation for reversible actions.
 
 ## 9. Lists, tables, collections, forms
 
 - Use `List`/`UITableView`/`UICollectionView` (list configuration) for scrolling rows; standard styles: inset grouped (iOS Settings-style), grouped, plain, sidebar.
-- Rows got larger and more spacious in the 26 design; section headers are **title case** (no longer all caps) and inset-grouped corners follow concentricity. Use system row heights and insets rather than fixed values.
+- Rows got larger and more spacious in the 26 design; section headers are **title case** (no longer all caps; source: [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)) and inset-grouped corners follow concentricity. Use system row heights and insets rather than fixed values.
 - Content rows are **content layer**: no glass on rows or cards.
 - Swipe actions (`swipeActions`): the most common action on the trailing edge full swipe (often Delete with destructive role), others revealed; keep consistent with the context menu.
 - Support selection, editing (reorder, delete), and multiple selection with standard Edit modes where relevant.
@@ -229,7 +233,7 @@ If the parent can set the presentation binding to false (for example, via a sepa
 
 ## 10. Controls
 
-- **Toggles**: binary settings that take effect immediately. Label states the setting ("Daily Reminder"), not the action. On iOS they show a green track by default (tint with accent only if meaningful).
+- **Toggles**: binary settings that take effect immediately. Label states the setting ("Daily Reminder"), not the action. On iOS they show a green track by default (tint with accent only if meaningful). Use the switch style only in a list row; outside a list, use a button that behaves like a toggle ([Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles)).
 - **Segmented controls**: switch between 2-5 closely related views or modes of the same content; equal-width segments, short labels or symbols, not both mixed.
 - **Pickers**: choose from a set; menu style for short lists, wheel/inline for dates and times, navigation-link style in forms for long lists. Date pickers: compact, graphical, wheel.
 - **Sliders**: continuous values; show min/max symbols where meaningful; become glass while dragging (system).

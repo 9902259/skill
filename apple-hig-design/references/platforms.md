@@ -31,19 +31,20 @@ How each Apple platform changes the design. Shared rules (Liquid Glass, componen
 
 ## 3. iPhone Duo
 
-Apple's foldable iPhone (HIG page added September 9, 2026). Two displays: an **outer display** (compact width, like a regular iPhone) and an **inner display** when unfolded (regular width, closer to a small iPad), with a **fold/hinge** region down the middle.
+Apple's foldable iPhone (HIG page added September 9, 2026). Two displays: an **outer display** that people use when the device is closed (compact width, but wider and shorter than the display on other iPhone models) and an **inner display** when unfolded (regular width, closer to a small iPad), with a **fold/hinge** region down the middle. Source: [Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo).
 
 Design rules:
 - Treat it as one app that changes size: outer = compact width, inner = regular width. Use size classes and adaptive layouts; don't detect the device model.
 - **Continuity**: when people open or fold the device, keep their place, selection, scroll position and in-progress input. Avoid extreme layout changes; content should feel like it expanded or contracted, not like a different app.
 - **Device poses**: flat open, partially folded (tabletop/book-like), closed. In a partially folded pose, put content to view on one half and controls on the other; avoid placing critical content or targets across the fold.
-- **Reserved regions**: the outer camera area, the inner camera area and the fold are reserved regions. Keep interactive controls and important text out of them. Use `ReservedRegion` APIs (SwiftUI/UIKit) to find them; backgrounds and media can extend across.
-- **Arrangement views** (`ArrangementView` in SwiftUI, `UIArrangementViewController` in UIKit): show two pieces of content side by side (split) or one over the other (overlay) on the inner display, e.g. a list and a detail, or a video and its comments. Keep primary navigation (tab bar, sidebar) outside the arrangement view so it doesn't duplicate.
-- **Vertical controls**: on the inner display in landscape and on some poses, toolbars, tab bars, the Dynamic Island and the status bar can run vertically along the side. Standard bars handle this automatically. Exception: in inner portrait, bars stay horizontal.
+- **Reserved regions**: the outer camera area, the inner camera area and the fold are reserved regions. Keep interactive controls and important text out of them. The outer camera region is always present (and expands into the Dynamic Island for Live Activities); the inner camera region is only present while the camera is active; the fold region only matters when the device is partially open ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)). Use `ReservedRegion` APIs (SwiftUI/UIKit) to find them; backgrounds and media can extend across.
+- **Arrangement views** (`ArrangementView` in SwiftUI, `UIArrangementViewController` in UIKit): show two pieces of content side by side (split) or one over the other (overlay) on the inner display, e.g. a list and a detail, or a video and its comments. Keep primary navigation (tab bar, sidebar) outside the arrangement view so it doesn't duplicate. Don't place an arrangement view inside a navigation split view, list, scroll view or other container that might make part of it inaccessible ([Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo)).
+- **Vertical controls**: when the device is closed (outer display), the system places toolbars, tab bars, the Dynamic Island and the status bar vertically along the side to save vertical space. They stay on the side when the device opens in landscape, so the experience is consistent between displays. Standard bars handle this automatically. Exception: on the inner display in portrait, bars stay horizontal ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)).
   - Toolbar order in a vertical toolbar follows priority: Back/Close at the top, then the prominent action, then others.
   - Give every toolbar item both a title and an SF Symbol so it can render either way.
   - Set visibility priorities (`ToolbarItemVisibilityPriority` / `UIBarButtonItemVisibilityPriority`) so lower-priority items move into the overflow menu (`ToolbarOverflowMenu` / `additionalOverflowItems`) when space is short.
   - Choose how bars compress vertically (`ToolbarVerticalCompressionBehavior` / `UIVerticalBarCompressionBehavior`).
+  - **Use the system overflow menu.** If the app has its own overflow menu, move those actions into the system menu so people find everything in one place. Reserve the `ellipsis` symbol for the system overflow menu and give other menus a distinct symbol ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo); developer API `ToolbarOverflowMenu` / `additionalOverflowItems`). This rule comes from the iPhone Duo page only; Apple's [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) and [Icons](https://developer.apple.com/design/human-interface-guidelines/icons) pages still describe a More menu with `ellipsis` for other devices (see components.md, section 3).
 - **Grids**: prefer layouts with an even number of columns on the inner display so nothing straddles the fold awkwardly; keep text columns readable (don't stretch lines across the whole width).
 - **Media and games**: let video and immersive content span both halves; place controls on one side away from the fold.
 - Test in Xcode's Device Hub simulator for every pose and transition.
@@ -104,10 +105,12 @@ Design rules:
 
 ## 9. Platform comparison table
 
-| | iPhone | iPhone Duo inner | iPad | Mac | Watch | TV | Vision Pro |
-|---|---|---|---|---|---|---|---|
-| Primary nav | Tab bar | Tab bar (vertical in landscape) + arrangement views | Tab bar ↔ sidebar | Sidebar + menu bar | Vertical pages / stack | Top tab bar | Vertical tab bar ornament |
-| Body text | 17 pt | 17 pt | 17 pt | 13 pt | 16 pt | 29 pt | 17 pt |
-| Default target | 44 pt | 44 pt | 44 pt | 28 pt | 44 pt | 66 pt | 60 pt |
-| Input | Touch | Touch, poses | Touch, pointer, Pencil, keyboard | Pointer, keyboard (+ touch on touch Macs) | Touch, Crown | Remote focus | Eyes + hands |
-| Glass | Bars, controls | Bars (vertical) | Bars, sidebar | Toolbar, sidebar | Controls, toolbar | Tab bar, overlays | Windows, ornaments |
+| | iPhone | iPhone Duo outer | iPhone Duo inner | iPad | Mac | Watch | TV | Vision Pro |
+|---|---|---|---|---|---|---|---|---|
+| Primary nav | Tab bar | Tab bar (vertical, on the side) | Tab bar (vertical in landscape, horizontal in portrait); arrangement views for content, with navigation outside them | Tab bar ↔ sidebar | Sidebar + menu bar | Vertical pages / stack | Top tab bar | Vertical tab bar ornament |
+| Body text | 17 pt | 17 pt | 17 pt | 17 pt | 13 pt | 16 pt | 29 pt | 17 pt |
+| Default target | 44 pt | 44 pt | 44 pt | 44 pt | 28 pt | 44 pt | 66 pt | 60 pt |
+| Input | Touch | Touch | Touch, poses | Touch, pointer, Pencil, keyboard | Pointer, keyboard (+ touch on touch Macs) | Touch, Crown | Remote focus | Eyes + hands |
+| Glass | Bars, controls | Bars (vertical) | Bars (vertical in landscape) | Bars, sidebar | Toolbar, sidebar | Controls, toolbar | Tab bar, overlays | Windows, ornaments |
+
+The iPhone Duo columns follow [Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo): outer display is compact width with controls on the side; inner display keeps controls on the side in landscape and horizontal bars in portrait. Body text and target sizes for iPhone Duo are the iOS values; the iPhone Duo page doesn't list separate ones.

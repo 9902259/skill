@@ -126,7 +126,7 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 - Check both light and dark appearances. If the default colors fall short, at least provide a higher-contrast scheme when Increase Contrast is on. Also check representative backgrounds behind translucent text.
 - Aim higher than the minimum for body text and for small bold labels; that is advice, not Apple's rule.
 - On the web, apply [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): 4.5:1 for normal text, 3:1 for large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to the criterion’s exceptions. These are the same AA ratios as Apple's table, with sizes measured in CSS pt.
-- Non-text UI (icons that carry meaning, control boundaries) should reach at least 3:1 against adjacent colors.
+- Non-text UI (icons that carry meaning, control boundaries) should reach at least 3:1 against adjacent colors. **No Apple reference found:** this ratio comes from [WCAG 2.2 SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), not Apple's pages.
 - Text on glass: rely on system vibrant label colors; verify legibility over bright, dark and busy content.
 
 ## 4. Layout
@@ -134,7 +134,7 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 - Design for **size classes** (compact/regular width and height) and available space, not device models. iPad apps run in resizable windows; Mac windows resize; iPhone Duo changes width as it opens.
 - Respect **safe areas** and **layout margins**: keep interactive content inside the safe area (avoid the Dynamic Island, sensor housing, Home indicator, rounded corners, and iPhone Duo's fold and camera regions). Backgrounds and media may extend full-bleed.
 - **Hierarchy**: put the most important content and actions near the top and leading side (reading order); group related items; use spacing, alignment and size to show relationships rather than lines and boxes.
-- **Spacing**: about 12 pt around bezeled controls and about 24 pt around non-bezeled (borderless) elements so targets don't collide. Use the system's layout margins and default padding rather than hard-coding (they're about 16 pt at compact iPhone widths and 20 pt at wider ones).
+- **Spacing**: about 12 pt around bezeled controls and about 24 pt around non-bezeled (borderless) elements so targets don't collide. Use the system's layout margins and default padding rather than hard-coding (they're about 16 pt at compact iPhone widths and 20 pt at wider ones; **no Apple reference found** for these two numbers on the [Layout](https://developer.apple.com/design/human-interface-guidelines/layout) page).
 - **Alignment**: align text and controls to a consistent leading edge; use the system list/form insets.
 - **Controls vs content**: controls float on glass above content and the scroll edge effect separates them; don't add separators or backgrounds to fake that separation.
 - **Edge to edge**: let scrolling content run under bars to the screen edges; scroll views handle insets so content doesn't start hidden under bars.
@@ -167,7 +167,7 @@ Also:
 
 ## 6. SF Symbols and icons
 
-- SF Symbols 8 (2026): over 7,000 symbols, 9 weights, 3 scales (small, medium, large), rendering modes monochrome, hierarchical, palette, multicolor; variable values; animations (bounce, pulse, variable color, replace, appear/disappear, breathe, rotate, wiggle, draw on/off).
+- SF Symbols 27 (2026; the [SF Symbols download](https://developer.apple.com/sf-symbols/) is SF Symbols 27): over 7,000 symbols, 9 weights, 3 scales (small, medium, large), rendering modes monochrome, hierarchical, palette, multicolor; variable values; animations (bounce, pulse, variable color, replace, appear/disappear, breathe, rotate, wiggle, draw on/off).
 - Use symbols for standard actions so meaning is familiar: share `square.and.arrow.up`, add `plus`, delete `trash`, more `ellipsis`, close `xmark`, back `chevron.backward`, search `magnifyingglass`, settings `gearshape`, filter `line.3.horizontal.decrease`, edit `pencil`, favorite `heart`/`star`.
 - Match symbol weight and scale to adjacent text; let symbols follow text styles so they scale with Dynamic Type.
 - Tab bars use **filled** variants; toolbars and navigation bars typically use outline variants; the system often picks the right variant automatically.
@@ -180,7 +180,7 @@ Also:
 - In Dark Mode, backgrounds have base and elevated levels for layered content like sheets and popovers; system backgrounds handle this.
 - Provide dark variants of images and illustrations where needed.
 - Don't offer an app-specific appearance switch unless the app has a strong reason (e.g. media editing); respect the system setting.
-- Check contrast in both, plus Increase Contrast in both.
+- Check contrast in both, plus Increase Contrast in both. At a minimum, contrast between colors should be no lower than 4.5:1; for custom foreground and background colors, aim for 7:1, especially for small text ([Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)).
 
 ## 8. Motion
 
@@ -195,12 +195,12 @@ Also:
 From the HIG Writing page and WWDC26 "Craft clear names":
 - Be clear, concise, specific. Use words people use, not internal jargon.
 - Write action labels as verbs (Save, Add Event, Share Photo). Alert buttons describe the result ("Delete Draft", not "OK", when it deletes).
-- Use **title case** for button labels, menu items, tab and navigation titles, toolbar labels and list section headers; use sentence case for longer descriptive text and alert messages. Follow the Apple Style Guide.
+- Use **title case** for button labels, menu items, tab and navigation titles, toolbar labels and list section headers; use sentence case for longer descriptive text and alert messages. Follow the Apple Style Guide. Sources: title-style section headers come from [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass). The HIG [Writing](https://developer.apple.com/design/human-interface-guidelines/writing) page itself says to choose a capitalization style for each type of UI element and use it consistently; **no Apple reference found** on that page for title case on the other elements listed here.
 - Keep titles short (under about 15 characters in toolbars) and don't use the app's name as a screen title.
 - Errors: say what happened and how to fix it; no blame, no bare codes.
 - Empty states: explain what goes here and offer the action to add the first item.
 - Permissions: explain the benefit in the purpose string; ask at the moment of need.
-- Be inclusive: gender-neutral language, avoid idioms; plan for localization (text can grow 30-50%), right-to-left layout, and locale formats (formatters for dates, numbers, units, names).
+- Be inclusive: gender-neutral language, avoid idioms; plan for localization (text can grow 30-50%; **no Apple reference found** for this number), right-to-left layout, and locale formats (formatters for dates, numbers, units, names).
 - Name features and actions consistently everywhere.
 
 ## 10. Inclusion, privacy and feedback
