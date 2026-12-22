@@ -31,9 +31,13 @@ Policy and form: https://www.marriott.com/online-hotel-booking.mi
 
 ## IHG
 
-Form (checked Dec 21): https://www.ihg.com/hotels/us/en/customer-care/forms/claim-lowest-internet-rate
+Form (checked Dec 18 and again Dec 22, signed out): https://www.ihg.com/hotels/us/en/customer-care/forms/claim-lowest-internet-rate
 
-- The help article asks for direct booking and competing-rate details; live fields were not visible. The help-center link failed on Dec 18; the terms link loaded without claim fields on Dec 21. If still unavailable, ask the traveler to consult IHG customer care before the deadline to confirm a route; email or chat alone is not a filed claim.
+- The form renders slowly: a near-blank shell with a loading spinner first, then the full form at the same URL. Wait before calling it broken; a cookie banner and language prompt may need dismissing. Earlier checks that saw no fields (Dec 21) appear to have stopped at the shell.
+- Heading "Submit a form", "How may we help?" with Best Price Guarantee pre-selected. No sign-in required for step 1; the page only suggests signing in to complete the form faster.
+- Step 1, "Let's make sure we have your information" (* = required): IHG One Rewards Number (optional), First Name*, Last Name*, Email address*, Verify Email Address*, Address Type (Residence pre-selected / Business), Street Address*, Street Address (Continued), Country/Region*, City*, County/Province/State, Zip code, Phone Number*, Continue.
+- Later steps (reservation and competing-rate fields) are unconfirmed: Continue was not clicked, as that would require entering personal data. Whether final submission requires sign-in is also unconfirmed.
+- The help article's separate linked form failed on Dec 18; use the terms-linked form above. Email or chat alone is not a filed claim.
 
 ## Accor
 
