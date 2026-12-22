@@ -4,7 +4,7 @@ What each chain's claim form asked for when last checked (December 18, 2026, unl
 
 ## Everyone
 
-Have ready: hotel, dates, guests, room and bed, meals, cancellation terms, booked price before tax and all-in, currency, and booking time. For the other site: its link, price before tax and all-in, room and terms, and when you checked it. Add the confirmation number, the user's name and email, and any loyalty number only at filing, after the user's yes. A claim never needs card details.
+Have ready: hotel, dates, guests, room and bed, meals, cancellation terms, booked price before tax and all-in, currency, and booking time. For the other site: its link, price before tax and all-in, room and terms, and when you checked it. Add the confirmation number, the user's name and email, any street address and phone number the form asks for (IHG's does), and any loyalty number only at filing, after the user's yes. A claim never needs card details. On a cookie banner, choose the most private option (Opt-Out or reject) or leave it alone; never press a button that accepts the site's terms.
 
 ## Hilton
 
@@ -31,9 +31,9 @@ Policy and form: https://www.marriott.com/online-hotel-booking.mi
 
 ## IHG
 
-Form (checked Dec 18 and again Dec 22, signed out): https://www.ihg.com/hotels/us/en/customer-care/forms/claim-lowest-internet-rate
+Form (checked Dec 22, signed out; an earlier check reported as Dec 18 also saw the fields, but that date is unconfirmed): https://www.ihg.com/hotels/us/en/customer-care/forms/claim-lowest-internet-rate
 
-- The form renders slowly: a near-blank shell with a loading spinner first, then the full form at the same URL. Wait before calling it broken; a cookie banner and language prompt may need dismissing. Earlier checks that saw no fields (Dec 21) appear to have stopped at the shell.
+- The form renders slowly: a near-blank shell with a loading spinner first, then the full form at the same URL. Wait before calling it broken. A language prompt may appear. If the cookie banner appears, choose Opt-Out or leave it alone; never press Continue, because that agrees to IHG's [terms](https://www.ihg.com/content/us/en/customer-care/tc.html) "including important waivers" (banner wording, checked Dec 22). Earlier checks that saw no fields (Dec 21) appear to have stopped at the shell.
 - Heading "Submit a form", "How may we help?" with Best Price Guarantee pre-selected. No sign-in required for step 1; the page only suggests signing in to complete the form faster.
 - Step 1, "Let's make sure we have your information" (* = required): IHG One Rewards Number (optional), First Name*, Last Name*, Email address*, Verify Email Address*, Address Type (Residence pre-selected / Business), Street Address*, Street Address (Continued), Country/Region*, City*, County/Province/State, Zip code, Phone Number*, Continue.
 - Later steps (reservation and competing-rate fields) are unconfirmed: Continue was not clicked, as that would require entering personal data. Whether final submission requires sign-in is also unconfirmed.
