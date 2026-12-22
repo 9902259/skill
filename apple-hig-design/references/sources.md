@@ -26,7 +26,7 @@ Fetch any HIG page as Markdown by appending `.md` to its URL. Each page ends wit
 
 ## Design resources
 - Apple Design Resources (Figma/Sketch UI kits for iOS, iPadOS, macOS, watchOS, tvOS, visionOS, iPhone Duo; icon templates; product bezels): https://developer.apple.com/design/resources/
-- SF Symbols app (SF Symbols 8): https://developer.apple.com/sf-symbols/
+- SF Symbols app (SF Symbols 27): https://developer.apple.com/sf-symbols/
 - Icon Composer: https://developer.apple.com/icon-composer/
 - Fonts (SF Pro, SF Compact, SF Mono, New York): https://developer.apple.com/fonts/ (license limits use to designing Apple-platform UI)
 - Apple Style Guide (writing): https://help.apple.com/applestyleguide/

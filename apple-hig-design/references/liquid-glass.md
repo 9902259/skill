@@ -102,7 +102,7 @@ Glass adapts automatically when you use the APIs. Test each:
 
 - **26.1**: a setting to choose a clearer or more tinted glass appearance.
 - **27 (June 2026)**: per reporting around Apple's keynote, the default glass is a little less transparent, the clear-to-tinted choice became a continuous slider, sidebars on iPadOS/macOS got an updated corner treatment, and many system icons were refreshed. The core rules above are unchanged. Before relying on a 27-specific API or behaviour, fetch the live HIG Materials page and the latest "Adopting Liquid Glass" doc; don't invent API names.
-- Apps that need more time can set `UIDesignRequiresCompatibility` = YES in Info.plist to keep the pre-26 appearance when built with the new SDK. Apple has said this is temporary; plan to adopt.
+- [Apple’s temporary compatibility key](https://developer.apple.com/documentation/bundleresources/information-property-list/uidesignrequirescompatibility) was a migration aid for SDK 26. Apple says the key is ignored when building for iOS 27+, iPadOS 27+, Mac Catalyst 27+, macOS 27+, or tvOS 27+. Don’t confuse the build SDK with the deployment target; gate newer APIs and use native fallback controls on older OS versions.
 
 ## 9. APIs
 

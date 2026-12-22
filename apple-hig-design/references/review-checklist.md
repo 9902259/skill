@@ -28,7 +28,7 @@ Run this over your own output before handing it over, and use it as the backbone
 ## Color and appearance
 - [ ] Semantic colors (`label`, `secondaryLabel`, `systemBackground`, grouped backgrounds, `separator`) or asset colors with Light, Dark and Increased Contrast variants; no hard-coded RGB for text/backgrounds.
 - [ ] One accent color used consistently for interactive elements.
-- [ ] Contrast ≥4.5:1 for text ≤17 pt, ≥3:1 for 18 pt+ or bold, in both appearances.
+- [ ] Native: apply Apple’s size/weight contrast table (4.5:1 up to 17 pt; 3:1 for 18 pt+ or bold). Web: 4.5:1 for normal text; 3:1 for qualifying large text (at least 18 CSS pt regular or 14 CSS pt bold), subject to WCAG 1.4.3’s exceptions. Check both appearances and the actual background, including behind translucent material.
 - [ ] Meaning never carried by color alone.
 - [ ] Works in Dark Mode, Increase Contrast, Reduce Transparency, and both Liquid Glass look preferences.
 
@@ -37,9 +37,13 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role and are never the default.
 - [ ] Every action has feedback (pressed state, progress, confirmation or undo).
 - [ ] Custom gestures have visible alternatives; swipe actions match context menu actions.
-- [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; unsaved changes confirmed on dismiss.
+- [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; dirty Cancel asks before closing; Keep Editing preserves the draft; Discard closes without saving; swipe and other close paths cannot silently discard edits.
 - [ ] Alerts only for critical information, with specific verb buttons; confirmation dialogs anchored to their source.
-- [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu; on Mac, all commands also in the menu bar.
+- [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu (iPhone Duo: system overflow menu, `ellipsis` reserved for it); no manual overflow menu on iPad or Mac; Edit as a word, not `pencil`; on Mac, all commands also in the menu bar.
+- [ ] Menus: icons used sparingly, all or none in a group. Context menus hide unavailable items and keep to about three groups.
+- [ ] Action sheets: destructive button at the top, at most four buttons including Cancel. Alerts: destructive style only for actions people didn't deliberately choose.
+- [ ] Switches only in list rows; elsewhere a button that toggles.
+- [ ] Tab bar stays visible; hidden only under a modal view.
 
 ## Accessibility
 - [ ] Every icon-only control has an accessibility label; decorative images hidden; logical VoiceOver order; grouped elements combined where helpful.
@@ -51,7 +55,7 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Safe areas and layout margins respected; nothing interactive in the Dynamic Island, corners, Home indicator, or iPhone Duo reserved regions (cameras, fold).
 - [ ] Adapts by size class (compact/regular), not device model; same capabilities in all sizes.
 - [ ] Platform idioms respected (iPad: windows, sidebar, pointer, menu bar commands; Mac: menu bar, density, windows, touch-display targets; Watch: glanceable; TV: focus, safe area; Vision Pro: windows, ornaments, comfort).
-- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, arrangement views with navigation outside them, toolbar items with title + symbol and visibility priorities.
+- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, toolbar items with title + symbol and visibility priorities, system overflow menu.
 
 ## Content and copy
 - [ ] Title case for buttons, menu items, titles, tab labels and section headers; sentence case for explanatory text.
