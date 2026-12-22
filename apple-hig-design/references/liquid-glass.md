@@ -185,6 +185,10 @@ Notes:
 - `GlassEffectContainer(spacing:)`: elements closer than `spacing` blend and merge as they move.
 - Use `.glassEffect(.identity)` or a conditional style to turn glass off rather than branching view structure.
 
+### UIKit and AppKit names (for wrapped views and existing code)
+
+Write code in SwiftUI (rule 13 in `SKILL.md`). Use the UIKit and AppKit names below only to read existing code, or inside a view you wrap for SwiftUI with [`UIViewRepresentable`](https://developer.apple.com/documentation/swiftui/uiviewrepresentable) or [`NSViewRepresentable`](https://developer.apple.com/documentation/swiftui/nsviewrepresentable).
+
 ### UIKit
 
 - `UIGlassEffect` (in a `UIVisualEffectView`), with `tintColor` and `isInteractive`.

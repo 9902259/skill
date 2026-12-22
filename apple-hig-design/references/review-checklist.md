@@ -66,7 +66,8 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] SF Symbols for standard actions, matching weight/scale to text; filled variants in tab bars.
 - [ ] App icon (if in scope): layered Icon Composer design with default, dark, clear and tinted appearances; no baked-in effects, text or photos; no Apple products or symbols.
 
-## Code-specific (SwiftUI/UIKit/AppKit)
+## Code-specific (SwiftUI)
+- [ ] Written in SwiftUI. Any UIKit or AppKit piece is wrapped (`UIViewRepresentable`, `UIViewControllerRepresentable`, `NSViewRepresentable`), or the SwiftUI screen is hosted in an existing app (`UIHostingController`, `NSHostingController`).
 - [ ] Uses current APIs (`Tab`, `glassEffect`, `.buttonStyle(.glass/.glassProminent)`, `safeAreaBar`, `ContentUnavailableView`, `confirmationDialog`) with availability checks when supporting older OS versions.
 - [ ] `glassEffect` applied after appearance modifiers; effects grouped in containers; limited count.
 - [ ] Previews for light/dark and a large Dynamic Type size where practical.
