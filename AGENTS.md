@@ -44,7 +44,7 @@ When the repo owner asks you to review a pull request:
 - Post your findings as comments on that pull request, on the exact line where you can. Put questions there too.
 - Comment only on what affects correctness, and skip style-only points. A reviewer asked to find problems will always find something, so keep to what matters. Source: https://code.claude.com/docs/en/best-practices#review-against-your-spec
 - If you find nothing that affects correctness, post one comment saying you agree, signed with your agent name, for example "I agree with this pull request. Signed, Claude".
-- Do not commit fixes unless the owner asks. Your review does not approve or block the pull request. Only the repo owner merges.
+- Do not commit fixes unless the owner asks. Your review does not approve or block the pull request.
 
 When the owner asks you to review anything else, or to find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
 
