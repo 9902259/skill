@@ -49,6 +49,10 @@ Every live chat gets a local backup: the full transcript, both sides, original l
 
 This is not bureaucracy. Answers get contradicted days later, and cross-checking (section 7) needs the original words. A paraphrase in a report cannot be quoted back, and chat transcripts are usually unrecoverable once the window closes.
 
+Capture it reliably, during the chat rather than after. Keep whatever the chat actually contains: if it is text only, the text backup is enough; if images are sent or shown (price lists, equipment photos, screenshots), save the image files alongside the transcript and reference them from it. Record times in UTC, converting from whatever timezone the widget displays and noting that original timezone once. At the end of the chat, always ask the agent to email the transcript as well; the emailed copy is the check against anything the local capture missed. If a reopened session hides earlier messages, say so in the backup and mark which part is missing; if you accidentally resend a message because the history looked closed, apologise in the chat and note the duplicate in the backup.
+
+Backups contain personal information — names, email addresses, case numbers. Keep them local and private: never commit them to a public repository, and redact identifiers before sharing a transcript with anyone beyond the user.
+
 ## 5. Contact forms and support cases
 
 - A form's thank-you page with no reference number is a submission, not a confirmation. Note the topic, branch and address used, and treat the answer as pending.
@@ -58,6 +62,12 @@ This is not bureaucracy. Answers get contradicted days later, and cross-checking
   - How does the reply arrive, from which address, and how do you check status or follow up?
   - What happens if nobody replies — automatic escalation, or must you chase?
   - Does the case get actioned without an account, order or booking?
+
+Dedupe across channels. Parallel channels easily create parallel cases for the same questions, and the local team then answers twice or not at all. Before opening a case, ask whether one already exists for this enquiry; tell each later channel what was already asked and through which channel; once a case number exists, quote it in every other channel so replies converge on one thread. If both a combined case and per-branch cases get mentioned, ask which one is live and record only that.
+
+Dedupe must not destroy cross-verification. Deliberately asking a second channel the same question is how contradictions surface, so keep the two purposes separate: a duplicate case for the same unanswered question is waste, but an independent answer to an already-answered question is evidence. When verifying, do not hand the second channel the first answer to simply agree with — ask the question fresh, record the answer verbatim, and only then confront any discrepancy with original wording (section 7). Quoting the case number to link threads is fine; quoting the earlier answer before the new one is given turns verification into an echo.
+
+Cap it: **at most two cases per enquiry** — one primary, one for cross-verification. Never open a third to chase the same questions; if two already exist, work through those, and if more were created by accident, ask the organisation to merge or close the extras and record which two remain live. Two independent answers that disagree are settled by confronting each side with the other's original wording, not by opening more cases for a majority vote.
 
 ## 6. Phone calls
 
@@ -85,3 +95,9 @@ For each organisation or branch, report: the answer to each numbered question, w
 - **No** — someone who would know said it does not exist or is not supported.
 
 Close with what happens next and when: which replies are awaited, which fallback fires at what time, and what needs the user's decision. Update your notes when a route is verified or invalidated, so the next enquiry does not re-try a dead address or re-ask a settled question.
+
+## 9. Follow up on a schedule the user chose
+
+Every open enquiry gets a diary entry: what was asked, through which channel, and the promised reply time. The chase schedule is the user's call, not yours: proactively ask them when to follow up and how — check back in chat, send a chase email, escalate to a case or phone transfer — and propose concrete options with times in their timezone, especially when the organisation promised only "tomorrow" or "soon". Do not silently pick a cadence, and do not let an open enquiry sit without asking.
+
+When the agreed time comes with no substantive answer, send one follow-up that quotes the original numbered questions and any case number, states what is still unanswered, and asks for the direct contact of whoever can answer. Escalate channels in order — follow-up email, then case, then phone transfer — rather than repeating the same channel, and tell the user at each step what fired and what is still pending. If the follow-up also goes unanswered, ask the user again before the next escalation rather than looping on your own.
