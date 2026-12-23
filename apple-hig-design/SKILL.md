@@ -56,7 +56,7 @@ Produce the requested output (templates below), then run the checklist in `refer
 
 ## The rules that matter most
 
-These come up in almost every task. Each has a reason; keep the reason in mind for cases the rule doesn't cover.
+These come up in almost every task. Each has a reason; keep the reason in mind for cases the rule doesn't cover. `references/rule-groups.md` sorts the special cases: rules the repo owner chose, advice with no Apple reference, and Apple rules that agents often miss.
 
 1. **Liquid Glass is for controls and navigation, not content.** Glass on list rows, cards or backgrounds muddies the hierarchy between what people act on and what they look at. The exception: sliders, toggles and similar controls in content take on glass briefly while someone is touching them.
 2. **Use glass sparingly on custom elements.** Standard bars already have it. Add it only to the few most important custom functional elements, group them in one `GlassEffectContainer`, and never stack glass on glass.
@@ -127,6 +127,7 @@ Never invent an API name. If you're not sure one exists, check the docs or descr
 | `references/foundations.md` | You need type sizes, colors, spacing, targets, contrast, layout, symbols, motion, principles |
 | `references/components.md` | Designing or reviewing specific components (navigation, tab bars, toolbars, search, sheets, buttons, lists, menus, alerts, forms, app icons) |
 | `references/platforms.md` | The design targets iPad, iPhone Duo, Mac, Watch, TV or Vision Pro, or must adapt across them |
+| `references/rule-groups.md` | Before you design, build or review: what the repo owner chose, what Apple doesn't say, and what Apple says but agents often miss |
 | `references/review-checklist.md` | Before handing over any design or code, and for every critique |
 | `references/web-and-cross-platform.md` | The output is HTML/CSS/JS/React, Flutter, React Native or another non-native stack |
 | `references/sources.md` | You need an official link, a WWDC session, or a design resource |

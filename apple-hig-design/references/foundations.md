@@ -180,7 +180,7 @@ Also:
 - Support both appearances; use semantic colors and asset catalog variants so the switch is automatic.
 - In Dark Mode, backgrounds have base and elevated levels for layered content like sheets and popovers; system backgrounds handle this.
 - Provide dark variants of images and illustrations where needed.
-- Don't offer an app-specific appearance switch unless the app has a strong reason (e.g. media editing); respect the system setting.
+- Avoid offering an app-specific appearance setting; respect the system setting. In rare cases, such as immersive media viewing, an app can use only a dark appearance ([Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)). Offering a switch for another strong reason, such as media editing, is this skill's own exception (**no Apple reference found**).
 - Check contrast in both, plus Increase Contrast in both. At a minimum, contrast between colors should be no lower than 4.5:1; for custom foreground and background colors, aim for 7:1, especially for small text ([Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)).
   - Apple's pages differ here: the Dark Mode page gives 4.5:1 as the minimum with no exceptions, while the more recently updated [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) page allows 3:1 for 18 pt or bold text and, when the default colors fall short, accepts a higher contrast color scheme under Increase Contrast. This skill follows the Accessibility page (see the Contrast section above), as the repo owner chose.
 
