@@ -2,9 +2,7 @@
 
 How the main chains' enquiry channels behaved when used for property-level
 facility questions (equipment models, feature support, non-guest prices).
-Observed December 2026; chains change these systems without notice, so
-re-verify before relying on any line. Sources are the chains' own contact
-pages, linked per section.
+Observed in December 2026; operational behaviour is a dated prior observation, not a verified universal policy. Chain contact pages identify entry points but do not establish every observation below. Re-verify per property, channel and session; do not contact without authorisation. Source recheck 2026-12-24: Marriott contact page reachable; Marriott Help returned a CSS error; Hilton directory could not be fetched. Live routing, case SLA, confirmation emails and session behaviour remain unconfirmed in this recheck.
 
 ## Hilton — chat reaches the property
 
@@ -20,11 +18,10 @@ pages, linked per section.
   Parallel windows for several Hilton properties can all land in the first
   property's conversation, with the agent seeing questions meant for other
   hotels. Run Hilton properties one at a time and confirm the agent names
-  the right property. Clearing site data resets the session but may sign
-  the browser out of the chain account; prefer sequencing over clearing.
+  the right property. Clearing site data may reset the session and sign
+  the browser out of the chain account; prefer sequencing over clearing, and never clear the user's session without approval.
 - Property pages sometimes list a general or general-manager email.
-  Replies may come from a named manager's address, which then becomes the
-  working contact.
+  Replies may come from a named manager's address; verify it independently before using it as the working contact.
 - Central phone agents cannot see property equipment details and may not
   be able to open a case for them; what they can do is transfer the call
   to the property. A transfer can also be dropped; retry once, then fall
@@ -37,19 +34,14 @@ pages, linked per section.
   "sauna: not available") are leads, and anything not listed — equipment
   brand, console, feature support, non-guest prices — comes back as not
   listed. That means unknown, not no.
-- Live human associates are offered only to customers located in the
-  United States, judged by IP/location. From a non-US exit the assistant
-  refuses transfer even when given a name and reply email. From a US exit
-  the transfer can succeed within a minute; pooled exits rotate per
-  session, so the same browser may pass once and be refused next time.
-  Retry fresh sessions a bounded number of times.
+- In the December 2026 observation, human associates were offered only to customers located in the United States (apparent IP/location). A non-US exit refusal persisted even with name and reply email; a US exit succeeded within a minute and the same browser differed between sessions. These are historical observations, not a verified universal eligibility rule or a procedure to bypass it. If a service explicitly restricts access by location, stop that route; use an authorised official form, email or phone. Do not cycle exits or profiles to evade the restriction.
 - Central human agents still cannot answer property facility questions and
   cannot call the property from chat. What they can do: give the property's
   direct email (often a welcome-desk or named staff address), and confirm
   support cases.
 - The virtual assistant can open concierge/property-specific cases that
   forward a written enquiry to the property, replying by email, typically
-  quoted as a few business days. No confirmation email is sent. Treat
+  quoted as a few business days in the earlier observation; no confirmation email was observed. SLA and confirmation behaviour are unconfirmed as general rules. Treat
   bot-issued case numbers as unconfirmed until a human agent verifies
   them in the system; ask about duplicates if a combined case and
   per-property cases were both mentioned.
@@ -62,10 +54,11 @@ pages, linked per section.
 
 ## Hyatt — property email, facility may be partner-operated
 
+Official public contact route: <https://newsroom.hyatt.com/contacts> (checked 2026-12-24); not evidence of facility ownership or property-level access. The following observations are property-specific.
+
 - Some properties publish no email; addresses found on booking platforms
-  or the operator's site are unverified until a reply or a bounce settles
-  them. A reply may come from a named staff address at the chain domain.
-- Fitness centres are often partner-operated. The hotel may reply only
+  or the operator's site are unverified until independently verified. A bounce establishes delivery failure, not necessarily an invalid mailbox (see <https://www.rfc-editor.org/rfc/rfc3463.html>). A reply may come from a named staff address at the chain domain.
+- Fitness centres were partner-operated in some prior enquiries (frequency across the chain unconfirmed). The hotel may reply only
   that the facility is complimentary for guests and direct you to the
   operator, without answering equipment or non-guest price questions.
   That is a non-answer: follow up asking for the operator's direct
@@ -80,7 +73,7 @@ pages, linked per section.
   wants one language throughout, send a fresh email with a clean subject
   instead of using the reply function, and say that threading was dropped.
 - Sending proves the mail system accepted the message, not that anyone
-  read it. A bounce is a result: report which address is invalid.
+  read it. A bounce is a result: preserve the diagnostic and mark the address invalid only when that is established.
 - Approval prompts and send confirmations are part of the record. A
   declined approval means not sent; never re-send or route around it
   without the user asking again.
