@@ -7,7 +7,7 @@ A collection of Agent Skills: folders of instructions and reference data that an
 | Skill | What it does |
 | - | - |
 | [`apple-hig-design`](apple-hig-design/) | Designs, builds and reviews app interfaces that follow Apple's Human Interface Guidelines and Liquid Glass, for iPhone, iPad, Mac, Apple Watch, Apple TV and Vision Pro. Includes test cases in `evals/`. |
-| [`enquiry`](enquiry/) | Asks any organisation questions its website does not answer, across email, live chat, contact forms, support cases and phone calls, backs up every conversation verbatim, and cross-checks contradictory replies with the original wording. |
+| [`enquiry`](enquiry/) | Asks any organisation questions its website does not answer, across email, live chat, contact forms, support cases and phone calls, keeps written conversations word for word and phone calls as written notes, and cross-checks contradictory replies with the original wording. |
 | [`hotel-enquiry`](hotel-enquiry/) | Builds on `enquiry` for hotels: equipment models and feature support, pool and sauna specifics, non-guest prices, partner-operated facilities, and how each chain's chat, form and case channels actually behave. |
 | [`hotel-price-match`](hotel-price-match/) | Checks whether an existing direct hotel booking qualifies for the chain's best-rate guarantee, confirms a comparable lower rate, and prepares the claim for the traveler to approve. |
 
