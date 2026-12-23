@@ -55,7 +55,7 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Safe areas and layout margins respected; nothing interactive in the Dynamic Island, corners, Home indicator, or iPhone Duo reserved regions (cameras, fold).
 - [ ] Adapts by size class (compact/regular), not device model; same capabilities in all sizes.
 - [ ] Platform idioms respected (iPad: windows, sidebar, pointer, menu bar commands; Mac: menu bar, density, windows, touch-display targets; Watch: glanceable; TV: focus, safe area; Vision Pro: windows, ornaments, comfort).
-- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, toolbar items with title + symbol and visibility priorities, system overflow menu.
+- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, toolbar items with title + symbol (unless text-only, kept few) and visibility priorities, grouped rather than spaced manually, system overflow menu; iOS 27.0/27.1 APIs behind availability checks when earlier versions are supported.
 
 ## Content and copy
 - [ ] Title case for buttons, menu items, titles, tab labels and section headers; sentence case for explanatory text.
