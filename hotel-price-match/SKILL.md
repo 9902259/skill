@@ -17,6 +17,8 @@ Read these when you need them:
 
 `references/test-scenarios.md` holds tricky cases for whoever maintains this skill; you don't need it to help a user.
 
+`references/rule-groups.md` sorts the rules by where they came from: the repo owner, agents' own work, or official pages. Read it before you change this skill, or when someone asks where a rule came from.
+
 ## 1. Check the booking and the deadline
 
 Work from what the user already gave you, and ask only for what's missing. If they have nothing handy, ask them to paste or screenshot the confirmation, or search their mail if a mail connector is connected and they agree.
