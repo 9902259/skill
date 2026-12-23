@@ -8,7 +8,7 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Standard containers used (NavigationStack / NavigationSplitView / TabView / List / Form / sheet) instead of custom recreations.
 - [ ] Tab bar contains only navigation (no "Add" or other action tabs), stays visible, no hidden/disabled tabs, ≤5 on iPhone, no More overflow.
 - [ ] Search placement follows the search guidance (search tab, bottom toolbar, top, or inline) with a specific prompt.
-- [ ] Standard Back (chevron, no hand-written "Back" text) and Close (`xmark`) buttons.
+- [ ] Standard Back (chevron, no hand-written "Back" text) and Close (`xmark`) buttons; on iPhone and iPad, Cancel in a sheet is the system's X (`Button(role: .cancel)` with no title).
 
 ## Liquid Glass
 - [ ] No glass on content (rows, cards, tiles, backgrounds, text blocks).
@@ -37,7 +37,7 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role and are never the default.
 - [ ] Every action has feedback (pressed state, progress, confirmation or undo).
 - [ ] Custom gestures have visible alternatives; swipe actions match context menu actions.
-- [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; dirty Cancel asks before closing; Keep Editing preserves the draft; Discard closes without saving; swipe and other close paths cannot silently discard edits.
+- [ ] Sheets: one at a time; on iPhone and iPad, Cancel (system X) leading + Done/Add/Save trailing (or a single Close for info), on Mac and TV the dismiss button in the content; never Cancel + Back + Done; detents and grabber where resizable; dirty Cancel asks before closing; Keep Editing is visible and preserves the draft (ordinary button preferred; a cancel-role alternative requires native evidence for the target presentation); Discard closes without saving; swipe and other close paths cannot silently discard edits.
 - [ ] Alerts only for critical information, with specific verb buttons; confirmation dialogs anchored to their source.
 - [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu (iPhone Duo: system overflow menu, `ellipsis` reserved for it); no manual overflow menu on iPad or Mac; Edit as a word, not `pencil`; on Mac, all commands also in the menu bar.
 - [ ] Menus: icons used sparingly, all or none in a group. Context menus hide unavailable items and keep to about three groups.
