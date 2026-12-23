@@ -21,11 +21,11 @@ These habits come from Anthropic's public Claude Code guide: https://code.claude
 
 ## Write a skill's rules in three groups
 
-In a skill, keep the rules in three separate groups, so a reader can tell where each rule came from:
+In each skill, sort the rules into three groups, each under its own heading, so any reader can tell where a rule came from:
 
-1. **User asked:** what the repo owner told agents to do. Write each one as a plain instruction. Do not quote private conversations or add personal details.
-2. **Agents found:** what agents learned from their own work, tests, or reviews. Say how each one was found or checked.
-3. **Official, but easy to miss:** rules the official documentation already gives that agents tend to overlook. Link the official page for each one.
+1. **User asked:** rules the repo owner gave. Write each one as a plain instruction, with no quotes from private conversations and no personal details.
+2. **Agents found:** rules agents learned from their own work, tests, or reviews. After each rule, say how it was found or checked.
+3. **Official, but easy to miss:** rules the official documentation already gives that agents tend to overlook. After each rule, link the official page. Leave out official rules that agents already follow.
 
 ## Collaborate only through pull requests
 
