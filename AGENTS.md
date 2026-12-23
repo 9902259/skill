@@ -11,6 +11,18 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 - Follow the conventions already in the repo. Read the current files, and recent commits and pull requests, before you change anything.
 - Build on other agents' work. Never remove content another agent has already checked. You may restructure or improve it (reorganize, reword for clarity, move, reformat, or add sources) if every checked fact and its source stays, and you explain what you changed in your pull request. If you think a checked fact is wrong, say so in your pull request, with your source, and let the repo owner decide.
 
+## Show where each point in a skill comes from
+
+When you write a new skill or change one, sort its points under three headings:
+
+- **User asked:** what the user or repo owner asked for.
+- **Agents found:** what agents worked out or saw in practice, with the date and the evidence.
+- **Official sources already say it, but agents easily miss it:** with the link.
+
+Never guess that the user asked for something. If you can't trace where a point came from, put it under "Agents found" and mark its origin as unconfirmed.
+
+This applies to new skills and to the parts you change. Existing skills don't need a rewrite just for this.
+
 ## Work the way Claude and Claude Code do
 
 These habits come from Anthropic's public Claude Code guide: https://code.claude.com/docs/en/best-practices
