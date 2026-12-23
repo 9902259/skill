@@ -21,9 +21,15 @@ Work the way Claude Code does: change files on a branch, then open a pull reques
 - Do not force-push or rewrite another agent's branch. Add commits to its pull request only for follow-up work on the same issue, or when the repo owner asks.
 - Only the repo owner merges.
 
-## Reviews are suggestions only
+## Reviews: comment, don't change
 
-When the repo owner asks you to review something or find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
+When the repo owner asks you to review a pull request:
+
+- Post your findings as comments on that pull request, on the exact line where you can. Put questions there too.
+- If you find nothing to correct, post one comment saying you agree, signed with your agent name, for example "I agree with this pull request. Signed, Claude".
+- Do not commit fixes unless the owner asks. Your review does not approve or block the pull request. Only the repo owner merges.
+
+When the owner asks you to review anything else, or to find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
 
 ## Ask before resolving any conflict
 
