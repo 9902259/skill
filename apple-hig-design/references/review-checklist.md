@@ -55,7 +55,7 @@ Run this over your own output before handing it over, and use it as the backbone
 
 ## Layout and platforms
 - [ ] Safe areas and layout margins respected; nothing interactive in the Dynamic Island, corners, Home indicator, or iPhone Duo reserved regions (cameras, fold).
-- [ ] Mac Settings window (if in scope): opened from the App menu, minimize and maximize dimmed, fixed toolbar showing the active pane, title follows the pane, last pane reopens, no copies of systemwide settings.
+- [ ] Mac Settings window (if in scope): opened from the App menu, not from a button in a window's toolbar; minimize and maximize dimmed; no copies of systemwide settings. Several panes: fixed toolbar showing the active pane, title follows the pane, last pane reopens. One pane: titled "*App Name* Settings".
 - [ ] Adapts by size class (compact/regular), not device model; same capabilities in all sizes.
 - [ ] Platform idioms respected (iPad: windows, sidebar, pointer, menu bar commands; Mac: menu bar, density, windows, touch-display targets; Watch: glanceable; TV: focus, safe area; Vision Pro: windows, ornaments, comfort).
 - [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, toolbar items with title + symbol and visibility priorities, system overflow menu.

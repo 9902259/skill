@@ -71,8 +71,8 @@ Design rules:
   - Don't put a settings button in a window's toolbar.
   - Dim the window's minimize and maximize buttons.
   - With several panes, switch between them in a toolbar that stays visible, can't be customized and always shows which pane is active. In SwiftUI, use a `TabView` inside the [`Settings`](https://developer.apple.com/documentation/swiftui/settings) scene.
-  - Title the window after the visible pane. With only one pane, use "*App Name* Settings".
-  - Reopen the pane people used last.
+    - Title the window after the visible pane, and reopen the pane people used last.
+  - With only one pane, no toolbar is needed; title the window "*App Name* Settings".
   - Don't repeat systemwide settings, such as Dark Mode or accessibility options.
   - Apply each change at once, with no Save button. **No Apple reference found** for this as a rule: the Settings page doesn't mention Save, and Apple's `Settings` sample binds its controls directly to stored values.
 - Sheets are window-modal; panels for non-modal utilities; alerts sparingly.

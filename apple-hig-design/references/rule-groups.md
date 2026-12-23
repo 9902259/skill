@@ -36,7 +36,7 @@ These are Apple's rules. Reviews of this skill, or of designs made with it, foun
 
 | Rule | Full rule |
 |---|---|
-| **Mac Settings window:** reopen the last pane, title the window after the pane, dim minimize and maximize, and don't repeat systemwide settings. | `platforms.md`, section 5 |
+| **Mac Settings window:** dim minimize and maximize, and don't repeat systemwide settings. With several panes, reopen the last one and title the window after it. | `platforms.md`, section 5 |
 | **"…" in titles:** Mac push buttons that open another window, view or app, and menu items that need more information. | `components.md`, sections 5 and 7 |
 | **Red delete button:** not in an alert when people chose to delete, but yes in an action sheet. | `components.md`, section 8 |
 | **Unavailable menu items:** hide them in context menus, dim them in regular menus. | `components.md`, section 7 |
