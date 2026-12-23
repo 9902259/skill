@@ -15,7 +15,17 @@ Work through steps 0 to 10 under "Agents found" in order. The points under the f
   - **Live chat:** keep it word for word, as step 4 says.
   - **Email:** keep the original messages, both sent and received, not a summary.
   - **Phone:** make dated written notes during or right after the call, marked as notes and not word for word.
+  - **Refused or blocked chats** count too; record the exact refusal wording.
+  - **Times:** record them in UTC when the original timezone is known; otherwise keep the displayed time and mark the timezone unknown. Never guess the offset.
 - **Never commit a backup to any repository.** The repo's `AGENTS.md` bars real conversations and personal information.
+- **Get the exact text approved.** Show the user the exact text of any email or form, and send only after they approve it. A declined approval means not sent; never re-send or route around it without the user asking again.
+- **Use one language.** If the user specifies a language, use it for everything, including the subject line ("Re:", never a translated prefix). The one exception is quoting someone's original words: keep the original, add the translation after it, and label which is which.
+  - If a reply's subject carries a localised "Re:" prefix and the user wants one language throughout, send a fresh email with a clean subject instead of using the reply function, and say that threading was dropped.
+- **Keep the user's own contacts private.** Never give out their phone or messaging accounts to get an answer; ask for a written reply instead. If they do not want to share a reply address, ask whether an agent-owned mailbox may be used.
+- **Cap it: at most two cases per organisation/branch and enquiry topic** — one primary, one for cross-verification if necessary. Prefer independent answers without new cases. Never open a third to chase the same questions; work through the two that exist. If more were created by accident, propose consolidation and obtain approval before requesting merger or closure. Settle answers that disagree through step 7, not by opening more cases for a majority vote.
+- **Agree the phone fallback with the user in advance** (for example: "if no substantive answer in 12 hours, call and ask for transfer"), set it up so it actually happens, and do not call organisations that have already answered.
+- **Match effort to urgency.** Important but not urgent: take the slow route that needs nobody's help (email, form, case) and do not pull the user in. Urgent and the user unreachable: switch routes yourself within what they already authorised — form, earlier phone transfer, another browser or profile, email — take reversible steps, and report afterwards. Spending, booking, signing or irreversible sends still need their approval unless preauthorised.
+- **The user chooses the follow-up schedule.** Ask them when and how to follow up — check back in chat, send a chase email, escalate to a case or phone transfer — and propose concrete options with times in their timezone, especially when the organisation promised only "tomorrow" or "soon". Do not silently pick a cadence, and do not let an open enquiry sit without asking.
 
 ## Official sources already say it, but agents easily miss it
 
@@ -24,7 +34,7 @@ Work through steps 0 to 10 under "Agents found" in order. The points under the f
 
 ## Agents found
 
-From December 2026 enquiries and agent reviews. Points marked † may be the repo owner's own rules; their origin is unconfirmed.
+From December 2026 enquiries and agent reviews.
 
 ### 0. Establish the enquiry scope
 
@@ -43,7 +53,7 @@ Write the exact questions before contacting anyone, numbered, so every channel g
 - Exists vs included vs available to you: a service can exist, cost extra, and exclude your account type. Ask existence, price and eligibility as separate items.
 - General vs your case: say plainly what context applies (no account, no order, no booking — or the reference if there is one) so nobody answers a different situation than yours.
 
-Show the user the exact text of any email or form, and send only after they approve it. (†) If they specify a language, use it for everything, including the subject line ("Re:", never a translated prefix). (†) The one exception is quoting someone's original words: keep the original, add the translation after it, and label which is which.
+Then get the user's approval of the exact text, in the language they chose (see "User asked").
 
 ### 2. Find contact routes, and grade them
 
@@ -57,15 +67,14 @@ A different replying address is a lead: verify its organisation and legitimacy i
 
 When an email bounces, record and report the diagnostic (see the official sources above). Stop using confirmed invalid addresses; do not blindly retry any failure.
 
-Never invent an address from a naming pattern. Never give out the user's phone or messaging accounts to get an answer; ask for a written reply instead. (†) If a form, chat or case needs a name or reply address, give only what the user approved; if they do not want to share theirs, ask whether an agent-owned mailbox may be used. (†)
+Never invent an address from a naming pattern. If a form, chat or case needs a name or reply address, give only what the user approved.
 
 ### 3. Email
 
 - Mirror the structure of any message you reply to, so the reader can compare question and answer.
-- If a reply's subject carries a localised "Re:" prefix and the user wants one language throughout, send a fresh email with a clean subject instead of using the reply function, and say that threading was dropped. (†)
 - Sending proves the mail system accepted the message, not that anyone read it.
 - A reply that does not answer the questions ("contact the local team directly") is a non-answer, not a no. Follow up asking for that team's direct contact, or offer that they forward your original email.
-- Approval prompts and send confirmations are part of the record. A declined approval means not sent; never re-send or route around it without the user asking again. (†)
+- Approval prompts and send confirmations are part of the record.
 
 ### 4. Live chat
 
@@ -79,9 +88,7 @@ Answers get contradicted days later, cross-checking (step 7) needs the original 
 
 - Save the complete permitted transcript in authorised private storage: both sides, original language, staff role (and name if necessary), who answered, and any part that could not be captured verbatim. Have whoever operates the browser return the transcript, not only a summary, and save it as a dated file per organisation (for example `live-chat-backups/2026-01-01-organisation-topic.md`).
 - Do not retain authentication codes, credentials, payment details or unrelated personal data; redact those in the capture and mark the redaction.
-- Refused or blocked chats count too; record the exact refusal wording. (†)
 - For a text-only chat, the text is enough. If images are sent or shown (price lists, equipment photos, screenshots), save permitted, redacted image files alongside the transcript and reference them from it.
-- Record times in UTC when the original timezone is known; otherwise keep the displayed time and mark the timezone unknown. Never guess the offset. (†)
 - If the channel permits and the user authorised the request and the recipient address, ask the agent to email the transcript, to check anything the local capture missed. Do not ask if that discloses unapproved information.
 - If a reopened session hides earlier messages, say so in the backup and mark which part is missing. If you accidentally resend a message because the history looked closed, apologise in the chat and note the duplicate in the backup.
 
@@ -102,18 +109,15 @@ Backups of every kind can contain personal data — names, email addresses and c
   - What happens if nobody replies — automatic escalation, or must you chase?
   - Does the case get actioned without an account, order or booking?
 
-**Avoid duplicate cases.** Parallel channels easily create parallel cases for the same questions, and the local team then answers twice or not at all. Before opening a case, ask whether one already exists for this enquiry, and tell each later channel what was already asked and where. Quote a case number only to verified, authorised contacts for the same organisation and scope. If both a combined case and per-branch cases get mentioned, ask which are active. Keep the status of each case until it is confirmed resolved.
+**Avoid duplicate cases.** Parallel channels easily create parallel cases for the same questions, and the local team then answers twice or not at all. Before opening a case, check the cap under "User asked", ask whether one already exists for this enquiry, and tell each later channel what was already asked and where. Quote a case number only to verified, authorised contacts for the same organisation and scope. If both a combined case and per-branch cases get mentioned, ask which are active. Keep the status of each case until it is confirmed resolved.
 
 **Keep cross-verification.** A duplicate case for the same unanswered question is waste, but an independent answer to an already-answered question is evidence. When verifying, ask the second channel the question fresh and record its answer verbatim before you mention the first answer; quoting it earlier turns verification into an echo. Quoting the case number to link threads is fine.
-
-**Cap it: at most two cases per organisation/branch and enquiry topic** (†) — one primary, one for cross-verification if necessary. Prefer independent answers without new cases. Never open a third to chase the same questions; work through the two that exist. If more were created by accident, propose consolidation and obtain approval before requesting merger or closure. Settle answers that disagree through step 7, not by opening more cases for a majority vote.
 
 ### 6. Phone calls
 
 - A central number in a country you can call can often transfer you to the local branch or specialist team, even when chat cannot. State your name and that it is a general enquiry (with the reference if there is one), have the numbered questions ready, and ask for a direct email for the team before hanging up.
 - Central phone agents may not see local details and may not be able to open a case for them; transfer is usually the useful outcome. A transfer can be dropped; retry once, then fall back to email.
-- Agree the fallback with the user in advance (for example: "if no substantive answer in 12 hours, call and ask for transfer"), set it up so it actually happens, and do not call organisations that have already answered. (†)
-- Match effort to urgency. Important but not urgent: take the slow route that needs nobody's help (email, form, case) and do not pull the user in. Urgent and the user unreachable: switch routes yourself within what they already authorised — form, earlier phone transfer, another browser or profile, email — take reversible steps, and report afterwards. Spending, booking, signing or irreversible sends still need their approval unless preauthorised. (†)
+- When to call, and when to switch routes: see "User asked".
 
 ### 7. Cross-check contradictions with original wording
 
@@ -137,7 +141,7 @@ Close with what happens next and when: which replies are awaited, which fallback
 
 ### 9. Follow up on a schedule the user chose
 
-Every open enquiry gets a diary entry: what was asked, through which channel, and the promised reply time. The chase schedule is the user's call: ask them when and how to follow up — check back in chat, send a chase email, escalate to a case or phone transfer — and propose concrete options with times in their timezone, especially when the organisation promised only "tomorrow" or "soon". Do not silently pick a cadence, and do not let an open enquiry sit without asking. (†)
+Every open enquiry gets a diary entry: what was asked, through which channel, and the promised reply time. The user chooses the schedule (see "User asked").
 
 When the agreed time comes with no substantive answer, send one follow-up only if the recipient, channel and content were authorised (otherwise draft and ask). Quote the original numbered questions and any case number, state what is still unanswered, and ask for the direct contact of whoever can answer. Escalate in order — follow-up email, then case, then phone transfer — rather than repeating the same channel, and tell the user at each step what fired and what is still pending. If the follow-up also goes unanswered, ask the user again before the next escalation.
 
