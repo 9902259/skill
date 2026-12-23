@@ -33,11 +33,7 @@ Stop early if no claim is possible, and say why:
 - **Only the chain's own price dropped:** go to "When the chain's own price drops" below.
 - **Already claimed for this booking:** check the chain's repeat-claim limit before suggesting another, and never promise a second reward.
 
-**Deadline:** use the chain's rule in `references/hotel-chains.md`.
-
-- **Marriott, IHG and Hyatt:** the earlier of 24 hours after booking and 24 hours before check-in. Use standard check-in for Marriott and IHG and first available check-in for Hyatt. IHG’s two clauses differ at the exact boundary; file before it. See the [official Hyatt form](https://www.hyatt.com/contact-hyatt/best-rate-guarantee) and the chain reference.
-- **Hilton:** within 24 hours of booking and before actual check-in, including digital check-in. Checking in before the review is complete can also prevent an adjustment; do not present the full 24 hours as guaranteed.
-- **Accor:** the earlier of 24 hours after the confirmation and 48 hours before the planned arrival. If the arrival time is only approximate, call that cutoff an estimate and suggest filing well before it.
+**Deadline:** open the chain's section in `references/hotel-chains.md` and use the deadline rule there. Look for two cutoffs, not one: most chains count forward from the booking and also back from check-in or arrival, and the earlier cutoff wins. The check-in time they mean differs too (standard, first available or actual).
 
 Start from the booking time on the confirmation, never the time it was forwarded. Convert times in different time zones before comparing them. Give the result as a clock time in the user's time zone, like "You can file until 9:40 PM tomorrow." If the booking time is missing, ask, and call the deadline an estimate until you have it. If under 3 hours remain, say so first and search only a few strong sites.
 
