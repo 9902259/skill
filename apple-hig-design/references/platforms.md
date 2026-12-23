@@ -67,7 +67,14 @@ Design rules:
 - Support multiple windows, tabs in windows, full screen, Split View, Stage Manager; restore window state at relaunch.
 - Respect the system accent color and highlight color; use system materials and vibrancy for sidebars and popovers.
 - Avoid controls along the bottom edge of windows; use context menus, drag and drop, hover states, and tooltips (`help(_:)`).
-- Settings live in a Settings window (`Settings { }` scene), opened with Command-comma.
+- Settings live in a Settings window (`Settings { }` scene), opened from the Settings item in the App menu or with Command-comma. Apple's rules for this window are easy to miss ([Settings](https://developer.apple.com/design/human-interface-guidelines/settings)):
+  - Don't put a settings button in a window's toolbar.
+  - Dim the window's minimize and maximize buttons.
+  - With several panes, switch between them in a toolbar that stays visible, can't be customized and always shows which pane is active. In SwiftUI, use a `TabView` inside the [`Settings`](https://developer.apple.com/documentation/swiftui/settings) scene.
+  - Title the window after the visible pane. With only one pane, use "*App Name* Settings".
+  - Reopen the pane people used last.
+  - Don't repeat systemwide settings, such as Dark Mode or accessibility options.
+  - Apply each change at once, with no Save button. **No Apple reference found** for this as a rule: the Settings page doesn't mention Save, and Apple's `Settings` sample binds its controls directly to stored values.
 - Sheets are window-modal; panels for non-modal utilities; alerts sparingly.
 - **Touch displays (designing-for-macos updated October 28, 2026)**: Macs with touch screens accept direct touch. Keep Mac density and pointer behaviour, but make targets touch-friendly: standard controls enlarge their touch areas and may expand when touched; avoid tiny custom hit targets, hover-only affordances and actions that require precise pointing. Provide touch alternatives for drag-heavy interactions and check scrolling, selection and context menus by touch. Fetch the live page for specifics before designing touch-specific behaviour.
 - Mac Catalyst / iPad apps on Mac: opt into Mac idiom where possible and adopt the menu bar and window behaviours.

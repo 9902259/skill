@@ -1,6 +1,6 @@
 # Review checklist
 
-Run this over your own output before handing it over, and use it as the backbone of any critique. Mark each item pass / fail / n.a. In a critique, every fail becomes a finding with severity, why it matters, and the fix.
+Run this over your own output before handing it over, and use it as the backbone of any critique. Mark each item pass / fail / n.a. Items that Apple states but agents often miss are listed in `rule-groups.md`, group 3; check those twice. In a critique, every fail becomes a finding with severity, why it matters, and the fix.
 
 ## Structure and navigation
 - [ ] The screen's purpose and primary action are obvious within a glance.
@@ -34,7 +34,7 @@ Run this over your own output before handing it over, and use it as the backbone
 
 ## Interaction and controls
 - [ ] Targets meet platform defaults (44 pt iOS/watch, 28 pt Mac, 60 pt vision, 66 pt tv); spacing ~12 pt around bezeled and ~24 pt around borderless controls.
-- [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role and are never the default.
+- [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role (except in an alert confirming something people chose) and are never the default.
 - [ ] Every action has feedback (pressed state, progress, confirmation or undo).
 - [ ] Custom gestures have visible alternatives; swipe actions match context menu actions.
 - [ ] Sheets: one at a time; Cancel leading + Done/Add/Save trailing (or a single Close for info); never Cancel + Back + Done; detents and grabber where resizable; dirty Cancel asks before closing; Keep Editing preserves the draft; Discard closes without saving; swipe and other close paths cannot silently discard edits.
@@ -44,6 +44,8 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Action sheets: destructive button at the top, at most four buttons including Cancel. Alerts: destructive style only for actions people didn't deliberately choose.
 - [ ] Switches only in list rows; elsewhere a button that toggles.
 - [ ] Tab bar stays visible; hidden only under a modal view.
+- [ ] Ellipsis (…) ends the title of Mac push buttons that open another window, view or app, and of menu items that need more information. Regular menus dim unavailable items.
+- [ ] Number keypad fields on iPhone have a way to go to the next field or finish (no Apple reference found).
 
 ## Accessibility
 - [ ] Every icon-only control has an accessibility label; decorative images hidden; logical VoiceOver order; grouped elements combined where helpful.
@@ -53,6 +55,7 @@ Run this over your own output before handing it over, and use it as the backbone
 
 ## Layout and platforms
 - [ ] Safe areas and layout margins respected; nothing interactive in the Dynamic Island, corners, Home indicator, or iPhone Duo reserved regions (cameras, fold).
+- [ ] Mac Settings window (if in scope): opened from the App menu, minimize and maximize dimmed, fixed toolbar showing the active pane, title follows the pane, last pane reopens, no copies of systemwide settings.
 - [ ] Adapts by size class (compact/regular), not device model; same capabilities in all sizes.
 - [ ] Platform idioms respected (iPad: windows, sidebar, pointer, menu bar commands; Mac: menu bar, density, windows, touch-display targets; Watch: glanceable; TV: focus, safe area; Vision Pro: windows, ornaments, comfort).
 - [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, toolbar items with title + symbol and visibility priorities, system overflow menu.
