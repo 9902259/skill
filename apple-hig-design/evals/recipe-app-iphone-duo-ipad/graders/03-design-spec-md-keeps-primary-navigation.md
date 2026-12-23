@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-design-spec.md keeps primary navigation outside the arrangement view
+design-spec.md keeps primary navigation outside the content arrangement, whether it uses ArrangementView or an equivalent adaptive layout; navigation destinations must remain available without duplication.

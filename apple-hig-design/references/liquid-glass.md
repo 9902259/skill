@@ -171,7 +171,7 @@ TabView {
         Button("Filter", systemImage: "line.3.horizontal.decrease") { }
         Button("Sort", systemImage: "arrow.up.arrow.down") { }
     }
-    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+    // On iPhone Duo, use automatic spacing between groups instead of a fixed spacer.
     ToolbarItem(placement: .topBarTrailing) {
         Button("Add", systemImage: "plus") { }
             .buttonStyle(.glassProminent)
