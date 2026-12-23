@@ -139,7 +139,7 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 - **Alignment**: align text and controls to a consistent leading edge; use the system list/form insets.
 - **Controls vs content**: controls float on glass above content and the scroll edge effect separates them; don't add separators or backgrounds to fake that separation.
 - **Edge to edge**: let scrolling content run under bars to the screen edges; scroll views handle insets so content doesn't start hidden under bars.
-- **Platform specifics**: tvOS safe area 60 pt top/bottom and 80 pt sides; visionOS centers of targets at least 60 pt apart; macOS avoid controls along the bottom edge of a window; watchOS keep two or three controls per row at most.
+- **Platform specifics**: tvOS safe area 60 pt top/bottom and 80 pt sides; visionOS centers of targets at least 60 pt apart, with 16 pt or more between regular-size buttons and 4 pt of padding around buttons of 60 pt or more ([Spatial layout](https://developer.apple.com/design/human-interface-guidelines/spatial-layout), [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)); macOS avoid controls along the bottom edge of a window; watchOS keep two or three controls per row at most.
 - Adapt by showing **more** in more space (extra columns, sidebar instead of tab bar, inspector) while keeping the same capabilities in less space.
 
 ## 5. Accessibility minimums
@@ -149,8 +149,10 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 | iOS, iPadOS | 44 x 44 pt | 28 x 28 pt |
 | macOS | 28 x 28 pt | 20 x 20 pt |
 | tvOS | 66 x 66 pt | 56 x 56 pt |
-| visionOS | 60 x 60 pt | 28 x 28 pt |
+| visionOS | 60 x 60 pt | 28 x 28 pt (mini visual size; aim for a 60 x 60 pt hit region) |
 | watchOS | 44 x 44 pt | 28 x 28 pt |
+
+Source: [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility). On visionOS, 28 pt is the mini button size; Apple's [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) page says the area people can select should still be at least 60x60 pt.
 
 A small glyph can have a larger hit region (`contentShape`, padding, `frame(minWidth:minHeight:)`).
 

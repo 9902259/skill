@@ -84,27 +84,30 @@ Design rules:
 ## 6. Apple Watch (watchOS)
 
 - Glanceable, focused, quick interactions (seconds, not minutes). One primary task per screen.
-- Use SF Compact; text styles scale with Dynamic Type; keep two or three controls per row at most.
+- Use SF Compact; text styles scale with Dynamic Type; keep two or three controls per row at most: no more than three buttons with glyphs, or two with text ([Layout](https://developer.apple.com/design/human-interface-guidelines/layout)).
 - Vertical scrolling with the Digital Crown; `NavigationStack`, vertical page `TabView`, toolbar buttons at top corners and bottom; Liquid Glass applies to controls and toolbars in watchOS 26.
-- Full-bleed black backgrounds help content merge with the bezel; use color for meaning and brand accents.
+- Use background color to convey useful supporting information, and materials to show hierarchy and a sense of place ([Designing for watchOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos)). Use background color when you have something to communicate, not as decoration, and avoid full-screen background color in views that stay onscreen a long time, such as a workout ([Color](https://developer.apple.com/design/human-interface-guidelines/color)). Using full-bleed black backgrounds so content merges with the bezel is this skill's own advice (no Apple reference found).
+- Design the app to function independently of iPhone, complementing notifications and complications with more detail and functionality. The Action button lets people start an essential action without looking at the screen ([Designing for watchOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos)).
 - Complications, Smart Stack widgets, notifications and Live Activities are often the main experience; design them first.
 - Large, high-contrast targets (44x44 pt default); avoid text entry; use dictation, Scribble, quick replies, pickers.
 - Workout and media apps: always-on states (dimmed, reduced updates) must stay legible and private.
 
 ## 7. Apple TV (tvOS)
 
-- Viewed from across the room (10 feet); controlled by the Siri Remote with a **focus** model. Every interactive element must be focusable with clear focus effects (system lift, parallax, highlight); focus moves predictably in a grid.
+- Viewed from across the room (often 8 feet or more away, per [Designing for tvOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-tvos)). Controlled by the Siri Remote, a game controller, voice, or apps on other devices, with a **focus** model. Every interactive element must be focusable with clear focus effects (system lift, parallax, highlight); focus moves predictably in a grid.
 - Safe area: 60 pt top and bottom, 80 pt left and right; keep text and controls inside.
 - Large type (body 29 pt default, 23 pt minimum), high contrast, limited text.
 - Tab bar at the top; content in rows of large, focusable cards (top shelf, posters); minimize the number of steps to playback.
 - Liquid Glass applies to tab bar, buttons and overlays in tvOS 26; use system playback (AVKit) whose controls handle glass and dimming.
 - App icons and top shelf images are layered for parallax (800x480 px icon, 2-5 layers).
 - Menu/Back button always goes back; Play/Pause works for media; don't override standard remote behaviour.
+- Shared use: make sign-in easy and infrequent, handle shared sign-in, and switch profiles automatically when the viewer changes. Integrate with the TV app, SharePlay, Top Shelf and TV provider accounts ([Designing for tvOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-tvos)).
 
 ## 8. Apple Vision Pro (visionOS)
 
-- Content lives in **windows** (glass by default), **volumes** (3D content), and **immersive spaces**. Start in the Shared Space with a window; go immersive only when it adds value and let people exit easily.
-- Input: people look and pinch (indirect) or touch directly. Targets at least 60x60 pt with centers 60 pt apart; system hover effects show where people are looking. Don't rely on precise or prolonged gazing; never use eye position as a hidden signal.
+- Content lives in **windows** (glass by default), **volumes** (3D content), and **immersive spaces**. Start in the Shared Space with a window; go immersive only when it adds value and let people exit easily. By default, an app launches in the **Shared Space**, where apps run side by side; people can move it to a **Full Space**, where it's the only app running ([Designing for visionOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos)).
+- **Passthrough** shows people their real surroundings; they turn the Digital Crown to see more or less of them. Pressing the Digital Crown recenters content in front of them, and the app doesn't need to do anything to support this ([Designing for visionOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos), [Spatial layout](https://developer.apple.com/design/human-interface-guidelines/spatial-layout)).
+- Input: people look and pinch (indirect) or touch directly. Targets at least 60x60 pt with centers 60 pt apart and 16 pt or more of space between regular-size buttons ([Spatial layout](https://developer.apple.com/design/human-interface-guidelines/spatial-layout)); add 4 pt of padding around buttons that are 60 pt or larger, and avoid small or mini buttons in a row or stack ([Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)); system hover effects show where people are looking. Don't rely on precise or prolonged gazing; never use eye position as a hidden signal.
 - Windows use the visionOS glass material and adapt to surroundings; avoid opaque, flat backgrounds that block the room; keep text legible with vibrancy.
 - **Ornaments** hold toolbars and tab bars outside the window (tab bar vertical on the leading side, toolbar at the bottom).
 - Comfort: place content within the field of view, at comfortable distance, avoid fast motion, large moving objects, or content that follows the head; respect people's space and safety.
