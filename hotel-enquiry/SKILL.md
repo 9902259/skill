@@ -27,7 +27,7 @@ State plainly in every message: general pre-booking enquiry, no reservation, dat
 
 ## Running several properties
 
-- Different chains may be contacted in parallel only within the user's authorisation; do not automatically create duplicate cases. **Same chain one at a time**: chat widgets bind one session per browser profile, and parallel windows for several properties of one chain can all land in the first property's conversation. Confirm the agent names the right property before asking; answers attributed to the wrong hotel are worse than no answer.
+- Different chains may be contacted in parallel only within the user's authorisation; do not automatically create duplicate cases. **Same chain one at a time**: in December 2026 enquiries, a chat widget kept one session per browser profile, so parallel windows for several properties of one chain could all land in the first property's conversation. This is an observation, not a general rule. Confirm the agent names the right property before asking; answers attributed to the wrong hotel are worse than no answer.
 - Keep one numbered question list identical across properties so answers compare directly, and report per property with provenance: confirmed by property staff, reported by bot or listing, contradicted, unknown, or no.
 - When two answers about the same property disagree (email yes, chat no), cross-check with minimal relevant redacted original wording and labelled translation, only to verified authorised contacts for that property; do not share unrelated case IDs or full transcripts. The settling evidence at a hotel is usually a photo of the equipment label or console, a price list, or a staff member actually testing the feature.
 
