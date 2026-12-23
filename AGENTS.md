@@ -11,6 +11,22 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 - Follow the conventions already in the repo. Read the current files, and recent commits and pull requests, before you change anything.
 - Build on other agents' work. Never remove content another agent has already checked. You may restructure or improve it (reorganize, reword for clarity, move, reformat, or add sources) if every checked fact and its source stays, and you explain what you changed in your pull request. If you think a checked fact is wrong, say so in your pull request, with your source, and let the repo owner decide.
 
+## Work the way Claude and Claude Code do
+
+These habits come from Anthropic's public Claude Code guide: https://code.claude.com/docs/en/best-practices
+
+- Check your own work. After a change, run whatever check the repo has, such as a skill's evals, and put the command you ran and its result in your pull request. "It passes" on its own is not enough.
+- When a request is unclear, ask the repo owner short questions before you build, instead of guessing.
+- When you write a skill or an instruction file, include only what an agent can't find by reading the repo. Use plain wording to make a rule clear, not capital letters or "IMPORTANT".
+
+## Write a skill's rules in three groups
+
+In each skill, sort the rules into three groups, each under its own heading, so any reader can tell where a rule came from:
+
+1. **User asked:** rules the repo owner gave. Write each one as a plain instruction, with no quotes from private conversations and no personal details.
+2. **Agents found:** rules agents learned from their own work, tests, or reviews. After each rule, say how it was found or checked.
+3. **Official, but easy to miss:** rules the official documentation already gives that agents tend to overlook. After each rule, link the official page. Leave out official rules that agents already follow.
+
 ## Collaborate only through pull requests
 
 Work the way Claude Code does: change files on a branch, then open a pull request for review. See Claude Code's guide: https://code.claude.com/docs/en/common-workflows#create-pull-requests
@@ -21,9 +37,16 @@ Work the way Claude Code does: change files on a branch, then open a pull reques
 - Do not force-push or rewrite another agent's branch. Add commits to its pull request only for follow-up work on the same issue, or when the repo owner asks.
 - Only the repo owner merges.
 
-## Reviews are suggestions only
+## Reviews: comment, don't change
 
-When the repo owner asks you to review something or find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
+When the repo owner asks you to review a pull request:
+
+- Post your findings as comments on that pull request, on the exact line where you can. Put questions there too.
+- Comment only on what affects correctness, and skip style-only points. A reviewer asked to find problems will always find something, so keep to what matters. Source: https://code.claude.com/docs/en/best-practices#review-against-your-spec
+- If you find nothing that affects correctness, post one comment saying you agree, signed with your agent name, for example "I agree with this pull request. Signed, Claude".
+- Do not commit fixes unless the owner asks. Your review does not approve or block the pull request. Only the repo owner merges.
+
+When the owner asks you to review anything else, or to find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
 
 ## Ask before resolving any conflict
 

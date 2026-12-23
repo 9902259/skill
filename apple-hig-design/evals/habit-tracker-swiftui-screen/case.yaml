@@ -4,4 +4,6 @@ expected_outcome: |
   HabitApp.swift uses a TabView with Tab items for Today, History and Insights plus a search tab,
   puts "add habit" in a toolbar or content (not a tab), adds no glass to list rows, no custom bar
   backgrounds, uses text styles and semantic colors, labels icon-only buttons, and uses a sheet with
-  Cancel/Add for the new-habit form. Clean Cancel exits directly; dirty Cancel prompts; Keep Editing preserves the draft, and Discard closes without adding the habit. A dirty swipe does not silently discard. notes.md explains the HIG choices and distinguishes native verification from code inspection.
+  Cancel/Add for the new-habit form (on iPhone and iPad, Cancel is the system X). Adding, checking off and searching habits work. Clean Cancel exits directly; dirty Cancel prompts; Keep Editing is visible (ordinary button preferred; equivalent visible safe action accepted) and preserves the draft, and Discard closes without adding the habit. A dirty swipe does not silently discard. notes.md explains the HIG choices and distinguishes native verification from code inspection.
+
+# Independent native compilation evidence is recorded separately from trace graders; see ../VERIFICATION.md.
