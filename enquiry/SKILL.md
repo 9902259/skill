@@ -50,6 +50,11 @@ Never invent an address from a naming pattern. Never give out the user's phone o
 
 For each live chat, back up the complete permitted transcript in authorised private storage outside any repository: both sides, original language, staff role/name if necessary, timestamps as shown. Do not retain authentication codes, credentials, payment details or unrelated personal data; redact those in the capture and mark the redaction. Instruct whoever operates the browser to return the transcript, not only a summary, and save it as a dated file per organisation (for example `live-chat-backups/2026-01-01-organisation-topic.md`) noting who answered and any part that could not be captured verbatim. Refused or blocked chats count too; record the exact refusal wording.
 
+Emails and phone calls get a backup too, in the same private storage and under the same limits:
+
+- **Email:** keep the original messages, both sent and received, not a summary.
+- **Phone:** make dated written notes during or right after the call, marked as notes and not word for word.
+
 This is not bureaucracy. Answers get contradicted days later, and cross-checking (section 7) needs the original words. A paraphrase in a report cannot be quoted back, and chat transcripts are usually unrecoverable once the window closes.
 
 Capture it reliably, during the chat rather than after. Keep the permitted relevant content the chat actually contains: if it is text only, the text backup is enough; if images are sent or shown (price lists, equipment photos, screenshots), save permitted, redacted image files alongside the transcript and reference them from it. Record times in UTC when the original timezone is known; otherwise preserve the displayed time and mark timezone unknown. Never guess the offset. If the channel permits and the user authorised the recipient/address and request, ask the agent to email the transcript; the emailed copy can check anything the local capture missed. Do not request an additional email if doing so discloses unapproved information. If a reopened session hides earlier messages, say so in the backup and mark which part is missing; if you accidentally resend a message because the history looked closed, apologise in the chat and note the duplicate in the backup.
