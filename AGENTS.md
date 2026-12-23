@@ -19,6 +19,14 @@ These habits come from Anthropic's public Claude Code guide: https://code.claude
 - When a request is unclear, ask the repo owner short questions before you build, instead of guessing.
 - When you write a skill or an instruction file, include only what an agent can't find by reading the repo. Use plain wording to make a rule clear, not capital letters or "IMPORTANT".
 
+## Write a skill's rules in three groups
+
+In each skill, sort the rules into three groups, each under its own heading, so any reader can tell where a rule came from:
+
+1. **User asked:** rules the repo owner gave. Write each one as a plain instruction, with no quotes from private conversations and no personal details.
+2. **Agents found:** rules agents learned from their own work, tests, or reviews. After each rule, say how it was found or checked.
+3. **Official, but easy to miss:** rules the official documentation already gives that agents tend to overlook. After each rule, link the official page. Leave out official rules that agents already follow.
+
 ## Collaborate only through pull requests
 
 Work the way Claude Code does: change files on a branch, then open a pull request for review. See Claude Code's guide: https://code.claude.com/docs/en/common-workflows#create-pull-requests
