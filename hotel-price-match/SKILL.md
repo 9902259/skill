@@ -9,7 +9,7 @@ Hotel chains match a lower public price for the identical stay found on another 
 
 Read these when you need them:
 
-- `references/hotel-chains.md`: each chain's policy links, deadline, reward, rules, exclusions and repeat-claim limits. Read it once you know the chain. Terms change, so open the live policy before you tell the user a claim qualifies.
+- `references/hotel-chains.md`: each chain's policy links, deadline, reward, rules, exclusions and repeat-claim limits, and what to do when the chain isn't listed. Read it once you know the chain. Terms change, so open the live policy before you tell the user a claim qualifies.
 - `references/booking-sites.md`: which sites to search for the hotel's region, which have connectors, and each site's quirks. Read it before you search.
 - `references/taxes-and-fees.md`: how each chain compares prices, how to read taxes, and the math for rewards and points.
 - `references/claim-form-fields.md`: what each chain's claim form asks for and which steps are the user's.
@@ -21,7 +21,7 @@ Read these when you need them:
 
 ## 1. Check the booking and the deadline
 
-Work from what the user already gave you, and ask only for what's missing. If they have nothing handy, ask them to paste or screenshot the confirmation, or search their mail if a mail connector is connected and they agree.
+Work from what the user already gave you, and ask only for what's missing. If they have nothing handy, ask them to forward the confirmation email if you can receive one, paste it or send a screenshot, or search their mail if a mail connector is connected and they agree.
 
 You need: hotel and city, dates, guests, room type exactly as named, rate terms (refundable or not, breakfast, member rate), total price and whether it includes tax, where it was booked, and when, with the time zone. Leave the confirmation number until filing; the search doesn't need it.
 
