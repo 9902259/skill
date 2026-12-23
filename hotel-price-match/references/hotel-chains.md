@@ -2,6 +2,14 @@
 
 Checked on the chains' own sites on December 18, 2026, and rechecked on December 21, 2026 where noted. Terms change, so open the live policy page before you tell the user a claim qualifies; if it differs from these notes, go by the live page. For a chain not listed, search "<chain> best rate guarantee" and use only the chain's own website.
 
+**Keep the link for next time.** When you find the official policy page of a chain that isn't listed:
+
+1. Offer to save the chain's name, the policy link, the claim form link if you found one, and the date you checked. Leave out anything about the user or their booking.
+2. If the user agrees, save them where you can keep notes between conversations. If you can't, give the user the links to keep.
+3. Next time, look in your notes before you search, and still open the live page before you rely on it.
+
+Links are added to this file only through a pull request, with the date they were checked.
+
 ## Hilton
 - Policy: https://www.hilton.com/en/p/price-match-guarantee/ (also [UK terms](https://www.hilton.com/en-gb/p/price-match-guarantee/)).
 - Claim form: https://www.hilton.com/en/hilton-honors/price-match-guarantee/start-claim/

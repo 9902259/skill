@@ -8,8 +8,8 @@ You don't need this file to help a user. Read it before you change the skill, or
 
 Rules the repo owner gave. Don't drop or reverse one without asking the owner.
 
-- **Ask the user to send their hotel booking details, or to forward the confirmation email.** `SKILL.md`, step 1
-- **Find the price-match policy of the user's hotel chain, such as Hilton, Hyatt, Marriott or IHG, and keep its link for quick access.** `hotel-chains.md`
+- **Ask the user to send their hotel booking details, or to forward the confirmation email.** `SKILL.md`, step 1. An agent that can't receive email asks for a paste or a screenshot.
+- **Find the price-match policy of the user's hotel chain, such as Hilton, Hyatt, Marriott or IHG, and keep its link for quick access.** `hotel-chains.md`, which also says how to keep the link of a chain that isn't listed
 - **Search several booking sites at the same time, with more than one tool or browser.** `SKILL.md`, step 2
 - **Help the user fill in the chain's claim form.** `SKILL.md`, step 4, and `claim-form-fields.md`
 - **Cover the popular third-party booking sites, and list which have an official connector on Claude and on ChatGPT.** `booking-sites.md`
