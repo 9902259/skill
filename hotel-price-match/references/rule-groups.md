@@ -45,7 +45,7 @@ Rules agents wrote or learned. The note after each one says how:
 - Search signed out and in the hotel's currency, up to the last page before personal or payment details. (Draft; the last page: review, `f1e5808`)
 - Keep account and payment details out of screenshots. (Review, `f1e5808`)
 - With no connector or browser, give the user links and ask for the offer, price breakdown, terms and time checked. (Review, pull request 8)
-- Rates that usually fail: member, sign-in or app only, coupons, packages, hidden hotels, corporate or group rates, a different room or terms, or part of the stay. (Draft; test, `hilton-direct-booking-search`)
+- Rates that usually fail: member, sign-in or app only, coupons, packages, hidden hotels, corporate or group rates, a different room or terms, or part of the stay. App-only prices have one exception, under "Prices" below. (Draft; test, `hilton-direct-booking-search`)
 - Say "couldn't confirm" when something is missing, not "qualifies". (Review, `f1e5808`)
 - If you have only an all-in total, ask for the price before tax. Don't guess the tax. (Test runs on December 21; added in pull request 8)
 - Show both prices, the one the chain compares and the all-in total, and count each charge once. (Review, `f1e5808`)
@@ -113,6 +113,7 @@ Rules on official pages that agents missed or got wrong here, or that differ fro
 
 - **A different currency isn't always a no.** [Marriott](https://www.marriott.com/online-hotel-booking.mi) needs at least 2% lower and [Accor](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html) the greater of 5% or €5, though its own example disagrees. [Hilton](https://www.hilton.com/en/p/price-match-guarantee/) and [IHG](https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html) need the same currency.
 - **Tax is handled differently.** [Marriott](https://www.marriott.com/online-hotel-booking.mi) and [Hyatt](https://www.hyatt.com/contact-hyatt/best-rate-guarantee) compare before tax. [Hilton](https://www.hilton.com/en/p/price-match-guarantee/) does too, unless its own rate includes tax, and it counts the other site's booking fees. [Accor](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html) compares the whole stay with the same taxes and services.
+- **An app-only price may count for an Accor stay booked in an app,** because Accor compares the same kind of device. Check the live terms first. Everywhere else, app-only prices don't count. The repo owner chose to add this exception. [Accor terms](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html)
 - **IHG compares with its current lowest rate,** not the one the user booked. [IHG terms](https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html)
 - **Local tax in Japan can be extra,** even when a price says tax is included. [Tokyo](https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/2), [Kyoto](https://www.city.kyoto.lg.jp/gyozai/page/0000236942.html)
 
