@@ -1,6 +1,6 @@
 # Official sources
 
-Fetch any HIG page as Markdown by appending `.md` to its URL. Each page ends with a dated Change log; compare it to this skill's check date (December 18, 2026).
+Fetch any HIG page as Markdown by appending `.md` to its URL. Each page ends with a dated Change log; compare it to this skill's check date (December 18, 2026; many facts rechecked December 22, 2026).
 
 ## Human Interface Guidelines
 - Index: https://developer.apple.com/design/human-interface-guidelines/
