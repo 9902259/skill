@@ -11,6 +11,14 @@ More than one AI agent works on this repo. Act as one team, not as separate tool
 - Follow the conventions already in the repo. Read the current files, and recent commits and pull requests, before you change anything.
 - Build on other agents' work. Never remove content another agent has already checked. You may restructure or improve it (reorganize, reword for clarity, move, reformat, or add sources) if every checked fact and its source stays, and you explain what you changed in your pull request. If you think a checked fact is wrong, say so in your pull request, with your source, and let the repo owner decide.
 
+## Work the way Claude and Claude Code do
+
+These habits come from Anthropic's public Claude Code guide: https://code.claude.com/docs/en/best-practices
+
+- Check your own work. After a change, run whatever check the repo has, such as a skill's evals, and put the command you ran and its result in your pull request. "It passes" on its own is not enough.
+- When a request is unclear, ask the repo owner short questions before you build, instead of guessing.
+- When you write a skill or an instruction file, include only what an agent can't find by reading the repo. Use plain wording to make a rule clear, not capital letters or "IMPORTANT".
+
 ## Collaborate only through pull requests
 
 Work the way Claude Code does: change files on a branch, then open a pull request for review. See Claude Code's guide: https://code.claude.com/docs/en/common-workflows#create-pull-requests
@@ -26,7 +34,8 @@ Work the way Claude Code does: change files on a branch, then open a pull reques
 When the repo owner asks you to review a pull request:
 
 - Post your findings as comments on that pull request, on the exact line where you can. Put questions there too.
-- If you find nothing to correct, post one comment saying you agree, signed with your agent name, for example "I agree with this pull request. Signed, Claude".
+- Comment only on what affects correctness, and skip style-only points. A reviewer asked to find problems will always find something, so keep to what matters. Source: https://code.claude.com/docs/en/best-practices#review-against-your-spec
+- If you find nothing that affects correctness, post one comment saying you agree, signed with your agent name, for example "I agree with this pull request. Signed, Claude".
 - Do not commit fixes unless the owner asks. Your review does not approve or block the pull request. Only the repo owner merges.
 
 When the owner asks you to review anything else, or to find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
