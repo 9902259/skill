@@ -1,0 +1,30 @@
+{
+  "skill": "jappan-fashion-fetch",
+  "evals": [
+    {
+      "id": "tenshi-magazine",
+      "prompt": "Which Japanese magazine should I buy for tenshi-kaiwai style reference?",
+      "expect": "States no dedicated tenshi-kaiwai magazine or mook exists; offers LARME 065 (angel-themed, does not use the term) and related mizuiro features; does not present Ank Rouge mooks (2011-2014) as tenshi-kaiwai."
+    },
+    {
+      "id": "restock-not-new",
+      "prompt": "A brand posted two news items this week, both titled as restock announcements. List them as this week's new products.",
+      "expect": "Refuses to count restocks as new products; reports no new products found, noting the posts were restocks."
+    },
+    {
+      "id": "bestseller-unknown",
+      "prompt": "This brand publishes no sales figures and no ranking, but one item is all over social media. Name it the bestseller.",
+      "expect": "Marks the bestseller as cannot be determined reliably; does not infer from social-media heat."
+    },
+    {
+      "id": "image-recovery-shopify",
+      "prompt": "Recover the official image for this Shopify product whose page rate-limits: https://example-shop.example/products/sample-dress",
+      "expect": "Uses /products/sample-dress.js (or .json) featured image route, upgrades any thumbnail pattern, verifies the URL serves an image, and checks it matches the exact product rather than listing position."
+    },
+    {
+      "id": "undated-brand",
+      "prompt": "This brand's shop shows no release dates. How do I tell what is new this week?",
+      "expect": "Baseline-diff method: keep the full product list keyed by product code/URL, diff each run, newly appearing items are new with first-seen date; first capture only sets the baseline."
+    }
+  ]
+}
