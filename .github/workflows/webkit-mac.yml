@@ -22,6 +22,7 @@ jobs:
       run: { working-directory: .github/webkit-test }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # this repository uses SHA-256 names; fetching one commit fails
       - name: Set up
         run: |
           sw_vers -productVersion; sysctl -n machdep.cpu.brand_string hw.ncpu
