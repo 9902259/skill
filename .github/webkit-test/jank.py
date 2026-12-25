@@ -1,4 +1,5 @@
 # 第一次翻頁時，長影格出現在哪裡、其中 JavaScript 佔多久：jank.py port page [css]
+# TURNS=1 只量第一次翻頁（冷啟動要每次重開瀏覽器，重新整理不算）
 # START=top：先在前一頁的頂端停 0.9 秒，再一路捲到下一頁（預先排版的內容來得及生效）；沒設就從翻頁前一刻開始
 # 每個長影格印成「進度%:整格毫秒/JavaScript 毫秒」。JavaScript 包含它自己觸發的同步排版，不含瀏覽器之後的樣式、排版和繪製
 import sys,time,os
@@ -16,7 +17,7 @@ try:
     d.go('http://127.0.0.1:8099/%s_t.html'%page);time.sleep(2.5)
     if len(sys.argv)>3:d.js('const s=document.createElement("style");s.textContent=arguments[0];document.head.append(s)',sys.argv[3])
     G=d.js('return [...document.querySelectorAll(".gap")].map(g=>[Math.round(g.getBoundingClientRect().top+scrollY),g.offsetHeight,innerHeight])');y=0
-    for i,(t,h,v) in enumerate(G):
+    for i,(t,h,v) in enumerate(G[:int(os.environ.get('TURNS','99'))]):
         a=y if os.environ.get('START')=='top' else t-v-20;y=t+h
         d.js('scrollTo({top:arguments[0],behavior:"instant"})',a);time.sleep(.9);r=d.ajs(F,a,y,max(1000,(y-a)/3));R.append(r)
         if not os.environ.get('SUM'):print(i+1,'fps',r[0],'最長',r[1],'JS 共',r[2],'ms |',r[3],flush=True)

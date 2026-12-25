@@ -7,7 +7,6 @@ class WD(wd.WD):
         s.p=port;s.pids_={}
         s.d=subprocess.Popen(['safaridriver','-p',str(port)]);time.sleep(2)
         c={'browserName':'Safari'}
-        s.old={p for p,k in s.pids().items() if k=='web'}
         for n in range(3):
             try:r=s.q('POST','/session',{'capabilities':{'alwaysMatch':c}});break
             except Exception as e:
@@ -23,23 +22,30 @@ class WD(wd.WD):
             if m and re.search(r'com\.apple\.WebKit\.(WebContent|GPU)',m[2]):
                 o[m[1]]='gpu' if 'WebKit.GPU' in m[2] else 'web'
         return o
-    # phys_footprint, the figure iOS compares with its per-process limit
+    # phys_footprint，iOS 和每個程序的上限比較時用的數字。只算這個頁面的程序和 GPU 程序
     def mem(s):
         o={}
-        for p,k in s.pids().items():
-            t=subprocess.run(['sudo','footprint','-p',p],capture_output=True,text=True).stdout
-            m=re.search(r'[Ff]ootprint:\s*([\d.]+)\s*(KB|MB|GB)',t)
+        for p,k in s.pids_.items():
+            t=subprocess.run(['sudo','footprint','-p',p],capture_output=True,text=True);m=re.search(r'[Ff]ootprint:\s*([\d.]+)\s*(KB|MB|GB)',t.stdout)
             if m:o[k+p]=round(float(m[1])*{'KB':1/1024,'MB':1,'GB':1024}[m[2]])
-        return {k:v for k,v in o.items() if v>25 and k.lstrip('webgpu') not in s.old}
+            else:print('讀不到 footprint',k,p,(t.stdout+t.stderr)[:200],flush=True)
+        return o
     def total(s):o=s.mem();return {**o,'合計':sum(o.values())}
-    # CPU seconds used so far by the page's process and the GPU process
-    def cpu(s):
+    # 到目前為止用掉的 CPU 秒數
+    def times(s):
         o={}
         for l in subprocess.run(['ps','-axo','pid=,time='],capture_output=True,text=True).stdout.splitlines():
-            p,t=l.split();k=s.pids_.get(p)
-            if k and p not in s.old:o[k]=o.get(k,0)+sum(float(x)*60**i for i,x in enumerate(t.split(':')[::-1]))
+            p,t=l.split();o[p]=sum(float(x)*60**i for i,x in enumerate(t.split(':')[::-1]))
         return o
-    def go(s,u):super().go(u);s.pids_=s.pids()
+    def cpu(s):
+        t=s.times();o={}
+        for p,k in s.pids_.items():o[k]=o.get(k,0)+t.get(p,0)
+        return o
+    # Safari 會先開好備用程序再拿來用，不能靠「新出現的程序」找。讓頁面忙 0.6 秒，CPU 增加最多的就是它
+    def go(s,u):
+        super().go(u);a=s.times();s.js('const t=performance.now();while(performance.now()-t<600);');b=s.times();P=s.pids()
+        w=max((p for p in P if P[p]=='web'),key=lambda p:b.get(p,0)-a.get(p,0),default=None)
+        s.pids_={p:k for p,k in P.items() if k=='gpu' or p==w}
     def end(s):
         try:s.c('DELETE','')
         except Exception as e:print('end',e)
