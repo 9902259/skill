@@ -1,0 +1,46 @@
+# Frame rate, CPU and memory of a test page in Safari on macOS.
+# The pages in .github/webkit-test hold random text, made-up links and
+# generated pictures only. This branch is for the test; do not merge it.
+name: WebKit on macOS
+on:
+  push:
+    branches: [claude/webkit-macos-test]
+permissions:
+  contents: read
+concurrency:
+  group: webkit-mac
+  cancel-in-progress: true
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      WORK: ${{ github.workspace }}/../work
+      PYTHONUNBUFFERED: 1
+      BROWSER: safari
+    defaults:
+      run: { working-directory: .github/webkit-test }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up
+        run: |
+          sw_vers -productVersion; sysctl -n machdep.cpu.brand_string hw.ncpu
+          python3 -m venv "$WORK/py"; "$WORK/py/bin/pip" -q install pillow numpy
+          mkdir -p "$WORK"/{font,wk,out,host}; cp *.html "$WORK/host/"
+          for p in now before; do "$WORK/py/bin/python" photos.py $p.html "$WORK/host/assets"; done; python3 syn.py
+          sudo safaridriver --enable
+          nohup python3 serve.py > "$WORK/wk/serve.log" 2>&1 &
+      - name: Ceiling, a plain page of the same structure
+        run: python3 turns.py 9701 v_t1 2>&1 | tee "$WORK/out/1-ceiling.txt"
+      - name: Now
+        if: ${{ !cancelled() }}
+        run: python3 turns.py 9702 now 2>&1 | tee "$WORK/out/2-now.txt"
+      - name: Before
+        if: ${{ !cancelled() }}
+        run: python3 turns.py 9703 before 2>&1 | tee "$WORK/out/3-before.txt"
+      - name: Memory along the page
+        if: ${{ !cancelled() }}
+        run: for v in now before; do python3 mem.py 9704 $v 2>&1 | tee -a "$WORK/out/4-memory.txt"; done
+      - name: Summary
+        if: always()
+        run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"

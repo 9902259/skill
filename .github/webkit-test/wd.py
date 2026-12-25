@@ -1,0 +1,41 @@
+import json,urllib.request,subprocess,time,os,sys,base64
+class WD:
+    def __init__(s,port,w=390,h=844,env={}):
+        s.p=port;e=dict(os.environ,DISPLAY=':%d'%port,WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS='1',GDK_BACKEND='x11',NO_AT_BRIDGE='1',**({} if os.environ.get('GPU') else {'WEBKIT_SKIA_ENABLE_CPU_RENDERING':'1'}),no_proxy='*',**env)
+        for k in('http_proxy','https_proxy','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'):e.pop(k,None)
+        s.x=subprocess.Popen(['Xvfb',':%d'%port,'-screen','0','1400x1000x24'],stderr=subprocess.DEVNULL);time.sleep(.6)
+        s.d=subprocess.Popen(['dbus-run-session','WebKitWebDriver','--port=%d'%port],env=e,stdout=subprocess.DEVNULL,stderr=open(os.environ.get('WORK','/tmp/mag-work')+'/wk/err%d'%port,'w'));time.sleep(.8)
+        r=s.q('POST','/session',{'capabilities':{'alwaysMatch':{'webkitgtk:browserOptions':{'binary':'/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser','args':['--automation']}}}})
+        s.id=r['sessionId'];s.caps=r['capabilities']
+        s.c('POST','/timeouts',{'script':50000,'pageLoad':40000});s.c('POST','/window/rect',{'width':w,'height':h})
+    def q(s,m,u,b=None):
+        r=urllib.request.Request('http://127.0.0.1:%d%s'%(s.p,u),method=m,data=json.dumps(b).encode() if b is not None else None)
+        op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        try:return json.load(op.open(r,timeout=58))['value']
+        except urllib.error.HTTPError as e:raise RuntimeError(e.read()[:400])
+    def c(s,m,u,b=None):return s.q(m,'/session/'+s.id+u,b)
+    def go(s,u):s.c('POST','/url',{'url':u})
+    def js(s,code,*a):return s.c('POST','/execute/sync',{'script':code,'args':list(a)})
+    def ajs(s,code,*a):return s.c('POST','/execute/async',{'script':'const done=arguments[arguments.length-1];'+code,'args':list(a)})
+    def shot(s,f):open(f,'wb').write(base64.b64decode(s.c('GET','/screenshot')))
+    def mem(s):
+        out={}
+        for p in os.listdir('/proc'):
+            if p.isdigit():
+                try:
+                    c=open('/proc/%s/cmdline'%p).read()
+                    if 'WebKitWebProcess' in c and ('DISPLAY=:%d\0'%s.p) in open('/proc/%s/environ'%p).read():
+                        out[p]=int([l for l in open('/proc/%s/status'%p) if l.startswith('RssAnon')][0].split()[1])//1024
+                except Exception:pass
+        return out
+    # CPU seconds used so far by the page's process, main thread apart
+    def cpu(s):
+        o={'main':0,'other threads':0}
+        for p in s.mem():
+            for t in os.listdir('/proc/%s/task'%p):
+                f=open('/proc/%s/task/%s/stat'%(p,t)).read().rsplit(')',1)[1].split();o['main' if t==p else 'other threads']+=(int(f[11])+int(f[12]))/100
+        return o
+    def end(s):
+        try:s.c('DELETE','')
+        except Exception as e:print('end',e)
+        s.d.terminate();s.x.terminate()
