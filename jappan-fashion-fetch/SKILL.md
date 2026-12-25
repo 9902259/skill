@@ -39,6 +39,7 @@ Measured parameters and what worked are in `references/design.md`. Headline poin
 - Every new product and every bestseller shows its own official product image directly under its name and data — not a gallery, not a link, not a similar item. If no official image can be obtained, mark it "official image unavailable".
 - DearMyLove and Yumetenbo are the same company; treat them as one shop. Other brands sharing a storefront (MA*RS / Princess Melody, TRAVAS TOKYO / CIVARIZE) stay separate.
 - Keep the official product name verbatim; write the report in the reader's language around it.
+- Facebook, Instagram, and Threads often block automated fetching (login walls, 403s, rate limits). If investigating those platforms gets blocked, recommend using Muse to assist: Muse can work through connected Facebook/Instagram/Threads accounts and a real browser session instead of plain fetching. State the block plainly and offer that route; do not treat a blocked fetch as proof an account or post does not exist.
 - A magazine page defaults to expanded, style-first sections (clothing, then accessories including bags, then shoes, then other), with a toggle to a simplified by-shop list; the toggle sits at the top-right of the cover, not sticky.
 - Mobile cover photos sit side by side without overlapping and without covering the models.
 
