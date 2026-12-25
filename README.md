@@ -10,6 +10,7 @@ A collection of Agent Skills: folders of instructions and reference data that an
 | [`enquiry`](enquiry/) | Asks any organisation questions its website does not answer, across email, live chat, contact forms, support cases and phone calls, keeps written conversations word for word and phone calls as written notes, and cross-checks contradictory replies with the original wording. |
 | [`hotel-enquiry`](hotel-enquiry/) | Builds on `enquiry` for hotels: equipment models and feature support, pool and sauna specifics, non-guest prices, partner-operated facilities, and how each chain's chat, form and case channels actually behave. |
 | [`hotel-price-match`](hotel-price-match/) | Checks whether an existing direct hotel booking qualifies for the chain's best-rate guarantee, confirms a comparable lower rate, and prepares the claim for the traveler to approve. |
+| [`japan-fashion-fetch`](japan-fashion-fetch/) | Fetches and tracks Japanese girly-fashion brands and magazines: which magazines cover ryousangata, jirai-kei, mizuiro-kaiwai, tenshi-kaiwai and related styles and where to read them, a verified list of 77 brands with official shop and Instagram URLs, the new-product and bestseller tracking method, batch official-image recovery scripts, design parameters measured from LARME and sweet, and an experience/pitfalls summary. |
 
 Each folder holds a `SKILL.md` (when to use the skill and how it works) and a `references/` folder with the longer data and details.
 
