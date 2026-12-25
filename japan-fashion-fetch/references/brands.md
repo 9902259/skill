@@ -1,6 +1,6 @@
 # Tracked brands and the new-product / bestseller method
 
-78 brands, verified November–December 2026; blog/X/IG additions checked 2026-12-25 from official site and official social links, except where an entry notes weaker evidence (23 blogs; 54 X entries, 52 distinct accounts because MA*RS, Princess Melody and amoebamars share one; unverified handles are omitted, not guessed). Shop URLs known to be dead are marked in their entry. Grouped by data completeness at first check: official site + Instagram (65), official site only (10 — official IG since verified for all ten and listed), Instagram only (3). Brand headings keep the original-language name as the brand writes it, with the official English name after a slash where the brand uses a distinct one. DearMyLove and Yumetenbo are one company and one entry. A brand with no own site but a retailer brand page lists that page as its Website with the platform noted, and does not count as Instagram-only. A brand with only an international site labels it International site directly. Store/staff accounts sit under their parent brand, never as separate entries. Non-fashion accounts found during verification and excluded: MyM (music unit), NSEW (Nintendo goods store), Kosbling (craft supplies), Hatsukoi Chocolatier (concept café), Cinderella no Inu Project (idol), muchroom (co-op community), Menhera-chan (character IP).
+77 brands, verified November–December 2026; blog/X/IG additions checked 2026-12-25 from official site and official social links, except where an entry notes weaker evidence (23 blogs; 53 X entries, 52 distinct accounts because MA*RS and Princess Melody share one; unverified handles are omitted, not guessed). Shop URLs known to be dead are marked in their entry. Grouped by data completeness at first check: official site + Instagram (64), official site only (10 — official IG since verified for all ten and listed), Instagram only (3). Brand headings keep the original-language name as the brand writes it, with the official English name after a slash where the brand uses a distinct one. DearMyLove and Yumetenbo are one company and one entry. amoebamars is another name for MA*RS and was merged into it on 2026-12-25, so runs before that counted 78 brands. A brand with no own site but a retailer brand page lists that page as its Website with the platform noted, and does not count as Instagram-only. A brand with only an international site labels it International site directly. Store/staff accounts sit under their parent brand, never as separate entries. Non-fashion accounts found during verification and excluded: MyM (music unit), NSEW (Nintendo goods store), Kosbling (craft supplies), Hatsukoi Chocolatier (concept café), Cinderella no Inu Project (idol), muchroom (co-op community), Menhera-chan (character IP).
 
 ## Method
 
@@ -347,112 +347,107 @@
   - IG @nogenki_official
   - X @Nogenki_offic
 
-58. amoebamars (MA*RS)
-  - Possibly the same brand as #71 MA*RS: same shop, IG and X, and the shop names only MA*RS and Princess Melody (https://lilimpark.jp/html/company.html). Open question for the repo owner: alias or separate brand. Until decided, keep both entries, and if they yield the same products, say so and count those products once.
-  - Website lilimpark.jp
-  - IG @marsofficial_insta
-  - X @mars_amoebamars
-
-59. 儀式 / GISHIKI
+58. 儀式 / GISHIKI
   - Website deathangels.shop
   - IG @gishiki_unc
   - X @gishiki_unc
 
-60. Pal elfy (パルエルフィー)
+59. Pal elfy (パルエルフィー)
   - Website zozo.jp/shop/palelfy (ZOZOTOWN brand page)
   - IG @palelfy_official
 
-61. Lovilyn (ラヴィリン)
+60. Lovilyn (ラヴィリン)
   - Website zozo.jp/brand/lovilyn (ZOZOTOWN brand page)
   - IG @lovilyn_official
 
-62. rumnel: (ルムネル)
+61. rumnel: (ルムネル)
   - Website zozo.jp/brand/rumnel (ZOZOTOWN brand page)
   - IG @rumnel_official
   - X @rumnel_official
 
-63. UDAKYO
+62. UDAKYO
   - Website zouyilu.fashionstore.jp/categories/2812843 (Zou Yilu brand page)
   - IG @udakyo_official
 
-64. IMVAL (インヴァル)
+63. IMVAL (インヴァル)
   - Website qooza.jp/products/list?category_id=1000 (QOOZA brand page)
   - International site imval.store
   - IG @imperfect_valkyrie
 
-65. Grrr the Lipper (ガルルザリッパー)
+64. Grrr the Lipper (ガルルザリッパー)
   - Website acrotokyo.com/c/grrrthelipper (ACRO TOKYO brand page)
   - International site acrotokyo-global.com (ACRO TOKYO global store)
   - IG @official_grrr
 
 ### Official site only
 
-66. Ank Rouge (アンクルージュ)
+65. Ank Rouge (アンクルージュ)
   - Website ailand-store.jp
   - IG @ankrouge_official
   - Blog ailand-store.jp/blogs/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9
   - X @AnkRouge
 
-67. evelyn (エブリン)
+66. evelyn (エブリン)
   - Website evelyn.tokyo.jp
   - IG @evelyn.official
   - Blog evelyn.tokyo.jp/news
   - X @evelyn_tokyo
 
-68. Amavel (アマベル)
+67. Amavel (アマベル)
   - Website www.amavel.jp
   - International site amavel.jp/en
   - IG @amavel_official
   - Blog www.amavel.jp/blogs/blog
   - X @_amavel_
 
-69. pium (ピウム)
+68. pium (ピウム)
   - Website piumofficial.com
   - IG @piumofficial
   - Blog piumofficial.com/blogs/news
   - X @pium__official
 
-70. Honey Cinnamon (ハニーシナモン)
+69. Honey Cinnamon (ハニーシナモン)
   - Website honeycinnamon.jp
   - IG @honey_cinnamon_jp
   - X @honeyc0214
 
-71. MA*RS (マーズ)
+70. MA*RS (マーズ), also written amoebamars / アメーバーマーズ
+  - Website lilimpark.jp (LiLimPark, the official shop for MA*RS and Princess Melody: https://lilimpark.jp/html/company.html)
+  - Name sources, checked 2026-12-25: https://zozo.jp/brand/ma-rs/ and https://www.fukudb.jp/node/24703 list アメーバーマーズ and MA*RS as one brand (retailer and database evidence, not a statement by the brand)
+  - IG @marsofficial_insta
+  - X @mars_amoebamars
+
+71. Princess Melody (プリンセスメロディー／プリメロ)
   - Website lilimpark.jp
   - IG @marsofficial_insta
   - X @mars_amoebamars
 
-72. Princess Melody (プリンセスメロディー／プリメロ)
-  - Website lilimpark.jp
-  - IG @marsofficial_insta
-  - X @mars_amoebamars
-
-73. EATME (イートミー)
+72. EATME (イートミー)
   - Website runway-webstore.com
   - IG @eatme_japan
   - Blog runway-webstore.com/eatme/bliss
   - X @EATME_tweet
 
-74. maonosuke (まおのすけ)
+73. maonosuke (まおのすけ)
   - Website maonosuke.base.shop
   - IG @maonosukeee
   - X @maonosukeee_
 
-75. Grimoire (グリモワール)
+74. Grimoire (グリモワール)
   - Website grimoire.jp (clothing mail-order ended 2022; now a vintage-wedding business — confirm it still releases clothing before each run)
   - IG @grimoiretokyo
   - X @Grimoiretokyo
 
 ### Instagram only
 
-76. deco.and
+75. deco.and
   - Website Unconfirmed (remake/handmade brand; stockist Attic Days has only a mixed listing, no brand page)
   - IG @deco.and_official
 
-77. FLC (エフエルシー)
+76. FLC (エフエルシー)
   - Website Unconfirmed (Shimamura project brand; limited collab sales only, no brand page)
   - IG @flc___official
 
-78. 404-error
+77. 404-error
   - Website Unconfirmed (account says coming soon; not yet open)
   - IG @error_404_tokyo

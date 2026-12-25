@@ -1,6 +1,6 @@
 ---
 name: japan-fashion-fetch
-description: Fetch and track Japanese girly-fashion brands and magazines — knowledge base — which magazines cover ryousangata, jirai-kei, mizuiro-kaiwai, tenshi-kaiwai, gothic lolita and related styles, where to read or buy them (official sites, BookLive, Rakuten Kobo), a verified list of 78 tracked brands with official shop and Instagram URLs, how to track those brands' new products and bestsellers from official sources only, how to recover official product images, and design parameters measured from LARME and sweet for building magazine-style pages. Use when asked about Japanese fashion magazines, these styles, brand new-product tracking, or designing a girly magazine-style web page.
+description: Fetch and track Japanese girly-fashion brands and magazines — knowledge base — which magazines cover ryousangata, jirai-kei, mizuiro-kaiwai, tenshi-kaiwai, gothic lolita and related styles, where to read or buy them (official sites, BookLive, Rakuten Kobo), a verified list of 77 tracked brands with official shop and Instagram URLs, how to track those brands' new products and bestsellers from official sources only, how to recover official product images, and design parameters measured from LARME and sweet for building magazine-style pages. Use when asked about Japanese fashion magazines, these styles, brand new-product tracking, or designing a girly magazine-style web page.
 ---
 
 # Japan fashion: magazines, brands, and magazine-style design
@@ -8,7 +8,7 @@ description: Fetch and track Japanese girly-fashion brands and magazines — kno
 Reference data lives in `references/`:
 
 - `references/magazines.md` — style-to-magazine map, magazine and media URLs worth studying, where to read/buy (BookLive, Rakuten Kobo), and checked findings such as "no dedicated tenshi-kaiwai magazine found as of 2026-11-27".
-- `references/brands.md` — 78 tracked brands with verified official shop / international shop / Instagram URLs, plus the new-product and bestseller tracking method.
+- `references/brands.md` — 77 tracked brands with verified official shop / international shop / Instagram URLs, plus the new-product and bestseller tracking method.
 - `references/design.md` — design parameters measured from larme.co and sweetweb.jp, lessons from trialling eleven design skills on one magazine page, and a full-screen paging pattern.
 - `references/image-recovery.md` — how to get the official product image for a given item, per shop platform, and known resolution caps.
 - `references/pitfalls.md` — experience summary: fetching fast (parallel batches, feeds over HTML), errors actually made and their guards, and open supplements.
