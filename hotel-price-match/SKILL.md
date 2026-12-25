@@ -29,7 +29,7 @@ Stop early if no claim is possible, and say why:
 
 - **Booked on a third-party site** (Expedia, Booking.com, a travel agent): chains only cover direct bookings. Go to "When no claim is possible" below; there's often still a saving.
 - **Excluded hotel, brand, region or rate:** check the chain's exclusions, then go to "When no claim is possible".
-- **Deadline passed:** work it out as below.
+- **Deadline passed:** work it out as below. If it has passed, go to "When no claim is possible".
 - **Only the chain's own price dropped:** go to "When the chain's own price drops" below.
 - **Already claimed for this booking:** check the chain's repeat-claim limit before suggesting another, and never promise a second reward.
 
@@ -48,7 +48,7 @@ Search for the exact hotel, dates, guests, room and rate terms. Run searches sid
 
 A connector or comparison-site price is a lead, not proof, because it may be a member or app price, or a different room. The chain checks the seller's public website.
 
-**A rate usually doesn't qualify if it's:** member or sign-in only (like Booking.com Genius), app-only (except for an Accor stay booked in an app; see `references/booking-sites.md`), a coupon or package, a hidden-hotel deal, a corporate, AAA, senior, government or group rate, a different room, bed or meal plan, different cancellation or payment terms (pay now against pay at the hotel), or only part of the stay. A refundable rate never matches a non-refundable booking, and the other way round. Currency rules differ by chain. Check the chain's terms when a case is borderline. When you can't confirm a rate, call it "couldn't confirm" and say what's missing, rather than "qualifies".
+**A rate usually doesn't qualify if it's:** member or sign-in only (like Booking.com Genius), app-only (except for Marriott stays, and Accor stays booked in an app; see `references/booking-sites.md`), a coupon or package, a hidden-hotel deal, a corporate, AAA, senior, government or group rate, a different room, bed or meal plan, different cancellation or payment terms (pay now against pay at the hotel), or only part of the stay. A refundable rate never matches a non-refundable booking, and the other way round. Currency rules differ by chain. Check the chain's terms when a case is borderline. When you can't confirm a rate, call it "couldn't confirm" and say what's missing, rather than "qualifies".
 
 Compare prices the way the chain does (see `references/taxes-and-fees.md`), and also show the user's all-in totals. If the chain needs a pre-tax price and you have only an all-in total, ask for the pre-tax room subtotal or an itemized breakdown; don’t guess or assume the whole difference is tax. For each rate worth keeping, note the seller, link, time checked, room and terms, and the price with and without tax. Keep the best qualifying rate and, if there is one, a second one you've also confirmed as a backup.
 
@@ -56,7 +56,7 @@ Compare prices the way the chain does (see `references/taxes-and-fees.md`), and 
 
 Start with one sentence: whether there's a qualifying rate, the likely result and the deadline. For example: "Booking.com has your exact room for $612 against your $684, so Hilton should match it and take 25% off, bringing you to about $459. You can file until 9:40 PM tomorrow."
 
-Then list the rates that matter, one line each: seller, total, and whether it qualifies, doesn't (and why) or couldn't be confirmed (and what's missing). Include cheaper rates that fail, like a refundable rate against a non-refundable booking, so the user sees why. If nothing qualifies, say so and name the closest one. If everything costs more, say they already have a good rate and suggest keeping the booking. Name any core site you couldn't check, Google Hotels and Kayak included. Show points separately from cash savings, and say the chain decides, so approval isn't guaranteed.
+Then list the rates that matter, one line each: seller, total, and whether it qualifies, doesn't (and why) or couldn't be confirmed (and what's missing). Include cheaper rates that fail, like a refundable rate against a non-refundable booking, so the user sees why. If nothing qualifies, say so and name the closest one. If everything costs more, say they already have a good rate and suggest keeping the booking. Name any core site you couldn't check, Google Hotels and Kayak included. When you ask the user to check a rate, tell them to look while signed out, because member and sign-in prices don't qualify. Show points separately from cash savings, and say the chain decides, so approval isn't guaranteed.
 
 ## 4. Help file the claim
 
@@ -77,11 +77,11 @@ A lower price on the chain's own site isn't a price-match claim; the guarantee c
 
 - **Free cancellation:** book the cheaper direct rate first, check it's the same room and terms, then cancel the old booking. Each step needs the user's yes. Recalculate the filing deadline for the new booking against the live policy. Rebooking can restart the booking-time window but doesn’t move a separate arrival or check-in cutoff. File on the booking they'll keep, because some chains cancel the benefit if the booking changes after approval.
 - **Non-refundable:** the saving has to beat what they'd lose. At most, offer to draft a request to the hotel for a goodwill rate change.
-- **IHG** compares an outside rate with its current lowest direct rate, so the outside rate must beat the new lower IHG price, not the original one.
+- **Which direct price to beat:** IHG compares an outside rate with its current lowest direct rate, and Marriott's terms read the same way, so the outside rate must beat the new lower price, not the original one. Hilton's FAQ measures from the price booked, but its main list isn't clear, so say so. For other chains, check the live terms.
 
 ## When no claim is possible
 
-The chain won't match a booking made on a third-party site, or one at an excluded hotel, but the user may still save:
+The chain won't match a booking made on a third-party site, one at an excluded hotel, or one whose deadline has passed, but the user may still save. Check only the prices the user named and the chain's own current price, because a wide search can't lead to a claim; offer one if they'd like to rebook.
 
-- **Switch to the cheaper booking**, only if the current one cancels for free. Compare all-in totals on both sides, because chain sites often show prices before tax and booking sites often include it: a $340 direct price before 19% tax is $405, more than a $389 booking-site total. Check the room, cancellation and payment terms match. Book the new one first, then cancel the old one. Direct booking may be eligible for chain points; third-party bookings usually aren’t. Check the applicable loyalty terms and recalculate both filing cutoffs before suggesting a claim on a new booking.
-- **The booking site's own price promise:** mention one only after reading its current terms, because these change and end. Expedia's Hotel Price Guarantee ended on July 28, 2026; only bookings made before then still qualify ([Expedia's claim page](https://www.expedia.com/price-match-claim), checked Dec 21, 2026). An older Expedia claim page still loads, so don't take it as a sign the guarantee is still running.
+- **Switch to the cheaper booking**, only if the current one cancels for free. Compare all-in totals on both sides, because chain sites often show prices before tax and booking sites often include it: a $200 direct price before 15% tax is $230, more than a $220 booking-site total. Check the room, cancellation and payment terms match. Book the new one first, then cancel the old one. Direct booking may be eligible for chain points; third-party bookings usually aren’t. Check the applicable loyalty terms and recalculate both filing cutoffs before suggesting a claim on a new booking.
+- **The booking site's own price promise:** mention one only after reading its current terms, because these change and end. Expedia's Hotel Price Guarantee, which Hotels.com shared, ended on July 28, 2026; only bookings made before then still qualify ([Expedia's claim page](https://www.expedia.com/price-match-claim), checked Dec 21, 2026). An older Expedia claim page still loads, so don't take it as a sign the guarantee is still running.

@@ -8,8 +8,9 @@ Checked on December 18, 2026. Connectors come and go, so your own tool list is w
 - **Price comparison sites** only show other sellers' prices. Use them to spot the cheapest seller quickly, then open that seller's own page and check the rate there, because the chain judges the seller's page, not the comparison site.
 - **Always search** the sites marked "core". Add the regional sites that fit where the hotel is. With under 3 hours left, search only Google Hotels, Booking.com, Expedia and, for hotels in Asia, Agoda or Trip.com.
 - **Search signed out.** Most sellers show lower member prices once you sign in (Booking.com Genius, Expedia and Hotels.com member prices, Agoda insider deals, Priceline VIP). Those almost never qualify.
-- **Hidden-hotel deals never qualify**, where you only see the hotel after paying, such as Hotwire Hot Rates and Priceline Express Deals. Neither do prices shown only in a phone app; a public rate that also shows in the app is fine.
+- **Hidden-hotel deals never qualify**, where you only see the hotel after paying, such as Hotwire Hot Rates and Priceline Express Deals. Prices shown only in a phone app don't count either, apart from the two exceptions below; a public rate that also shows in the app is fine.
 - **Exception, Accor stays booked in an app:** Accor compares prices on the same kind of device as the booking, so an app price may count. Check [Accor's live terms](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html) first (last checked December 21, 2026).
+- **Exception, Marriott stays:** Marriott also accepts a public price in another company's app, however the stay was booked. Marriott must be able to find and book that price itself, and a screenshot isn't proof, so call it "worth filing", not "qualifies". Prices that need a promo code, coupon or paid membership still don't count. Check [Marriott's live terms](https://www.marriott.com/online-hotel-booking.mi) first (last checked December 25, 2026).
 
 The Claude and ChatGPT columns preserve the earlier directory check. A Yes is a listing lead, not proof that the host has a hotel search tool; No, region labels, and any specific tool fields not reverified in the dated source audit are unconfirmed. Use whatever tools your current host actually has, then confirm on the seller's public site.
 
@@ -28,7 +29,7 @@ The Claude and ChatGPT columns preserve the earlier directory check. A Yes is a 
 | lastminute.com | UK and Europe | Regional | Yes | Yes | Use hotel-only search; packages don't qualify. |
 | MakeMyTrip | India | Regional | No | Yes | |
 | Traveloka | Southeast Asia | Regional | No | No | |
-| Hopper | US | Optional | No | No | Many deals are app-only and don't qualify, apart from the Accor exception above. |
+| Hopper | US | Optional | No | No | Many deals are app-only and don't qualify, apart from the exceptions above. |
 | HotelTonight | US | Optional | No | No | Mostly same-day, app-first deals. |
 | CheapOair | US | Optional | No | Yes | |
 
