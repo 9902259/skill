@@ -15,14 +15,14 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] No custom backgrounds, colors, shadows or blurs on navigation bars, tab bars, toolbars, sidebars.
 - [ ] Custom glass limited to a few functional elements, grouped in a `GlassEffectContainer`; no glass nested on glass.
 - [ ] Regular variant by default; clear only over rich media, with dimming over bright content.
-- [ ] At most one tinted/prominent action per area, placed on the trailing side of toolbars.
+- [ ] At most one tinted/prominent action per toolbar, on its trailing side.
 - [ ] Concentric shapes for nested/near-edge containers (no arbitrary hard-coded radii fighting the device corners).
 - [ ] Content runs edge to edge under bars; scroll edge effect (or `safeAreaBar`) used for custom bars over scrolling content.
 
 ## Typography
 - [ ] Text uses system text styles (or custom fonts tied to text styles) so Dynamic Type works; no fixed point sizes for body text.
 - [ ] No text below platform minimum (11 pt iOS, 10 pt macOS, 12 pt watch/vision, 23 pt tv); no Ultralight/Thin/Light for UI text.
-- [ ] Layout holds at AX5: stacks vertically, wraps, no clipped essential text.
+- [ ] Layout holds at AX5: stacks vertically (list rows with two buttons too), wraps, no clipped essential text.
 - [ ] Clear hierarchy through size and weight, one or two typefaces.
 
 ## Color and appearance
@@ -33,14 +33,14 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Works in Dark Mode, Increase Contrast, Reduce Transparency, and both Liquid Glass look preferences.
 
 ## Interaction and controls
-- [ ] Targets meet platform defaults (44 pt iOS/watch, 28 pt Mac, 60 pt vision, 66 pt tv); spacing ~12 pt around bezeled and ~24 pt around borderless controls.
-- [ ] Button prominence by style; ≤2 prominent buttons per view; destructive actions use the destructive role (except in an alert confirming something people chose) and are never the default.
+- [ ] Targets meet platform defaults (44 pt iOS/watch, 28 pt Mac, 60 pt vision, 66 pt tv); spacing ~12 pt around bezeled and ~24 pt around borderless controls, measured from their visible edges.
+- [ ] Button prominence by style; ≤2 prominent buttons per view, of which at most one in a toolbar; destructive actions use the destructive role (except in an alert confirming something people chose) and are never the default.
 - [ ] Every action has feedback (pressed state, progress, confirmation or undo).
 - [ ] Custom gestures have visible alternatives; swipe actions match context menu actions.
 - [ ] Sheets: one at a time; on iPhone and iPad, Cancel (system X) leading + Done/Add/Save trailing (or a single Close for info), on Mac and TV the dismiss button in the content; never Cancel + Back + Done; detents and grabber where resizable; dirty Cancel asks before closing; Keep Editing is visible and preserves the draft (ordinary button preferred; a cancel-role alternative requires native evidence for the target presentation); Discard closes without saving; swipe and other close paths cannot silently discard edits.
 - [ ] Alerts only for critical information, with specific verb buttons; confirmation dialogs anchored to their source.
 - [ ] Toolbars not overcrowded (≤3 groups), secondary actions in a More menu (iPhone Duo: system overflow menu, `ellipsis` reserved for it); no manual overflow menu on iPad or Mac; Edit as a word, not `pencil`; on Mac, all commands also in the menu bar.
-- [ ] Menus: icons used sparingly, all or none in a group. Context menus hide unavailable items and keep to about three groups.
+- [ ] Menus: icons used sparingly, all or none in a group. Context menus hide unavailable items, keep to about three groups, show no keyboard shortcuts, and offer nothing that the main interface lacks.
 - [ ] Action sheets: destructive button at the top; on Apple Watch at most four buttons including Cancel; on iPhone and iPad short enough not to scroll. Alerts: destructive style only for actions people didn't deliberately choose.
 - [ ] iPhone and iPad: switches only in list rows; elsewhere a button that toggles. Mac: switches for settings to emphasize, consider a mini switch for a single-row setting in a grouped form, usually checkboxes for a hierarchy (regular parent and mini subordinate switches are a grouped-form option), neither in toolbars.
 - [ ] Tab bar stays visible; hidden only under a modal view.
@@ -57,8 +57,9 @@ Run this over your own output before handing it over, and use it as the backbone
 - [ ] Safe areas and layout margins respected; nothing interactive in the Dynamic Island, corners, Home indicator, or iPhone Duo reserved regions (cameras, fold).
 - [ ] Mac Settings window (if in scope): opened from the App menu, not from a button in a window's toolbar; minimize and maximize dimmed; no copies of systemwide settings. Several panes: fixed toolbar showing the active pane, title follows the pane, last pane reopens. One pane: titled "*App Name* Settings".
 - [ ] Adapts by size class (compact/regular), not device model; same capabilities in all sizes.
+- [ ] iPad: a tab bar was considered before a sidebar. Starting with a tab bar is fine; if the app starts with a sidebar instead, it isn't hidden by default. Split views highlight the selection in every pane that leads to the detail.
 - [ ] Platform idioms respected (iPad: windows, sidebar, pointer, menu bar commands; Mac: menu bar, density, windows, touch-display targets; Watch: glanceable; TV: focus, safe area; Vision Pro: windows, ornaments, comfort).
-- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, toolbar items with title + symbol (unless text-only, kept few) and visibility priorities, grouped rather than spaced manually, system overflow menu; iOS 27.0/27.1 APIs behind availability checks when earlier versions are supported.
+- [ ] iPhone Duo (if targeted): continuity across fold/unfold, poses, controls on the side on the outer display and in inner landscape, arrangement views with navigation outside them and not inside lists, scroll views or split views, a split arrangement's secondary view still reachable when closed in landscape, toolbar items with title + symbol (unless text-only, kept few) and visibility priorities, grouped rather than spaced manually, system overflow menu; iOS 27.0/27.1 APIs behind availability checks when earlier versions are supported.
 
 ## Content and copy
 - [ ] Title case for buttons, menu items, titles, tab labels and section headers; sentence case for explanatory text.
