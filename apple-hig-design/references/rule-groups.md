@@ -46,4 +46,5 @@ These are Apple's rules. Reviews of this skill, or of designs made with it, foun
 | **Done in a sheet:** never the only button. Pair it with Cancel or Back. | `components.md`, section 6 |
 | **Tab bar:** keep it visible. Only a modal view may cover it. | `components.md`, section 2 |
 | **Switches on iPhone and iPad:** only in a list row. Elsewhere, use a button that toggles. | `components.md`, section 10 |
+| **Switches in a Mac grouped form:** consider a mini switch for a setting in a single row. | `components.md`, section 10 |
 | **Appearance setting:** don't add your own light and dark switch. | `foundations.md`, section 7 |
