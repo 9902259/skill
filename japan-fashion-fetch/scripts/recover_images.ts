@@ -291,19 +291,24 @@ export function parseProductPage(html: string, pageUrl: string, name: string): F
     for (const p of products) {
       const first = [p.image].flat()[0] as string | { url?: string } | undefined;
       const src = typeof first === "string" ? first : first?.url;
-      if (!src) continue;
+      // Keep same-named products without an image: they make the name ambiguous.
       if (target && normalize(String(p.name ?? "")) === target) {
         const id = p.sku ?? p.productID ?? p.url ?? p["@id"];
-        named.push({ id: id ? String(id) : "", image: abs(src) });
-      } else candidates.push(abs(src));
+        named.push({ id: id ? String(id) : "", image: src ? abs(src) : "" });
+      } else if (src) candidates.push(abs(src));
     }
   }
   if (named.length) {
-    // Repeated markup for one product is fine: same code/URL, or same image.
-    const sameId = named[0].id !== "" && named.every((n) => n.id === named[0].id);
-    const images = [...new Set(named.map((n) => n.image))];
-    if (sameId || images.length === 1) return { exact: images[0], candidates: [] };
-    return { exact: null, candidates: images, note: "several products on the page have this name" };
+    // Repeated markup for one product is fine: the same code/URL throughout,
+    // or, where a code is missing, the same image and no conflicting codes.
+    const images = [...new Set(named.map((n) => n.image).filter(Boolean))];
+    const ids = new Set(named.map((n) => n.id).filter(Boolean));
+    const sameId = ids.size === 1 && named.every((n) => n.id);
+    const sameImage = ids.size <= 1 && images.length === 1 && named.every((n) => n.image);
+    if (named.length > 1 && !sameId && !sameImage) {
+      return { exact: null, candidates: images, note: "several products on the page have this name" };
+    }
+    if (images.length) return { exact: images[0], candidates: [] };
   }
 
   const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);

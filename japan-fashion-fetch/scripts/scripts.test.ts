@@ -144,6 +144,12 @@ test("same name on two products is ambiguous, also across scripts", () => {
   expect(parse(ld({ sku: "1", image: a }) + ld({ sku: "2", image: b }))).toMatchObject({ exact: null, candidates: [a, b] });
   expect(parse(ld({ image: a }) + ld({ image: b })).exact).toBeNull();
   expect(parse(ld({ sku: "1", image: a }) + ld({ sku: "1", image: b })).exact).toBe(a);
+  // A second product without an image, or with a shared image, is still a second product.
+  expect(parse(ld({ sku: "1", image: a }) + ld({ sku: "2" }))).toMatchObject({ exact: null, candidates: [a] });
+  expect(parse(ld({ sku: "2" }) + ld({ sku: "1", image: a })).exact).toBeNull();
+  expect(parse(ld({ sku: "1", image: a }) + ld({ sku: "2", image: a })).exact).toBeNull();
+  expect(parse(ld({ image: a }) + ld({ image: a })).exact).toBe(a);
+  expect(parse(ld({ sku: "1" })).exact).toBe("https://cdn.example/og.jpg");
 });
 
 test("a malformed later page means incomplete, not the end", async () => {
