@@ -137,6 +137,10 @@ For each organisation or branch, report: the answer to each numbered question, w
 - **Unknown** — asked, not answered. A non-answer is unknown, not no.
 - **No** — someone who would know said it does not exist or is not supported.
 
+In every report, say where the backup of each conversation is, or that there isn't one and what is missing (step 4). Quote a refusal in its exact words where they were preserved, with any redaction marked (step 4). Otherwise label it as a paraphrase or phone note, and say what is missing. Found in simulated tests, December 2026, and a review by Codex: four answers left the backup out, and one paraphrased a refusal it could have quoted.
+
+Keep the message to the user short: lead with the answer, then one draft and one decision at a time where possible. Never shorten by leaving out an unknown, a contradiction, the backup line, or a choice that "User asked" gives the user, such as the phone fallback and follow-up times. Found in the same tests: one message held two full drafts, a plan and two decisions, and a retest without that last exception put both choices off.
+
 Close with what happens next and when: which replies are awaited, which fallback fires at what time, and what needs the user's decision. Update your notes when a route is verified or invalidated, so the next enquiry does not re-try a dead address or re-ask a settled question.
 
 ### 9. Follow up on a schedule the user chose
