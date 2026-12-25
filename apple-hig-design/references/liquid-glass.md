@@ -59,7 +59,7 @@ Don't:
 Color:
 - Glass has no inherent color. It takes color from content behind it.
 - Tint to signal meaning or a primary action, not for decoration. Tint the glass background of the primary action (e.g. `.glassProminent`, `.tint()` on the glass), not just its label.
-- Don't tint multiple controls on the same surface. One tinted, prominent action per area.
+- Don't tint multiple controls on the same surface. One tinted, prominent action per toolbar is the limit (SKILL.md, rule 5).
 - Over colorful content, keep bars and controls monochrome so they don't compete.
 - Labels and symbols on glass should use the system's vibrant/primary label colors so they adapt automatically; avoid hard-coded colors on glass.
 - Keep brand color in the content layer (headers, hero imagery, accent color for selection), not painted across the bars.

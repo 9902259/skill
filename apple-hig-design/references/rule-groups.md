@@ -22,6 +22,7 @@ Useful advice with **no Apple reference found**. Apply it, but never present it 
 | Advice | Where it comes from | Full rule |
 |---|---|---|
 | Add a Next or Done button above iPhone number keypads. | An agent's design test; still needs a check on a device | `components.md`, section 10 |
+| Explicit button styles when a list row has two buttons. | A review of this skill's test runs; still needs a check on a device | `components.md`, section 9 |
 | No Save button in a Mac Settings window. | An agent's design test | `platforms.md`, section 5 |
 | 3:1 contrast for icons and control edges. | Web standard (WCAG 2.2) | `foundations.md`, section 3 |
 | Aim above the minimum contrast for body text and small bold labels. | This skill | `foundations.md`, section 3 |
@@ -40,8 +41,16 @@ These are Apple's rules. Reviews of this skill, or of designs made with it, foun
 | **"…" in titles:** Mac push buttons that open another window, view or app, and menu items that need more information. | `components.md`, sections 5 and 7 |
 | **Red delete button:** not in an alert when people chose to delete, but yes in an action sheet. | `components.md`, section 8 |
 | **Unavailable menu items:** hide them in context menus, dim them in regular menus. | `components.md`, section 7 |
+| **Context menus:** no keyboard shortcuts, and every action is in the main interface too. | `components.md`, section 7 |
 | **Menu icons:** use them sparingly, and give every item in a group an icon or none. | `components.md`, section 7 |
-| **Edit in a toolbar:** write the word. The `pencil` symbol means Rename. | `components.md`, section 3 |
+| **Edit in a toolbar:** write the word, on iPhone Duo too. The `pencil` symbol means Rename. | `components.md`, section 3; `platforms.md`, section 3 |
+| **Prominent buttons:** only one in a toolbar, and at most two in a view. | `SKILL.md`, rule 5 |
+| **Space around borderless buttons:** measure it from the visible edges, not the tap area. | `foundations.md`, section 4 |
+| **Largest text sizes:** consider stacking rows, with the text above secondary items such as a second button. | `components.md`, section 9 |
+| **iPad navigation:** consider a tab bar first. | `platforms.md`, section 4 |
+| **Sidebar:** don't hide it by default. | `components.md`, section 12 |
+| **Split view:** keep the selection highlighted in every pane that leads to the detail. | `components.md`, section 1 |
+| **iPhone Duo, closed in landscape:** a split arrangement shows only its primary view. | `platforms.md`, section 3 |
 | **Overflow menu:** iPad and Mac add one by themselves, so don't add your own. | `components.md`, section 3 |
 | **Done in a sheet:** never the only button. Pair it with Cancel or Back. | `components.md`, section 6 |
 | **Tab bar:** keep it visible. Only a modal view may cover it. | `components.md`, section 2 |

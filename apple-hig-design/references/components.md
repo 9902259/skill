@@ -21,12 +21,12 @@ Component rules in the Liquid Glass era. Each section: what it's for, the rules,
 
 Pick the pattern from the information architecture:
 - **Hierarchical** (drill-down): `NavigationStack` with push. Back button returns. Use for content trees (Settings, Mail folders → messages).
-- **Flat** (peer sections): tab bar on iPhone; sidebar or tab bar on iPad (`.sidebarAdaptable`); sidebar on Mac.
+- **Flat** (peer sections): tab bar on iPhone; on iPad, consider a tab bar first, which can turn into a sidebar (`.sidebarAdaptable`; see platforms.md, section 4); sidebar on Mac.
 - **Content-driven / experience**: games, media, books, where content defines navigation.
 - **Multi-column**: `NavigationSplitView` (sidebar → content → detail) for iPad and Mac; collapses to a stack in compact width.
 
 Rules:
-- Make the current location obvious (titles, selected tab/sidebar row).
+- Make the current location obvious (titles, selected tab/sidebar row). In a split view, keep the current selection highlighted in every pane that leads to the detail, not only in the last one ([Split views](https://developer.apple.com/design/human-interface-guidelines/split-views)).
 - Keep navigation predictable; don't hide the path back. Use the standard Back button (chevron, no "Back" text label you invent) and edge swipe.
 - Use modality (sheets, full-screen covers) only for self-contained tasks, not for navigation between sections.
 - Preserve state when people switch tabs or sections.
@@ -218,7 +218,7 @@ Why Keep Editing has no cancel role: in a confirmation dialog, a button with the
 
 - **Popovers** (iPad, Mac, visionOS): transient content anchored to a control; on iPhone they adapt to sheets. Don't use for large tasks; dismiss on outside tap; one at a time.
 - **Menus**: for a list of actions or options from a button (`Menu`). Use short title-case labels. Use menu item icons sparingly and with purpose (common actions, key features, locations, devices, visual concepts, user content), and use standard icons for standard actions; skip an icon if none clearly fits. In a group, give every item an icon or none of them ([Menus](https://developer.apple.com/design/human-interface-guidelines/menus), updated June 8, 2026). Group with dividers/sections, put destructive items last with destructive role. Avoid deep submenu nesting (one level). End an item's title with an ellipsis (…) when the action needs more information before it can finish, such as "Open…". Dim unavailable items here; only context menus hide them ([Menus](https://developer.apple.com/design/human-interface-guidelines/menus)).
-- **Context menus** (long press / secondary click): shortcuts to frequent actions on an item; every action must also be reachable elsewhere. Order by frequency; keep the top items consistent with the item's **swipe actions** ([Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)). Include a preview where helpful. Keep the menu short, hide unavailable items instead of dimming them (on macOS, Cut, Copy and Paste may appear dimmed), and aim for no more than about three groups ([Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)).
+- **Context menus** (long press / secondary click): shortcuts to frequent actions on an item; always offer every action in the main interface too. Don't show keyboard shortcuts here; show them in the app's main menus. Order by frequency; keep the top items consistent with the item's **swipe actions** ([Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)). Include a preview where helpful. Keep the menu short, hide unavailable items instead of dimming them (on macOS, Cut, Copy and Paste may appear dimmed), and aim for no more than about three groups ([Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)).
 - **Pull-down buttons** for actions related to the button; **pop-up buttons** for choosing one option from a set (show current selection).
 - Edit menus: system provided; add custom actions sparingly.
 
@@ -238,6 +238,45 @@ Why Keep Editing has no cancel role: in a confirmation dialog, a button with the
 - Content rows are **content layer**: no glass on rows or cards.
 - Swipe actions (`swipeActions`): the most common action on the trailing edge full swipe (often Delete with destructive role), others revealed; keep consistent with the context menu.
 - Support selection, editing (reorder, delete), and multiple selection with standard Edit modes where relevant.
+- **Rows with two actions** (for example, open the details and check off): use two real buttons, not a tap gesture on the row (Apple's [`onTapGesture`](https://developer.apple.com/documentation/swiftui/view/ontapgesture(count:perform:)) page also points to a button for anything that works like one). Give each one an explicit style such as `.plain` or `.borderless`, so that each responds only to its own tap (no Apple reference found for this; Apple says only that a [button's default style](https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/automatic) can change inside a container such as a list). At accessibility text sizes, put the second button below the text, so long words keep the full width. [Typography](https://developer.apple.com/design/human-interface-guidelines/typography) suggests a stacked layout at large sizes, and [`AnyLayout`](https://developer.apple.com/documentation/swiftui/anylayout) switches without losing state. This example hasn't been compiled or tried on a device:
+
+```swift
+struct HabitRow: View {
+    let name: String
+    let isDone: Bool
+    let showDetails: () -> Void
+    let toggleDone: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        // Side by side normally, stacked at accessibility text sizes.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+
+        layout {
+            Button(action: showDetails) {
+                Text(name)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("Shows the habit's details"))
+
+            Button(action: toggleDone) {
+                Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(isDone ? Text("Mark \(name) as not done") : Text("Mark \(name) as done"))
+        }
+    }
+}
+```
+
 - Collections/grids: consistent item sizes, adaptive columns (`LazyVGrid(columns: [GridItem(.adaptive(minimum:))])`), reflow at large Dynamic Type.
 - **Forms** (`Form` appears as a grouped list on iOS and as aligned vertical stacks on macOS ([Form](https://developer.apple.com/documentation/swiftui/form)); on the Mac, add `.formStyle(.grouped)` if you want the grouped look): group related controls in sections with title-case headers and explanatory footers; labels leading, values trailing; use pickers, toggles, steppers rather than free text when possible; validate inline and explain errors next to the field.
 - Empty states inside lists: `ContentUnavailableView` with title, description and an action.
@@ -264,7 +303,7 @@ Why Keep Editing has no cancel role: in a confirmation dialog, a button with the
 
 ## 12. Sidebars and inspectors
 
-- **Sidebars** (iPad, Mac, visionOS): top-level navigation and collections; floating Liquid Glass pane in 26+ with content extending under it (background extension). Keep hierarchy shallow (one or two levels), use SF Symbols (on Mac, the accent color tints them), allow collapse, let people customize where useful. 27 updated sidebar corner treatment on iPadOS/macOS (check the live page if the exact geometry matters).
+- **Sidebars** (iPad, Mac, visionOS): top-level navigation and collections; floating Liquid Glass pane in 26+ with content extending under it (background extension). Keep hierarchy shallow (one or two levels), use SF Symbols (on Mac, the accent color tints them), allow collapse but don't hide the sidebar by default, so people can find it ([Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)), let people customize where useful. 27 updated sidebar corner treatment on iPadOS/macOS (check the live page if the exact geometry matters).
 - **Inspectors** (`inspector(isPresented:content:)`): details/properties of the current selection on the trailing side in regular width; becomes a sheet in compact width. Content can extend under it with `backgroundExtensionEffect`.
 - Don't put custom backgrounds behind sidebars/inspectors.
 

@@ -85,7 +85,7 @@ watchOS, tvOS and visionOS have their own tables; fetch https://developer.apple.
 
 ### Dynamic Type behaviour
 - Support text sizes up to at least 200% (140% on watchOS). Every text style must grow; nothing that matters may be clipped.
-- At accessibility sizes, switch horizontal layouts to vertical stacks (`ViewThatFits`, `dynamicTypeSize.isAccessibilitySize`, `AnyLayout`), wrap instead of truncate, and let rows grow in height.
+- At accessibility sizes, switch horizontal layouts to vertical stacks (`ViewThatFits`, `dynamicTypeSize.isAccessibilitySize`, `AnyLayout`), wrap instead of truncate, and let rows grow in height ([Typography](https://developer.apple.com/design/human-interface-guidelines/typography) suggests considering a stacked layout, with text above secondary items). See the row example in components.md, section 9.
 - Keep symbols scaling with text (SF Symbols do this automatically with text styles).
 - Minimize truncation; when unavoidable, truncate the least important part and provide the full text elsewhere.
 - Test the largest accessibility size and the smallest size.
@@ -135,7 +135,7 @@ Native minimums, from [Apple HIG Accessibility](https://developer.apple.com/desi
 - Design for **size classes** (compact/regular width and height) and available space, not device models. iPad apps run in resizable windows; Mac windows resize; iPhone Duo changes width as it opens.
 - Respect **safe areas** and **layout margins**: keep interactive content inside the safe area (avoid the Dynamic Island, sensor housing, Home indicator, rounded corners, and iPhone Duo's fold and camera regions). Backgrounds and media may extend full-bleed.
 - **Hierarchy**: put the most important content and actions near the top and leading side (reading order); group related items; use spacing, alignment and size to show relationships rather than lines and boxes.
-- **Spacing**: about 12 pt around bezeled controls and about 24 pt around non-bezeled (borderless) elements so targets don't collide. Use the system's layout margins and default padding rather than hard-coding (they're about 16 pt at compact iPhone widths and 20 pt at wider ones; **no Apple reference found** for these two numbers on the [Layout](https://developer.apple.com/design/human-interface-guidelines/layout) page).
+- **Spacing**: about 12 pt around bezeled controls and about 24 pt around non-bezeled (borderless) elements so targets don't collide. Measure the 24 pt from the element's visible edges ([Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)), so padding inside a 44 pt tap area counts toward it. Use the system's layout margins and default padding rather than hard-coding (they're about 16 pt at compact iPhone widths and 20 pt at wider ones; **no Apple reference found** for these two numbers on the [Layout](https://developer.apple.com/design/human-interface-guidelines/layout) page).
 - **Alignment**: align text and controls to a consistent leading edge; use the system list/form insets.
 - **Controls vs content**: controls float on glass above content and the scroll edge effect separates them; don't add separators or backgrounds to fake that separation.
 - **Edge to edge**: let scrolling content run under bars to the screen edges; scroll views handle insets so content doesn't start hidden under bars.
