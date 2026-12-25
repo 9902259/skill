@@ -48,7 +48,7 @@ These are Apple's rules. Reviews of this skill, or of designs made with it, foun
 | **Space around borderless buttons:** measure it from the visible edges, not the tap area. | `foundations.md`, section 4 |
 | **Largest text sizes:** consider stacking rows, with the text above secondary items such as a second button. | `components.md`, section 9 |
 | **iPad navigation:** consider a tab bar first. | `platforms.md`, section 4 |
-| **Sidebar:** don't hide it by default. | `components.md`, section 12 |
+| **Sidebar:** don't hide it by default. Starting with a tab bar on iPad is fine. | `components.md`, section 12 |
 | **Split view:** keep the selection highlighted in every pane that leads to the detail. | `components.md`, section 1 |
 | **iPhone Duo, closed in landscape:** a split arrangement shows only its primary view. | `platforms.md`, section 3 |
 | **Overflow menu:** iPad and Mac add one by themselves, so don't add your own. | `components.md`, section 3 |

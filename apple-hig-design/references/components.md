@@ -303,7 +303,7 @@ struct HabitRow: View {
 
 ## 12. Sidebars and inspectors
 
-- **Sidebars** (iPad, Mac, visionOS): top-level navigation and collections; floating Liquid Glass pane in 26+ with content extending under it (background extension). Keep hierarchy shallow (one or two levels), use SF Symbols (on Mac, the accent color tints them), allow collapse but don't hide the sidebar by default, so people can find it ([Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)), let people customize where useful. 27 updated sidebar corner treatment on iPadOS/macOS (check the live page if the exact geometry matters).
+- **Sidebars** (iPad, Mac, visionOS): top-level navigation and collections; floating Liquid Glass pane in 26+ with content extending under it (background extension). Keep hierarchy shallow (one or two levels), use SF Symbols (on Mac, the accent color tints them), allow collapse, let people customize where useful. When the app uses a sidebar, don't hide it by default, so people can find it. On iPad, starting with a tab bar that can turn into a sidebar is fine and doesn't break this rule, and on Mac the sidebar can collapse by itself when the window gets small ([Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)). 27 updated sidebar corner treatment on iPadOS/macOS (check the live page if the exact geometry matters).
 - **Inspectors** (`inspector(isPresented:content:)`): details/properties of the current selection on the trailing side in regular width; becomes a sheet in compact width. Content can extend under it with `backgroundExtensionEffect`.
 - Don't put custom backgrounds behind sidebars/inspectors.
 
