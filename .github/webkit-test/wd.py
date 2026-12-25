@@ -5,7 +5,7 @@ class WD:
         for k in('http_proxy','https_proxy','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'):e.pop(k,None)
         s.x=subprocess.Popen(['Xvfb',':%d'%port,'-screen','0','1400x1000x24'],stderr=subprocess.DEVNULL);time.sleep(.6)
         s.d=subprocess.Popen(['dbus-run-session','WebKitWebDriver','--port=%d'%port],env=e,stdout=subprocess.DEVNULL,stderr=open(os.environ.get('WORK','/tmp/mag-work')+'/wk/err%d'%port,'w'));time.sleep(.8)
-        r=s.q('POST','/session',{'capabilities':{'alwaysMatch':{'webkitgtk:browserOptions':{'binary':'/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser','args':['--automation']}}}})
+        r=s.q('POST','/session',{'capabilities':{'alwaysMatch':{'webkitgtk:browserOptions':{'binary':'/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser','args':['--automation']+(['--dark-mode'] if os.environ.get('DARK') else [])}}}})
         s.id=r['sessionId'];s.caps=r['capabilities']
         s.c('POST','/timeouts',{'script':50000,'pageLoad':40000});s.c('POST','/window/rect',{'width':w,'height':h})
     def q(s,m,u,b=None):
@@ -18,6 +18,7 @@ class WD:
     def js(s,code,*a):return s.c('POST','/execute/sync',{'script':code,'args':list(a)})
     def ajs(s,code,*a):return s.c('POST','/execute/async',{'script':'const done=arguments[arguments.length-1];'+code,'args':list(a)})
     def shot(s,f):open(f,'wb').write(base64.b64decode(s.c('GET','/screenshot')))
+    # 只有網頁程序（WebKitWebProcess）的 RssAnon：不含檔案映射、共享記憶體和其他程序，所以不是整頁的總用量
     def mem(s):
         out={}
         for p in os.listdir('/proc'):
@@ -28,6 +29,17 @@ class WD:
                         out[p]=int([l for l in open('/proc/%s/status'%p) if l.startswith('RssAnon')][0].split()[1])//1024
                 except Exception:pass
         return out
+    # 這個瀏覽器所有程序的 Pss 合計：含檔案映射，共享記憶體按使用的程序數平分，不會重複計算
+    def total(s):
+        o={}
+        for p in os.listdir('/proc'):
+            if p.isdigit():
+                try:
+                    if ('DISPLAY=:%d\0'%s.p) in open('/proc/%s/environ'%p).read():
+                        n=open('/proc/%s/comm'%p).read().strip();v=int([l for l in open('/proc/%s/smaps_rollup'%p) if l.startswith('Pss:')][0].split()[1])/1024
+                        if v>5:o[n]=round(o.get(n,0)+v)
+                except Exception:pass
+        o['合計']=sum(o.values());return o
     # CPU seconds used so far by the page's process, main thread apart
     def cpu(s):
         o={'main':0,'other threads':0}

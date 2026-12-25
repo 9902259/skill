@@ -1,6 +1,6 @@
-# Frame rate, CPU and memory of a test page in Safari on macOS.
-# The pages in .github/webkit-test hold random text, made-up links and
-# generated pictures only. This branch is for the test; do not merge it.
+# 在 macOS 的 Safari 量測試頁的幀率、CPU 和記憶體。
+# .github/webkit-test 裡的頁面只有亂數文字、假連結和程式產生的圖片。
+# 這個分支只用來測試，不要合併。
 name: WebKit on macOS
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       run: { working-directory: .github/webkit-test }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }   # this repository uses SHA-256 names; fetching one commit fails
+        with: { fetch-depth: 0 }   # 這個 repo 用 SHA-256 物件名稱，只抓一個 commit 會失敗
       - name: Set up
         run: |
           sw_vers -productVersion; sysctl -n machdep.cpu.brand_string hw.ncpu
@@ -36,6 +36,9 @@ jobs:
       - name: Now
         if: ${{ !cancelled() }}
         run: python3 turns.py 9702 now 2>&1 | tee "$WORK/out/2-now.txt"
+      - name: Long frames in first turns
+        if: ${{ !cancelled() }}
+        run: START=top python3 jank.py 9705 now 2>&1 | tee "$WORK/out/5-long-frames.txt"
       - name: Before
         if: ${{ !cancelled() }}
         run: python3 turns.py 9703 before 2>&1 | tee "$WORK/out/3-before.txt"

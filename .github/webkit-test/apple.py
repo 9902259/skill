@@ -31,6 +31,7 @@ class WD(wd.WD):
             m=re.search(r'[Ff]ootprint:\s*([\d.]+)\s*(KB|MB|GB)',t)
             if m:o[k+p]=round(float(m[1])*{'KB':1/1024,'MB':1,'GB':1024}[m[2]])
         return {k:v for k,v in o.items() if v>25 and k.lstrip('webgpu') not in s.old}
+    def total(s):o=s.mem();return {**o,'合計':sum(o.values())}
     # CPU seconds used so far by the page's process and the GPU process
     def cpu(s):
         o={}
