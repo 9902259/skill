@@ -21,10 +21,7 @@ jobs:
     defaults:
       run: { working-directory: .github/webkit-test }
     steps:
-      # 不用 actions/checkout：它建立 SHA-1 儲存庫，抓不了這個使用 SHA-256 的 repo。git clone 會自己判斷。
-      - name: Get the files
-        working-directory: ${{ github.workspace }}
-        run: git clone -q --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+      - uses: actions/checkout@v7   # 這個 repo 用 SHA-256；checkout 從 v6.0.3 起支援，v4 會失敗
       - name: Set up
         run: |
           sw_vers -productVersion; sysctl -n machdep.cpu.brand_string hw.ncpu
