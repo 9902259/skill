@@ -12,7 +12,7 @@ Reference data lives in `references/`:
 - `references/design.md` — design parameters measured from larme.co and sweetweb.jp, lessons from trialling eleven design skills on one magazine page, and a full-screen paging pattern.
 - `references/image-recovery.md` — how to get the official product image for a given item, per shop platform, and known resolution caps.
 - `references/pitfalls.md` — experience summary: fetching fast (parallel batches, feeds over HTML), errors actually made and their guards, and open supplements.
-- `scripts/recover_images.ts` — batch image recovery: input JSON array of {brand, name, productUrl?, shopUrl?}, output one JSON line per item with imageUrl/method/verified/candidates/note; thumbnail upgrade built in. Only `verified: true` is a confirmed match for the exact product; `candidates` need a manual check. Run: `bun scripts/recover_images.ts items.json`. `scripts/measure_images.ts <urls.txt>` prints pixel dimensions, reading at most 256 KB per image. Tests: `bun test scripts/`.
+- `scripts/recover_images.ts` — batch image recovery: input JSON array of {brand, name, productUrl?, shopUrl?, brandOnlyShop?}, output one JSON line per item with imageUrl/method/verified/candidates/note; thumbnail upgrade built in. Only `verified: true` is a confirmed match for the exact product; `candidates` need a manual check. Run: `bun scripts/recover_images.ts items.json`. `scripts/measure_images.ts <urls.txt>` prints pixel dimensions, reading at most 256 KB per image. Tests: `bun test scripts/`.
 
 Facts were checked in November–December 2026. Prices, availability, and "latest issue" claims go stale; re-check before relying on them.
 

@@ -3,13 +3,15 @@ import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { MAX_BYTES, measureAll, parseSize, type Measurement } from "./measure_images";
 import {
   config, matchByName, palemobaImage, parseProductPage, recover, resetState,
-  retryAfterMs, shopifyProductJsUrl, upgradeResolution, withScheme,
+  retryAfterMs, sameBrand, shopifyProductJsUrl, upgradeResolution, withScheme,
 } from "./recover_images";
 
 let server: ReturnType<typeof Bun.serve>;
 let base = "";
 let hits: string[] = [];
 let sent = 0;
+// Minimal JPEG header, 2x3 pixels.
+const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, 0, 3, 0, 2, 1, 1, 0x11, 0, 0xff, 0xd9]);
 const image = (name: string) => ({ src: `${base}/img/${name}.jpg` });
 const count = (path: string) => hits.filter((h) => h.startsWith(path)).length;
 
@@ -30,7 +32,7 @@ beforeAll(() => {
         if (page === 2)
           return Response.json({ products: [
             { title: "Sample Dress Long", images: [image("long")] },
-            { title: "Sample Dress", images: [image("right")] },
+            { title: "Sample Dress", vendor: "A", images: [image("right")] },
             { title: "Twin", images: [image("t1")] }, { title: "Twin", images: [image("t2")] },
           ] });
         return Response.json({ products: [] });
@@ -46,7 +48,14 @@ beforeAll(() => {
           async pull(c) { sent += chunk.length; c.enqueue(chunk); if (sent >= 50_000_000) c.close(); await Bun.sleep(1); },
         }));
       }
-      if (p.startsWith("/img/")) return new Response("x", { headers: { "content-type": "image/jpeg" } });
+      if (p.startsWith("/collections/broken/")) {
+        return Response.json(q.get("page") === "1"
+          ? { products: [{ title: "Sample Dress", vendor: "A", images: [image("right")] }] }
+          : { message: "temporarily unavailable" });
+      }
+      if (p === "/products/mislabeled.js") return Response.json({ featured_image: "/img/text.jpg" });
+      if (p === "/img/text.jpg") return new Response("not an image", { headers: { "content-type": "image/jpeg" } });
+      if (p.startsWith("/img/")) return new Response(JPEG, { headers: { "content-type": "image/jpeg" } });
       return new Response("", { status: 404 });
     },
   });
@@ -124,4 +133,39 @@ test("measuring stops early when a server ignores Range, and names failures", as
   expect(sent).toBeLessThan(MAX_BYTES * 20);
   expect(out.map((m) => m.status).slice(1)).toEqual(["HTTP 403", "skipped after HTTP 403"]);
   expect(parseSize(new TextEncoder().encode("RIFF0000WEBP")).status).toBe("unsupported format: webp");
+});
+
+test("same name on two products is ambiguous, also across scripts", () => {
+  const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", name: "Sample Dress", ...o })}</script>`;
+  const og = `<title>Sample Dress</title><meta property="og:image" content="https://cdn.example/og.jpg">`;
+  const a = "https://cdn.example/a.jpg";
+  const b = "https://cdn.example/b.jpg";
+  const parse = (html: string) => parseProductPage(og + html, "https://s.example/p", "Sample Dress");
+  expect(parse(ld({ sku: "1", image: a }) + ld({ sku: "2", image: b }))).toMatchObject({ exact: null, candidates: [a, b] });
+  expect(parse(ld({ image: a }) + ld({ image: b })).exact).toBeNull();
+  expect(parse(ld({ sku: "1", image: a }) + ld({ sku: "1", image: b })).exact).toBe(a);
+});
+
+test("a malformed later page means incomplete, not the end", async () => {
+  const r = await recover({ brand: "A", name: "Sample Dress", shopUrl: `${base}/collections/broken` });
+  expect(r).toMatchObject({ imageUrl: null, verified: false });
+  expect(r.note).toContain("page 2 is not a product list");
+});
+
+test("a name match needs brand evidence", async () => {
+  const item = { brand: "Other", name: "Sample Dress", shopUrl: `${base}/collections/all` };
+  const r = await recover(item);
+  expect(r).toMatchObject({ imageUrl: null, verified: false, candidates: [`${base}/img/right.jpg`] });
+  expect(r.note).toContain("brand not confirmed");
+  expect(await recover({ ...item, brandOnlyShop: true })).toMatchObject({ verified: true });
+  expect(sameBrand("MA*RS", "MA*RS (マーズ)")).toBe(true);
+  expect(sameBrand("Princess Melody", "MA*RS (マーズ)")).toBe(false);
+  expect(sameBrand("", "MA*RS")).toBe(false);
+});
+
+test("text labelled image/jpeg is not a live image", async () => {
+  const r = await recover({ brand: "A", name: "X", productUrl: `${base}/products/mislabeled` });
+  expect(r).toMatchObject({ imageUrl: null, verified: false });
+  expect(r.note).toContain("not an image");
+  expect(parseSize(JPEG)).toEqual({ size: [2, 3], status: "ok" });
 });

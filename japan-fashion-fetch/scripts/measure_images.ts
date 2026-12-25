@@ -40,20 +40,29 @@ function pngSize(b: Uint8Array): [number, number] | null {
   return [v.getUint32(16), v.getUint32(20)];
 }
 
+const ascii = (b: Uint8Array, from: number, to: number) => String.fromCharCode(...b.subarray(from, to));
+
+// Image format from the leading bytes, whatever Content-Type claims.
+export function imageFormat(b: Uint8Array): string | null {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpeg";
+  if (ascii(b, 0, 8) === "\x89PNG\r\n\x1a\n") return "png";
+  if (ascii(b, 0, 4) === "RIFF" && ascii(b, 8, 12) === "WEBP") return "webp";
+  if (/^ftypavi[fs]$/.test(ascii(b, 4, 12))) return "avif";
+  if (/^GIF8[79]a$/.test(ascii(b, 0, 6))) return "gif";
+  return null;
+}
+
 export function parseSize(b: Uint8Array): { size: [number, number] | null; status: string } {
-  const text = (from: number, to: number) => String.fromCharCode(...b.slice(from, to));
-  let size: [number, number] | null;
-  if (b[0] === 0xff && b[1] === 0xd8) size = jpegSize(b);
-  else if (b[0] === 0x89 && text(1, 4) === "PNG") size = pngSize(b);
-  else if (text(0, 4) === "RIFF" && text(8, 12) === "WEBP") return { size: null, status: "unsupported format: webp" };
-  else if (text(4, 12) === "ftypavif") return { size: null, status: "unsupported format: avif" };
-  else if (text(0, 4) === "GIF8") return { size: null, status: "unsupported format: gif" };
-  else return { size: null, status: "not a recognised image" };
+  const format = imageFormat(b);
+  if (!format) return { size: null, status: "not a recognised image" };
+  if (format !== "jpeg" && format !== "png") return { size: null, status: `unsupported format: ${format}` };
+  const size = format === "jpeg" ? jpegSize(b) : pngSize(b);
   return { size, status: size ? "ok" : "size not found in header" };
 }
 
-async function readUpTo(res: Response, limit: number): Promise<Uint8Array> {
-  const reader = res.body!.getReader();
+export async function readUpTo(res: Response, limit: number): Promise<Uint8Array> {
+  if (!res.body) return new Uint8Array();
+  const reader = res.body.getReader();
   const out = new Uint8Array(limit);
   let n = 0;
   while (n < limit) {
