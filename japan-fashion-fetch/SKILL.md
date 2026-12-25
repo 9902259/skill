@@ -1,5 +1,5 @@
 ---
-name: jappan-fashion-fetch
+name: japan-fashion-fetch
 description: Fetch and track Japanese girly-fashion brands and magazines — knowledge base — which magazines cover ryousangata, jirai-kei, mizuiro-kaiwai, tenshi-kaiwai, gothic lolita and related styles, where to read or buy them (official sites, BookLive, Rakuten Kobo), a verified list of 78 tracked brands with official shop and Instagram URLs, how to track those brands' new products and bestsellers from official sources only, how to recover official product images, and design parameters measured from LARME and sweet for building magazine-style pages. Use when asked about Japanese fashion magazines, these styles, brand new-product tracking, or designing a girly magazine-style web page.
 ---
 
@@ -7,25 +7,25 @@ description: Fetch and track Japanese girly-fashion brands and magazines — kno
 
 Reference data lives in `references/`:
 
-- `references/magazines.md` — style-to-magazine map, magazine and media URLs worth studying, where to read/buy (BookLive, Rakuten Kobo), and checked findings such as "no tenshi-kaiwai magazine exists".
+- `references/magazines.md` — style-to-magazine map, magazine and media URLs worth studying, where to read/buy (BookLive, Rakuten Kobo), and checked findings such as "no dedicated tenshi-kaiwai magazine found as of 2026-11-27".
 - `references/brands.md` — 78 tracked brands with verified official shop / international shop / Instagram URLs, plus the new-product and bestseller tracking method.
 - `references/design.md` — design parameters measured from larme.co and sweetweb.jp, lessons from trialling eleven design skills on one magazine page, and a full-screen paging pattern.
 - `references/image-recovery.md` — how to get the official product image for a given item, per shop platform, and known resolution caps.
 - `references/pitfalls.md` — experience summary: fetching fast (parallel batches, feeds over HTML), errors actually made and their guards, and open supplements.
-- `scripts/recover_images.ts` — batch image recovery: input JSON array of {brand, name, productUrl?, shopUrl?}, output one JSON line per item with imageUrl/method/verified; thumbnail upgrade built in. Run: `bun scripts/recover_images.ts items.json`. `scripts/measure_images.ts <urls.txt>` prints pixel dimensions without full downloads.
+- `scripts/recover_images.ts` — batch image recovery: input JSON array of {brand, name, productUrl?, shopUrl?}, output one JSON line per item with imageUrl/method/verified/candidates/note; thumbnail upgrade built in. Only `verified: true` is a confirmed match for the exact product; `candidates` need a manual check. Run: `bun scripts/recover_images.ts items.json`. `scripts/measure_images.ts <urls.txt>` prints pixel dimensions, reading at most 256 KB per image. Tests: `bun test scripts/`.
 
 Facts were checked in November–December 2026. Prices, availability, and "latest issue" claims go stale; re-check before relying on them.
 
 ## Picking a magazine for a style
 
 - ryousangata / jirai-kei: **LARME** first — it is the origin magazine for these styles; most tracked brands and models appear there. Then bis (quieter, more whitespace), sweet / mini (everyday coordinates, product-page layout), non-no / Seventeen JP (mainstream structure and headline hierarchy).
-- Gothic punk / visual kei: **KERA**. Gothic lolita: **Gothic & Lolita Bible**.
-- mizuiro-kaiwai / tenshi-kaiwai: no dedicated magazine exists (checked, see `references/magazines.md`). Closest print references are LARME 055/057/065/067 and nicola 2026 Jan–Feb combined issue p.74, the only feature found that is actually named mizuiro-kaiwai.
+- Gothic punk / visual kei: **KERA**. Gothic lolita: **Gothic & Lolita Bible**. KERA ended print in 2017 and Gothic & Lolita Bible is on hiatus, so look for back issues (sources in `references/magazines.md`).
+- mizuiro-kaiwai / tenshi-kaiwai: no dedicated magazine or commercial mook found as of 2026-11-27 (search scope in `references/magazines.md`). Closest print references are LARME 055/057/065/067 and nicola 2026 Jan–Feb combined issue p.74, the only feature found that is actually named mizuiro-kaiwai.
 - Techwear / gorpcore: GO OUT is the dedicated title; POPEYE 943 is the best general-magazine feature. Sports mix: mini and FUDGE run it repeatedly.
 
 ## Tracking brand new products and bestsellers
 
-Full method and brand list in `references/brands.md`. In short: official sources only (official site, official shop, official social accounts); one section per brand with new products first, then exactly one bestseller; restocks are not new products; pre-orders stay listed from first detection until they actually go on sale; brands whose pages show no release date are tracked by keeping a baseline product list and diffing it each run (diff key = product code / URL, never name); a bestseller is the official ranking No. 1, marked "sales figures not published" when they are not, and "cannot be determined reliably" when neither exists — never guess from social-media heat.
+Full method and brand list in `references/brands.md`. In short: official sources only (official site, official shop, official social accounts); one section per brand with new products first, then exactly one bestseller; restocks are not new products; pre-orders stay listed from first detection until they actually go on sale; brands whose pages show no release date are tracked by keeping a baseline product list and diffing it each run (diff key = product code / URL, never name; compare with every product ever seen, and only after a complete capture); a bestseller is the official ranking No. 1, marked "sales figures not published" when they are not, and "cannot be determined reliably" when neither exists — never guess from social-media heat.
 
 ## Designing a magazine-style page
 
@@ -39,7 +39,7 @@ Measured parameters and what worked are in `references/design.md`. Headline poin
 - Every new product and every bestseller shows its own official product image directly under its name and data — not a gallery, not a link, not a similar item. If no official image can be obtained, mark it "official image unavailable".
 - DearMyLove and Yumetenbo are the same company; treat them as one shop. Other brands sharing a storefront (MA*RS / Princess Melody, TRAVAS TOKYO / CIVARIZE) stay separate.
 - Keep the official product name verbatim; write the report in the reader's language around it.
-- Facebook, Instagram, and Threads often block automated fetching (login walls, 403s, rate limits). If investigating those platforms gets blocked, recommend using Muse to assist: Muse can work through connected Facebook/Instagram/Threads accounts and a real browser session instead of plain fetching. State the block plainly and offer that route; do not treat a blocked fetch as proof an account or post does not exist.
+- Facebook, Instagram, and Threads often block automated fetching (login walls, 403s, rate limits). If investigating those platforms gets blocked, recommend using Muse to assist: Muse can work through connected Facebook/Instagram/Threads accounts and a real browser session instead of plain fetching. State the block plainly and offer that route; do not treat a blocked fetch as proof an account or post does not exist. Muse is optional: without it, offer the owner a normal browser signed in to their own account, or another official public source (brand site, shop news, press release); if none is available, mark the source unverified. Use none of these to get around an explicit platform restriction.
 - A magazine page defaults to expanded, style-first sections (clothing, then accessories including bags, then shoes, then other), with a toggle to a simplified by-shop list; the toggle sits at the top-right of the cover, not sticky.
 - Mobile cover photos sit side by side without overlapping and without covering the models.
 
@@ -52,8 +52,10 @@ Measured parameters and what worked are in `references/design.md`. Headline poin
 - Design-skill trials on one magazine page (eleven skills, parallel versions): editorial + better-typography made the base; visual-hierarchy, color-palette, art-direction, and animation-on-scroll merged in well; ui-ux-pro-max and article-magazine were rejected as not fitting the fashion theme. Conflict rulings that worked are in `references/design.md`.
 - Listing-page image order can be offset from product codes. Never trust position alone; verify product code, name, price, or image alt text. Found while recovering 66 missing official images; three wrong images were caught this way.
 - Some shops only answer on the `www` host (lunaly.jp fails, www.lunaly.jp works). Try both before declaring a shop down.
+- ACRO TOKYO's real domain is acrotokyo.com, not acrotokyo.jp; its product images live on acrotokyo.itembox.cloud, and the `-01.jpg` variant is the main shot. Found while recovering missing images.
+- Shopify shops also answer `<product-url>.json` (field `image`, not `featured_image`) and `/collections/<handle>/products.json`, which the Shopify Ajax API page linked below does not document. A collection request returns at most 250 products, so read `&page=2`, `3`… until a page is empty. Checked live 2026-12-25: wego.jp returned 250 on each of pages 1–4; amavel.jp returned 237, then 0.
 
 ### Official, but easy to miss
 
-- Shopify stores expose product JSON without any key: `<product-url>.json` or `/products/<handle>.js` returns the featured image, and `/collections/<handle>/products.json` lists a collection. This is the reliable route when the product page itself rate-limits (HTTP 429). See `references/image-recovery.md`.
-- ACRO TOKYO's real domain is acrotokyo.com, not acrotokyo.jp; its product images live on acrotokyo.itembox.cloud, and the `-01.jpg` variant is the main shot.
+- Shopify stores serve product data without a key at `/{locale}/products/{handle}.js`, including `featured_image`. Use it as the normal first choice, before the HTML page. Official: https://shopify.dev/docs/api/ajax/reference/product
+- HTTP 429 asks you to slow down, and the response may say how long to wait in `Retry-After`. Wait that long and retry a limited number of times; do not switch to another endpoint of the same shop to keep going. Stop at an explicit refusal (401/403) and mark the item unverified. Official: https://www.rfc-editor.org/rfc/rfc6585.html#section-4

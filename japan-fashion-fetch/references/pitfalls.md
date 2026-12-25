@@ -5,9 +5,9 @@ From two full tracking runs (23 brands, then 78 brands: 356 new/pre-order items,
 ## Fetching fast
 
 - Split brands into parallel batches (six batches of ~13 worked) and fetch shops concurrently; a sequential 78-brand run is the slow path. Keep per-host spacing randomised (0.8–2.5s) — parallelism across hosts, politeness within one host.
-- Prefer machine-readable feeds over HTML: Shopify `/collections/<handle>/products.json?limit=250` captures a whole collection (names, prices, images, handles) in one request; `/products/<handle>.js` per item; shop `sitemap.xml` enumerates product URLs on JS-heavy stores. HTML scraping is the fallback, not the default.
+- Prefer machine-readable feeds over HTML: Shopify `/collections/<handle>/products.json?limit=250&page=N` returns up to 250 products per request (names, prices, images, handles), so read pages until one is empty; `/products/<handle>.js` per item; shop `sitemap.xml` enumerates product URLs on JS-heavy stores. HTML scraping is the fallback, not the default.
 - Capture baselines as data (JSON keyed by product code/URL), not prose. Diffing prose lists by eye is where items get missed or double-counted.
-- For images, run `scripts/recover_images.ts` first (batch input JSON, one JSON line out per item, thumbnail upgrade built in), then hand-work only the failures. In the reference run it matched manual recovery on REFLEM / Whinny / NOEMIE / VOLCAN test items. `scripts/measure_images.ts <urls.txt>` prints pixel sizes via range fetch + header parse, so low-res auditing does not download full images.
+- For images, run `scripts/recover_images.ts` first (batch input JSON, one JSON line out per item, thumbnail upgrade built in), then hand-work everything not `verified`. In the reference run an earlier version matched manual recovery on REFLEM / Whinny / NOEMIE / VOLCAN test items. `scripts/measure_images.ts <urls.txt>` prints pixel sizes via range fetch + header parse, so low-res auditing reads at most 256 KB per image.
 - Both scripts run with Bun (`bun scripts/recover_images.ts items.json`); any runtime with fetch and TypeScript stripping, or a plain port, works — the methods matter, not the runtime.
 
 ## Errors actually made, and the guard for each
@@ -34,4 +34,4 @@ From two full tracking runs (23 brands, then 78 brands: 356 new/pre-order items,
 - Full baselines still missing for NOEMIE and Honey Cinnamon; TRAVAS TOKYO baseline not established (official shop unreachable; a ZOZOTOWN list exists but must not be used as the baseline). Retry the official shop first.
 - Several brands publish no product intro text, only material/size tables — description writing needs the type/feature fallback, rewritten magazine-style, not templated.
 - A few remote images could not be localised (Rakuten CDN and similar); hotlinking official CDNs is the fallback, with the resolution caps in `image-recovery.md`.
-- Magazine style references split by sub-style (LARME for jirai, early LARME for ryousangata, KERA for gothic punk, Gothic & Lolita Bible for lolita, none exists for mizuiro/tenshi) — pick the reference per section, not one magazine for the whole page.
+- Magazine style references split by sub-style (LARME for jirai, early LARME for ryousangata, KERA for gothic punk, Gothic & Lolita Bible for lolita, none found for mizuiro/tenshi as of 2026-11-27) — pick the reference per section, not one magazine for the whole page.

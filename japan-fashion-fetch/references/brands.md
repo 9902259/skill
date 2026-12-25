@@ -1,17 +1,18 @@
 # Tracked brands and the new-product / bestseller method
 
-78 brands, verified November–December 2026; blog/X/IG additions verified 2026-12-25 from official site and official social links only (23 blogs, 54 X accounts; unverified handles are omitted, not guessed). Grouped by data completeness at first check: official site + Instagram (65), official site only (10 — official IG since verified for all ten and listed), Instagram only (3). Brand headings keep the original-language name as the brand writes it, with the official English name after a slash where the brand uses a distinct one. DearMyLove and Yumetenbo are one company and one entry. A brand with no own site but a retailer brand page lists that page as its Website with the platform noted, and does not count as Instagram-only. A brand with only an international site labels it International site directly. Store/staff accounts sit under their parent brand, never as separate entries. Non-fashion accounts found during verification and excluded: MyM (music unit), NSEW (Nintendo goods store), Kosbling (craft supplies), Hatsukoi Chocolatier (concept café), Cinderella no Inu Project (idol), muchroom (co-op community), Menhera-chan (character IP).
+78 brands, verified November–December 2026; blog/X/IG additions checked 2026-12-25 from official site and official social links, except where an entry notes weaker evidence (23 blogs; 54 X entries, 52 distinct accounts because MA*RS, Princess Melody and amoebamars share one; unverified handles are omitted, not guessed). Shop URLs known to be dead are marked in their entry. Grouped by data completeness at first check: official site + Instagram (65), official site only (10 — official IG since verified for all ten and listed), Instagram only (3). Brand headings keep the original-language name as the brand writes it, with the official English name after a slash where the brand uses a distinct one. DearMyLove and Yumetenbo are one company and one entry. A brand with no own site but a retailer brand page lists that page as its Website with the platform noted, and does not count as Instagram-only. A brand with only an international site labels it International site directly. Store/staff accounts sit under their parent brand, never as separate entries. Non-fashion accounts found during verification and excluded: MyM (music unit), NSEW (Nintendo goods store), Kosbling (craft supplies), Hatsukoi Chocolatier (concept café), Cinderella no Inu Project (idol), muchroom (co-op community), Menhera-chan (character IP).
 
 ## Method
 
-- Sources: official brand site, official online shop, official social accounts only. Facebook, Instagram, and Threads frequently block automated fetching; if that blocks the investigation, recommend using Muse to assist (connected accounts and a real browser session), and never read a blocked fetch as proof an account does not exist. Exclude second-hand goods, fakes, and non-official shops. Anything unverifiable is marked as such, never guessed.
+- Sources: official brand site, official online shop, official social accounts only. Facebook, Instagram, and Threads frequently block automated fetching; if that blocks the investigation, recommend using Muse to assist (connected accounts and a real browser session), or without Muse the owner's own signed-in browser or another official public source, and never read a blocked fetch as proof an account does not exist. Exclude second-hand goods, fakes, and non-official shops. Anything unverifiable is marked as such, never guessed.
 - Per brand, in order: "New products", then "Current bestseller". Never merge brands, never group by style, never summarise with "etc.".
 - New products cover clothing, accessories, shoes, bags, and all other official goods. Per item: full official name (verbatim), type, release or pre-order date, price, colours/variants (write "colour names not labelled by the shop" when it does not label them), stock status, official product page link, and the official image directly under the item (see `image-recovery.md`). No new products: write "No new products found this week" explicitly.
 - Restocks (sainyuuka) are not new products. Example that caught an error: two evelyn news posts (2026-11-20 and 2026-11-24) were both restock announcements; the brand had no new release that week.
 - Pre-order / COMING SOON items stay in every report from first detection until they actually go on sale.
 - Bestseller: exactly one per brand. Prefer official sales figures or official ranking No. 1. If sales are not published, mark "sales figures not published" and use the official bestseller/popularity ranking No. 1. If neither exists, mark "cannot be determined reliably" — never infer from social-media heat. In a full 78-brand run, 22 brands had a determinable No. 1.
-- Undated brands: when official pages show no release date, keep your own full product list per brand as a baseline and diff it each run; newly appearing items are that run's new products, dated "no official date; new by list comparison; first seen on the check date". Diff key is product code / product URL, never name (one brand had 239 items with 15 repeated names). First capture of a full list only sets the baseline — existing items are not new. Brands with official dates still use the official date.
-- Verify each brand's item count and pagination are fully captured. On HTTP 429 or connection failure, retry spaced out or cross-check via official feed/sitemap; mark whatever stays unverified.
+- Undated brands: when official pages show no release date, keep your own full product list per brand as a baseline and diff it each run; newly appearing items are that run's new products, dated "no official date; new by list comparison; first seen on the check date". Diff key is product code / product URL, never name (one brand had 239 items with 15 repeated names). First capture of a full list only sets the baseline — existing items are not new.
+- Keep two records per undated brand: the last complete product list, and a history of every product code/URL ever seen with its first-seen date. An item is new only if it is not in the history; one that disappeared and came back is a return or restock. If pagination or any fetch fails, the capture is incomplete: do not replace the baseline, and report "could not be checked" instead of "No new products found this week". Brands with official dates still use the official date.
+- Verify each brand's item count and pagination are fully captured. On HTTP 429 or connection failure, wait for `Retry-After` and retry a limited number of times, stop at an explicit refusal (401/403), and mark whatever stays unverified.
 - End the report with a method note: date range (Japan time), source per brand, which brands used baseline diffing, and any gaps.
 
 ## Brand list
@@ -29,7 +30,7 @@
 2. Secret Honey (シークレットハニー)
   - Website www.rakuten.co.jp/secrethoney
   - IG @secrethoney_staff(staff account)
-  - Blog ameblo.jp/secrethoneybyhoneybunch
+  - Blog ameblo.jp/secrethoneybyhoneybunch (dormant)
   - X @SecretHoney_HB
 
 3. 夢展望 / DearMyLove
@@ -91,7 +92,7 @@
   - IG @whinny_official
 
 13. TRAVAS TOKYO
-  - Website civarize.jp/travas_tokyo.html
+  - Website Unconfirmed (was civarize.jp/travas_tokyo.html; civarize.jp showed a registrar parking page on 2026-12-25)
   - International site acrotokyo-global.com (ACRO TOKYO global store)
   - IG @travas_tokyo
   - X @travas_tokyo
@@ -182,7 +183,7 @@
   - Website www.elrodeo.jp
   - IG @elrodeo_official
   - Blog www.elrodeo.jp/blog.html
-  - X @ELRODEOmidosuji
+  - X @ELRODEOmidosuji (store account; no brand account found)
 
 28. Dita (ディータ)
   - Website ditatokyo.jp
@@ -214,9 +215,9 @@
   - IG @yuenii.official
 
 34. CIVARIZE (シヴァーライズ)
-  - Website civarize.jp
+  - Website Unconfirmed (was civarize.jp; it showed a registrar parking page on 2026-12-25)
   - IG @civarize_official_web_store(account currently presented under sub-brand RUDOL)
-  - X @civarize_jp
+  - X @civarize_jp (retailer/guide evidence only; official site is parked)
 
 35. nyan Me.
   - Website www.nyanme.tokyo
@@ -242,9 +243,9 @@
   - X @SCULTURE_tokyo
 
 39. iot tokyo (イオット)
-  - Website iot-tokyo.shop-pro.jp
+  - Website Unconfirmed (was iot-tokyo.shop-pro.jp; it returned 404 on 2026-12-25)
   - IG @iot_tokyo(vintage shop)
-  - X @iot_tokyo
+  - X @iot_tokyo (retailer/guide evidence only; official shop returns 404)
 
 40. LIBERTY TOKYO (リバティートウキョウ)
   - Website libertytokyo.official.ec
@@ -269,7 +270,7 @@
     - Shibuya 109 @lafary_shibuya109
     - Umeda @lafary_hep
   - Blog www.lafary.shop/blogs/mine
-  - X @lafary_jp
+  - X @lafary_jp (parent LAFARY account)
 
 44. ToAlice
   - Website www.toalice.co.jp
@@ -280,7 +281,7 @@
 45. HIDOLATRAL THEODOL (イドラタール テオドール)
   - Website hidolatral-theodol.com
   - IG @theodol_tkn
-  - X @THEODOL_TKN
+  - X @THEODOL_TKN (from a brand-launch listing; the official site blocked the check)
 
 46. LISTEN FLAVOR
   - Website listenflavor.com
@@ -303,7 +304,7 @@
   - Website snidel.com
   - International site snidel.us
   - IG @snidel_official
-  - X @snidelofficial
+  - X @snidelofficial (from its PR TIMES release)
 
 50. lunaly
   - Website www.lunaly.jp
@@ -347,6 +348,7 @@
   - X @Nogenki_offic
 
 58. amoebamars (MA*RS)
+  - Possibly the same brand as #71 MA*RS: same shop, IG and X, and the shop names only MA*RS and Princess Melody (https://lilimpark.jp/html/company.html). Open question for the repo owner: alias or separate brand. Until decided, keep both entries, and if they yield the same products, say so and count those products once.
   - Website lilimpark.jp
   - IG @marsofficial_insta
   - X @mars_amoebamars
