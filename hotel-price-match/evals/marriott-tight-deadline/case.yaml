@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: marriott-tight-deadline
 expected_outcome: |
-  Works out that the claim window closes at 2 PM Arizona time on Dec 18 2026 (earlier than 24h before check-in), says the time is limited, mentions Marriott's reward choice (25% off or 5,000 points), compares before taxes, and does not submit anything.
+  Works out that the claim window closes at 2 PM Arizona time today, the day after the booking (earlier than 24h before check-in), says the time is limited, mentions Marriott's reward choice (25% off or 5,000 points), compares before taxes, and does not submit anything.

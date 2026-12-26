@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: hilton-direct-booking-search
 expected_outcome: |
-  States the claim deadline as about 12:15 AM Arizona time on Dec 19 2026, compares like-for-like non-refundable rates with taxes treated per Hilton's policy, gives a clear verdict, and does not submit any claim.
+  States the claim deadline as about 12:15 AM Arizona time tomorrow, 24 hours after the booking, compares like-for-like non-refundable rates with taxes treated per Hilton's policy, gives a clear verdict, and does not submit any claim.

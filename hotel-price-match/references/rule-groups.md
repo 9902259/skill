@@ -53,7 +53,7 @@ Full rules: `SKILL.md`, step 2, unless a row names another place.
 | Search signed out, up to the last page before personal or payment details | Draft; the last page: review, `f1e5808` |
 | Keep account and payment details out of screenshots | Review, `f1e5808` |
 | With no connector or browser, give links and ask for the offer | Review, pull request 8 |
-| Kinds of rate that usually fail (app-only has one exception, under "Prices" below) | Draft; test, `hilton-direct-booking-search` |
+| Kinds of rate that usually fail (app-only has two exceptions, under "Prices" below) | Draft; test, `hilton-direct-booking-search` |
 | Say "couldn't confirm", not "qualifies" | Review, `f1e5808` |
 | Ask for the price before tax; don't guess the tax | Test runs on December 21; added in pull request 8 |
 | Show two prices, and count each charge once (`taxes-and-fees.md`) | Review, `f1e5808` |
@@ -73,6 +73,7 @@ Full rules: `SKILL.md`, step 3, unless a row names another place.
 | List cheaper rates that fail, and core sites you couldn't check | Draft and review, `f1e5808`; test, `hilton-direct-booking-search` |
 | If everything costs more, suggest keeping the booking | Draft |
 | Show points apart from cash; the chain decides | Review, `f1e5808` |
+| Tell the user to check rates signed out, because member and sign-in prices usually don't qualify | Test on December 24, `hilton-direct-booking-search`; the IHG exception: review, pull request 35 |
 | Give the break-even value of the points (`taxes-and-fees.md`, "Reward math") | Review, `f1e5808` |
 
 ### Step 4: claim
@@ -107,12 +108,14 @@ Full rules: the two sections with those names at the end of `SKILL.md`.
 | Book the cheaper stay first, then cancel the old one | Draft; the user's yes: review, `f1e5808` |
 | Work out the deadline again for the new booking | Review, pull request 8 |
 | For a non-refundable booking, count what the user would lose | Review, `f1e5808` |
+| With no claim possible, check only the prices the user named and the chain's own | Test on December 24, `ihg-taiwan-exclusion` |
+| Once the deadline has passed, go to the other ways to save | Test on December 24 |
 | Compare all-in totals before suggesting a switch | Draft; test, `third-party-expedia-booking` |
 | Read a booking site's own price promise before mentioning it | Draft; test runs on December 18 |
 
 ## Official, but easy to miss
 
-Rules on official pages that agents missed or got wrong here, or that differ from chain to chain. The pages were last checked on December 21 or 22, 2026, as `source-audit.md` records. Every other chain rule is in `hotel-chains.md`. Open the live page before you rely on one.
+Rules on official pages that agents missed or got wrong here, or that differ from chain to chain. The pages were last checked between December 21 and 25, 2026, as `source-audit.md` records. Every other chain rule is in `hotel-chains.md`. Open the live page before you rely on one.
 
 ### Deadlines
 
@@ -140,8 +143,8 @@ Rules on official pages that agents missed or got wrong here, or that differ fro
 |---|---|---|
 | A different currency isn't always a no. | `hotel-chains.md`, "Rules" under each chain | [Marriott](https://www.marriott.com/online-hotel-booking.mi), [Accor](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html), [Hilton](https://www.hilton.com/en/p/price-match-guarantee/), [IHG](https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html) |
 | Chains handle tax differently. | `taxes-and-fees.md`, "How each chain compares" | [Marriott](https://www.marriott.com/online-hotel-booking.mi), [Hyatt](https://www.hyatt.com/contact-hyatt/best-rate-guarantee), [Hilton](https://www.hilton.com/en/p/price-match-guarantee/), [Accor](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html) |
-| An app-only price may count for an **Accor** stay booked in an app. The repo owner chose to add this exception. | `booking-sites.md`, top | [Terms](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html) |
-| **IHG** compares with its current lowest rate, not the one the user booked. | `hotel-chains.md`, IHG | [Terms](https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html) |
+| An app-only price may count for an **Accor** stay booked in an app, and for a **Marriott** stay however it was booked. The repo owner chose to add both exceptions. | `booking-sites.md`, top | [Accor](https://all.accor.com/a/en/information/best-price-guarantee-conditions.html), [Marriott](https://www.marriott.com/online-hotel-booking.mi) |
+| **IHG** compares with its current lowest rate, not the one the user booked. **Marriott**'s terms don't say which of the two counts. **Hilton**'s FAQ says the price booked, but its main list isn't clear. | `hotel-chains.md`, "Rules" under each chain | [IHG](https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html), [Marriott](https://www.marriott.com/online-hotel-booking.mi), [Hilton](https://www.hilton.com/en/p/price-match-guarantee/) |
 | Local tax in **Japan** can be extra, even when a price says tax is included. | `taxes-and-fees.md`, "Site quirks" | [Tokyo](https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/2), [Kyoto](https://www.city.kyoto.lg.jp/gyozai/page/0000236942.html) |
 
 ### Filing
@@ -153,4 +156,4 @@ Rules on official pages that agents missed or got wrong here, or that differ fro
 | **Marriott**'s choice of reward is final. | `hotel-chains.md`, Marriott | [Terms](https://www.marriott.com/online-hotel-booking.mi) |
 | Continue on **IHG**'s cookie banner accepts IHG's terms. | `claim-form-fields.md`, IHG | [Claim form](https://www.ihg.com/hotels/us/en/customer-care/forms/claim-lowest-internet-rate), [site terms](https://www.ihg.com/content/us/en/customer-care/tc.html) |
 | Changing a booking after approval can cancel the benefit. | `hotel-chains.md`, Hilton and IHG | [Hilton](https://www.hilton.com/en/p/price-match-guarantee/), [IHG](https://www.ihg.com/content/us/en/customer-care/lowest-internet-rate-terms-conditions.html) |
-| **Expedia**'s own price guarantee has ended, though an older claim page still loads. | `SKILL.md`, "When no claim is possible" | [Claim page](https://www.expedia.com/price-match-claim) |
+| **Expedia**'s own price guarantee has ended, though an older claim page still loads. Another country's Hotels.com may have its own terms. | `SKILL.md`, "When no claim is possible" | [Claim page](https://www.expedia.com/price-match-claim) |
