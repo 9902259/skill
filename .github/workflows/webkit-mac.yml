@@ -12,7 +12,16 @@ concurrency:
   cancel-in-progress: true
 jobs:
   safari:
+    name: ${{ matrix.name }}
     runs-on: macos-latest
+    strategy:   # 每台 Mac 只量一項，同時跑也不會互相影響
+      fail-fast: false
+      matrix:
+        include:
+          - { name: growth-now, run: python3 leak.py 9810 now 4 orig plain orig }
+          - { name: growth-before, run: python3 leak.py 9820 before 4 orig }
+          - { name: soak, run: python3 soak.py 9830 now 3 }
+          - { name: fps, run: python3 turns.py 9841 now && python3 turns.py 9842 now }
     timeout-minutes: 30
     env:
       WORK: ${{ github.workspace }}/../work
@@ -30,17 +39,8 @@ jobs:
           for p in now before; do "$WORK/py/bin/python" photos.py $p.html "$WORK/host/assets"; done; python3 syn.py
           sudo safaridriver --enable
           nohup python3 serve.py > "$WORK/wk/serve.log" 2>&1 &
-      - name: Growth, new page
-        run: set -o pipefail; python3 leak.py 9810 now 4 orig plain orig 2>&1 | tee "$WORK/out/1-leak-now.txt"
-      - name: Growth, old page
-        if: ${{ !cancelled() }}
-        run: set -o pipefail; python3 leak.py 9820 before 4 orig 2>&1 | tee "$WORK/out/2-leak-before.txt"
-      - name: Soak in a cross-origin frame
-        if: ${{ !cancelled() }}
-        run: set -o pipefail; python3 soak.py 9830 now 3 2>&1 | tee "$WORK/out/3-soak.txt"
-      - name: Frame rate
-        if: ${{ !cancelled() }}
-        run: set -o pipefail; for k in 1 2; do python3 turns.py 984$k now; done 2>&1 | tee "$WORK/out/4-fps.txt"
+      - name: Measure
+        run: set -o pipefail; { ${{ matrix.run }}; } 2>&1 | tee "$WORK/out/${{ matrix.name }}.txt"
       - name: Summary
         if: always()
         run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"

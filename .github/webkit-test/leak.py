@@ -22,8 +22,10 @@ for n,m in enumerate(sys.argv[4:]):
         add='<script>localStorage.setItem("mag-try",\'%s\')</script>'%('{"m":"%s"}'%m if m in('nophoto','plain','still','small','lean') else '{}')
         if m=='novt':add+='<script>delete window.ViewTimeline;window.ViewTimeline=undefined</script>'
         if m.startswith('css:'):add+='<style>%s</style>'%m[4:]
-        open(W+'/host/leak%d.html'%n,'w',encoding='utf8').write(src[:i]+add+src[i:])
-        d.go('http://127.0.0.1:8099/leak%d.html'%n);time.sleep(5);vh,H=d.js('return [innerHeight,document.documentElement.scrollHeight-innerHeight]');mb=lambda:sum(d.mem().values())
+        open(W+'/host/leak%d.html'%(port+n),'w',encoding='utf8').write(src[:i]+add+src[i:])
+        d.go('http://127.0.0.1:8099/leak%d.html'%(port+n));time.sleep(5);vh,H=d.js('return [innerHeight,document.documentElement.scrollHeight-innerHeight]');mb=lambda:sum(d.mem().values())
+        gaps=d.js('return [...document.querySelectorAll(".gap")].map(e=>e.offsetHeight)')
+        if m!='plain' and (len(gaps)<12 or not all(gaps)):raise RuntimeError('量測無效：頁面沒有翻頁 %s'%gaps[:3])
         L=[mb()];c0=cats(d);fr=0
         for k in range(N):
             r=d.ajs(F,vh*V/1000,H)
