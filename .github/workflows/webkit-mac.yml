@@ -30,14 +30,18 @@ jobs:
           for p in now before; do "$WORK/py/bin/python" photos.py $p.html "$WORK/host/assets"; done; python3 syn.py
           sudo safaridriver --enable
           nohup python3 serve.py > "$WORK/wk/serve.log" 2>&1 &
-      - name: Memory page by page
-        run: python3 pages.py 9704 now 2>&1 | tee "$WORK/out/1-pages-now.txt"
-      - name: Memory without photos
+      - name: Memory before fast
         if: ${{ !cancelled() }}
-        run: CSS='img{display:none!important}' python3 pages.py 9705 now 2>&1 | tee "$WORK/out/2-pages-no-photos.txt"
-      - name: Memory before
+        run: FAST=1 SUM=1 python3 pages.py 9710 before 2>&1 | tee "$WORK/out/0-before-fast.txt"
+      - name: Memory now fast
         if: ${{ !cancelled() }}
-        run: python3 pages.py 9706 before 2>&1 | tee "$WORK/out/3-pages-before.txt"
+        run: FAST=1 SUM=1 python3 pages.py 9711 now 2>&1 | tee "$WORK/out/1-now-fast.txt"
+      - name: Memory before slow
+        if: ${{ !cancelled() }}
+        run: SUM=1 python3 pages.py 9712 before 2>&1 | tee "$WORK/out/2-before-slow.txt"
+      - name: Memory now slow
+        if: ${{ !cancelled() }}
+        run: SUM=1 python3 pages.py 9713 now 2>&1 | tee "$WORK/out/3-now-slow.txt"
       - name: Summary
         if: always()
         run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"
