@@ -36,6 +36,12 @@ jobs:
       - name: Soak before
         if: ${{ !cancelled() }}
         run: set -o pipefail; python3 soak.py 9721 before 3 2>&1 | tee "$WORK/out/1-before.txt"
+      - name: Frame rate now
+        if: ${{ !cancelled() }}
+        run: set -o pipefail; python3 turns.py 9730 now 2>&1 | tee "$WORK/out/fps-now.txt"
+      - name: Frame rate before
+        if: ${{ !cancelled() }}
+        run: set -o pipefail; python3 turns.py 9731 before 2>&1 | tee "$WORK/out/fps-before.txt"
       - name: Summary
         if: always()
         run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"
