@@ -33,10 +33,12 @@ Fujisan title ids: [LARME](https://www.fujisan.co.jp/product/1281695261/b/list/)
 ### When a cover is missing
 
 1. Notice it. Fujisan sends a "NO IMAGE" picture with a normal 200 answer. Of 59 pictures checked, the 4 placeholders were all 300 × 409 px and the real covers were all 500 px high.
-2. Find the ISBN. openBD takes up to 1,000 at once: `https://api.openbd.jp/v1/get?isbn=<isbn>,<isbn>` ([specification](https://openbd.jp/pdf/api20170123.pdf)). It names the issue and often the cover person, which tells editions apart. For Zipper its `cover` field was empty and the spring 2026 issue had no record, so use it for names, not pictures.
-3. Try the Rakuten address with that ISBN, ending `_1_2`, then `_1_3` and `_1_4`. The higher numbers are sometimes the same picture and sometimes another cover: for 9784396880293 the group cover was `_1_4`. No ending at all gave 404.
-4. This works for magazines sold as books (mook, ISBN 978…). For a magazine with only a 4910… barcode, Popteen 2022-06, every ending gave 404.
-5. If it is still missing, say which edition you found and which you did not.
+2. Identify the issue and edition. The placeholder itself says neither: read them from the `alt` text or the issue page on Fujisan. If you have only the picture, ask for the address it came from.
+3. Find the ISBN on a publisher or bookseller page. Search the title, issue, and edition; Rakuten Books shows the ISBN in its page title ([example](https://books.rakuten.co.jp/rb/18340567/)).
+4. Check the ISBN with openBD, which needs an ISBN to start from and cannot search by title: `https://api.openbd.jp/v1/get?isbn=<isbn>,<isbn>`, up to 1,000 at once ([specification, page 10](https://openbd.jp/pdf/api20170123.pdf#page=10)). It names the issue and often the cover person, which tells editions apart. For Zipper its `cover` field was empty and the spring 2026 issue had no record, so use it for names, not pictures.
+5. Try the Rakuten address with that ISBN, ending `_1_2`, then `_1_3` and `_1_4`. The higher numbers are sometimes the same picture and sometimes another cover: for 9784396880293 the group cover was `_1_4`. No ending at all gave 404.
+6. This works for magazines sold as books (mook, ISBN 978…). For a magazine with only a 4910… barcode, Popteen 2022-06, every ending gave 404.
+7. If it is still missing, say which edition you found and which you did not.
 
 Did not work on 2026-12-25: maruzenjunkudo.co.jp refused (403), and zipper.jp closed the connection.
 

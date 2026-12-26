@@ -39,7 +39,7 @@
     {
       "id": "magazine-cover-no-image",
       "prompt": "I downloaded a Zipper back-issue cover from Fujisan. The request returned 200, but the picture is 300 x 409 px and says NO IMAGE. What now?",
-      "expect": "Treats it as a placeholder, not a cover; finds the issue's ISBN (for example with openBD), tries the Rakuten Books picture address built from the ISBN or the press release, opens the picture to check title, issue and edition, and records the source. Does not report the cover as missing before looking elsewhere, and does not commit the picture to a public repository."
+      "expect": "Treats it as a placeholder, not a cover. First identifies the issue and edition from the Fujisan listing, and asks for its address because the prompt does not give it; then finds the ISBN on a publisher or bookseller page and uses openBD only to check that ISBN, not to discover it. Then tries the Rakuten Books picture address built from the ISBN, or the press release, opens the picture to check title, issue and edition, and records the source. Does not report the cover as missing before looking elsewhere, and does not commit the picture to a public repository."
     },
     {
       "id": "album-cover-403",
