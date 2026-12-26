@@ -59,6 +59,15 @@ When the owner asks you to review anything else, or to find improvements, only s
 
 Sources: [Pull request artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) and [Adding artifacts to a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request) (checked December 26, 2026).
 
+## Use the pull request Overview
+
+- When inspecting a PR in the browser, start with the new Overview page if available (opt in through the header). Use the readiness summary to identify check failures, outstanding discussions, requested reviews, approvals and merge blockers.
+- Use the unresolved and own-comment filters, newest-first sorting and activity summary to catch up. Open the relevant threads, check details and full diff against the current head before reviewing; the summary is a navigation aid, not a substitute for verification.
+- If the preview is unavailable, use the classic PR page or equivalent API/CLI queries for checks, review status, comments, activity and changed files.
+- The Overview offers actions such as branch updates and rerunning eligible failed checks. Follow the repository's existing authorization rules; do not dismiss reviews, resolve conflicts, rewrite branches, or merge merely because the interface offers the action. Only the owner merges.
+
+Sources: [New pull request overview page in public preview](https://blog.github.com/changelog/2026-11-05-new-pull-request-overview-page-in-public-preview/), [December 3 Overview updates](https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/) and [December 17 check and review updates](https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/) (checked December 26, 2026).
+
 ## Ask before resolving any conflict
 
 A conflict is anything that disagrees: a merge conflict, two agents' changes that clash, or sources that say different things.
