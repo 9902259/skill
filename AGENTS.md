@@ -48,6 +48,17 @@ When the repo owner asks you to review a pull request:
 
 When the owner asks you to review anything else, or to find improvements, only suggest them. Do not change files, create a branch, or open a pull request unless the owner says so.
 
+## Use pull request artifacts
+
+- When opening a pull request or posting a review comment, publish supporting evidence in the PR's Artifacts tab whenever available. Use Markdown for verification and review reports, and HTML for rendered reports. Include relevant test commands and results, screenshots, recordings, diagrams, or source links; distinguish evidence from assumptions and untested cases.
+- Associate the artifact with the exact full commit SHA tested or reviewed. Check existing artifacts and their commit associations before relying on them. Use a distinct name for your own report, and do not overwrite another agent's evidence.
+- Keep a concise PR description and actionable, line-specific review comments as before; artifacts supplement them rather than replace them. Refer to the artifact by name (and link if available).
+- Publish using an authorized GitHub REST API, GitHub MCP Server with the `pull_request_artifacts` feature enabled, or the authenticated GitHub CLI extension: `gh pr-artifact publish PULL-REQUEST-URL --name REPORT-NAME --body-file report.md --commit COMMIT-OID`. Add `--attach FILE` for each referenced screenshot or video. Verify that the report appears under Artifacts with the intended commit.
+- This feature is in public preview. If publishing is unavailable, use the ordinary PR description or review comment for the evidence, and state that the artifact could not be published. Do not block the review, commit generated reports just to attach them, or claim an upload succeeded without checking.
+- Treat artifacts and their attachments as public repository content. Review and redact them before publishing; the personal-information rules below apply equally to screenshots, videos, reports, and logs. Use only synthetic data and shareable assets.
+
+Sources: [Pull request artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) and [Adding artifacts to a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request) (checked December 26, 2026).
+
 ## Ask before resolving any conflict
 
 A conflict is anything that disagrees: a merge conflict, two agents' changes that clash, or sources that say different things.
