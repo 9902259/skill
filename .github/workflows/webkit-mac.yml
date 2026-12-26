@@ -30,18 +30,14 @@ jobs:
           for p in now before; do "$WORK/py/bin/python" photos.py $p.html "$WORK/host/assets"; done; python3 syn.py
           sudo safaridriver --enable
           nohup python3 serve.py > "$WORK/wk/serve.log" 2>&1 &
-      - name: Soak now
+      - name: What grows
+        run: set -o pipefail; python3 leak.py 9740 now 2 orig plain nophoto still novt 'css:#fxl,.veil{display:none!important}' 'css:*{content-visibility:visible!important}' orig 2>&1 | tee "$WORK/out/leak.txt"
+      - name: What grows, old page
         if: ${{ !cancelled() }}
-        run: set -o pipefail; python3 soak.py 9720 now 3 2>&1 | tee "$WORK/out/0-now.txt"
-      - name: Soak before
+        run: set -o pipefail; python3 leak.py 9760 before 2 orig 2>&1 | tee "$WORK/out/leak-before.txt"
+      - name: Sample categories
         if: ${{ !cancelled() }}
-        run: set -o pipefail; python3 soak.py 9721 before 3 2>&1 | tee "$WORK/out/1-before.txt"
-      - name: Frame rate now
-        if: ${{ !cancelled() }}
-        run: set -o pipefail; python3 turns.py 9730 now 2>&1 | tee "$WORK/out/fps-now.txt"
-      - name: Frame rate before
-        if: ${{ !cancelled() }}
-        run: set -o pipefail; python3 turns.py 9731 before 2>&1 | tee "$WORK/out/fps-before.txt"
+        run: sudo footprint -p Safari | head -40
       - name: Summary
         if: always()
         run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"
