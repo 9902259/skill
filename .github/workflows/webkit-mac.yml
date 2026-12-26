@@ -30,10 +30,17 @@ jobs:
           for p in now before; do "$WORK/py/bin/python" photos.py $p.html "$WORK/host/assets"; done; python3 syn.py
           sudo safaridriver --enable
           nohup python3 serve.py > "$WORK/wk/serve.log" 2>&1 &
-      - name: Which part of the turn grows
-        run: |
-          python3 variants.py "$WORK/host"
-          for p in v_style v_noanim v_noturn v_nofx v_origin now v_style; do python3 leak.py 97$((RANDOM % 80 + 10)) $p 2 orig 2>&1 | sed "s/^orig/$p/" | tee -a "$WORK/out/leak.txt"; done
+      - name: Growth, new page
+        run: set -o pipefail; python3 leak.py 9810 now 4 orig plain orig 2>&1 | tee "$WORK/out/1-leak-now.txt"
+      - name: Growth, old page
+        if: ${{ !cancelled() }}
+        run: set -o pipefail; python3 leak.py 9820 before 4 orig 2>&1 | tee "$WORK/out/2-leak-before.txt"
+      - name: Soak in a cross-origin frame
+        if: ${{ !cancelled() }}
+        run: set -o pipefail; python3 soak.py 9830 now 3 2>&1 | tee "$WORK/out/3-soak.txt"
+      - name: Frame rate
+        if: ${{ !cancelled() }}
+        run: set -o pipefail; for k in 1 2; do python3 turns.py 984$k now; done 2>&1 | tee "$WORK/out/4-fps.txt"
       - name: Summary
         if: always()
         run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"

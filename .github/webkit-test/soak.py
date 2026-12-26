@@ -1,6 +1,6 @@
 # 耐久測試：連滑好幾遍，看有沒有當掉、記憶體是否一直增加。soak.py 連接埠 頁面 [遍數]
 # 頁面放在跨來源的 iframe 裡（和預覽相同）；FRAME=0 直接開。SPEED=每秒幾個螢幕（預設 1.4）
-# 記憶體只在每頁之間讀：滑動途中一直執行 footprint 會讓 Safari 停住，畫面不動，結果無效
+# 記憶體只在每頁之間讀，避免影響幀率。沒有真的捲動、沒有照片或沒有畫格時，會報「量測無效」
 import sys,time,os
 S=bool(os.environ.get('BROWSER'))
 if S:from apple import WD
