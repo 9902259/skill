@@ -57,6 +57,6 @@ Use Apple's public catalogue, the iTunes Search API ([documentation](https://per
 
 ### Limits
 
-- Apple allows about 20 calls a minute, and refuses with 403, not 429. Go slower than that: some searches were refused at roughly 9 to 13 a minute.
+- Apple allows about 20 calls a minute ([documentation](https://performance-partners.apple.com/search-api)). Go slower than that: at roughly 9 to 13 searches a minute, plus the picture downloads, some searches were refused with 403.
 - At a 403, stop that batch and note the artist as not seen. Six refused artists were answered in a smaller batch a minute or two later; BiSH, MALICE MIZER, ナナヲアカリ, and ゆるめるモ! were not, so their covers are still unseen. That the 403 means "too fast" is an inference from this pattern and from [developer reports](https://developer.apple.com/forums/thread/66399); Apple does not say so.
 - Vocaloid covers were not searched one by one. Most are illustrations.
