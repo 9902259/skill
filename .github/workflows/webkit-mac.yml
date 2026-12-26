@@ -30,20 +30,14 @@ jobs:
           for p in now before; do "$WORK/py/bin/python" photos.py $p.html "$WORK/host/assets"; done; python3 syn.py
           sudo safaridriver --enable
           nohup python3 serve.py > "$WORK/wk/serve.log" 2>&1 &
-      - name: Ceiling, a plain page of the same structure
-        run: python3 turns.py 9701 v_t1 2>&1 | tee "$WORK/out/1-ceiling.txt"
-      - name: Now
+      - name: Memory page by page
+        run: python3 pages.py 9704 now 2>&1 | tee "$WORK/out/1-pages-now.txt"
+      - name: Memory without photos
         if: ${{ !cancelled() }}
-        run: python3 turns.py 9702 now 2>&1 | tee "$WORK/out/2-now.txt"
-      - name: Long frames in first turns
+        run: CSS='img{display:none!important}' python3 pages.py 9705 now 2>&1 | tee "$WORK/out/2-pages-no-photos.txt"
+      - name: Memory before
         if: ${{ !cancelled() }}
-        run: START=top python3 jank.py 9705 now 2>&1 | tee "$WORK/out/5-long-frames.txt"
-      - name: Before
-        if: ${{ !cancelled() }}
-        run: python3 turns.py 9703 before 2>&1 | tee "$WORK/out/3-before.txt"
-      - name: Memory along the page
-        if: ${{ !cancelled() }}
-        run: for v in now before; do python3 mem.py 9704 $v 2>&1 | tee -a "$WORK/out/4-memory.txt"; done
+        run: python3 pages.py 9706 before 2>&1 | tee "$WORK/out/3-pages-before.txt"
       - name: Summary
         if: always()
         run: for f in "$WORK"/out/*.txt; do echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done >> "$GITHUB_STEP_SUMMARY"

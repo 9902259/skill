@@ -1,5 +1,5 @@
-# Safari on macOS, with the same methods as wd.WD. Used when BROWSER=safari.
-# Once per machine: sudo safaridriver --enable
+# macOS 的 Safari，方法和 wd.WD 相同。設定 BROWSER=safari 時使用。
+# 每台機器先執行一次：sudo safaridriver --enable
 import json,os,re,subprocess,sys,time
 import wd
 class WD(wd.WD):
@@ -46,6 +46,9 @@ class WD(wd.WD):
         super().go(u);a=s.times();s.js('const t=performance.now();while(performance.now()-t<600);');b=s.times();P=s.pids()
         w=max((p for p in P if P[p]=='web'),key=lambda p:b.get(p,0)-a.get(p,0),default=None)
         s.pids_={p:k for p,k in P.items() if k=='gpu' or p==w}
+        if 'gpu' not in P.values():
+            l=subprocess.run(['ps','-axo','pid=,time=,command='],capture_output=True,text=True).stdout.splitlines()
+            print('沒有找到 GPU 程序；相關程序：',[x.strip()[:150] for x in l if re.search(r'webkit|safari|gpu',x,re.I)][:25],flush=True)
     def end(s):
         try:s.c('DELETE','')
         except Exception as e:print('end',e)

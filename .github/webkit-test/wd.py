@@ -40,7 +40,7 @@ class WD:
                         if v>5:o[n]=round(o.get(n,0)+v)
                 except Exception:pass
         o['合計']=sum(o.values());return o
-    # CPU seconds used so far by the page's process, main thread apart
+    # 網頁程序到目前為止用掉的 CPU 秒數，主執行緒分開算
     def cpu(s):
         o={'main':0,'other threads':0}
         for p in s.mem():
