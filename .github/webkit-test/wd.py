@@ -1,9 +1,9 @@
 import json,urllib.request,subprocess,time,os,sys,base64
 class WD:
-    def __init__(s,port,w=390,h=844,env={}):
-        s.p=port;e=dict(os.environ,DISPLAY=':%d'%port,WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS='1',GDK_BACKEND='x11',NO_AT_BRIDGE='1',**({} if os.environ.get('GPU') else {'WEBKIT_SKIA_ENABLE_CPU_RENDERING':'1'}),no_proxy='*',**env)
+    def __init__(s,port,w=420,h=912,env={}):
+        s.p=port;Z=int(os.environ.get('SCALE',1));e=dict(os.environ,DISPLAY=':%d'%port,WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS='1',GDK_BACKEND='x11',NO_AT_BRIDGE='1',GDK_SCALE=str(Z),**({} if os.environ.get('GPU') else {'WEBKIT_SKIA_ENABLE_CPU_RENDERING':'1'}),no_proxy='*',**env)
         for k in('http_proxy','https_proxy','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'):e.pop(k,None)
-        s.x=subprocess.Popen(['Xvfb',':%d'%port,'-screen','0','1400x1000x24'],stderr=subprocess.DEVNULL);time.sleep(.6)
+        s.x=subprocess.Popen(['Xvfb',':%d'%port,'-screen','0','%dx%dx24'%(1400*Z,1000*Z)],stderr=subprocess.DEVNULL);time.sleep(.6)
         s.d=subprocess.Popen(['dbus-run-session','WebKitWebDriver','--port=%d'%port],env=e,stdout=subprocess.DEVNULL,stderr=open(os.environ.get('WORK','/tmp/mag-work')+'/wk/err%d'%port,'w'));time.sleep(.8)
         r=s.q('POST','/session',{'capabilities':{'alwaysMatch':{'webkitgtk:browserOptions':{'binary':'/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser','args':['--automation']+(['--dark-mode'] if os.environ.get('DARK') else [])}}}})
         s.id=r['sessionId'];s.caps=r['capabilities']
